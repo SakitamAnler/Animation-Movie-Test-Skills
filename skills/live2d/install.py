@@ -1,4 +1,4 @@
-"""Install the live2d skill. Stdlib only. No network unless --with-tools is explicit."""
+"""Install live2d. Only --with-tools and --with-tha4 request network access."""
 import argparse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,6 +10,7 @@ import sys
 import tempfile
 
 from scripts.cubism_sdk import GUIDE, require_core
+from scripts import comfy_env, teacher_assets as tha
 
 HERE = Path(__file__).resolve().parent
 EASY_REV = "15f60358a878a5ebeaee89d645e5e307fd337067"
@@ -21,10 +22,10 @@ SOURCES = {
 FILESET = {
     ".": "SKILL.md README.md requirements.txt install.py .gitignore .gitattributes",
     "agents": "openai.yaml",
-    "references": "casebook.md comfy.md dialogue.md parts.md release.md rig-motion.md runbook.md performance.md",
+    "references": "casebook.md comfy.md dependencies.md dialogue.md parts.md release.md rig-motion.md runbook.md performance.md start.md",
     "examples": "handoff.md isolation.json parts.csv ph3.api.json poses.json probes.json face-only.json performance.json gestures.json full-scene.json",
-    "scripts": "check_bundle.py comfy.py common.py cubism_sdk.py find-local.ps1 layers.py live2d.py native.py ranges.cjs shot.py gestures.py motion3_source.py performance.py",
-    "tests": "test_workflow.py test_gestures.py test_sdk.py",
+    "scripts": "check_bundle.py comfy.py comfy_env.py common.py cubism_sdk.py delivery.py find-local.ps1 guidance.py intake.py layers.py live2d.py native.py ranges.cjs shot.py gestures.py motion3_source.py performance.py psd_input.py teacher.py teacher_assets.py teacher_build.py",
+    "tests": "test_workflow.py test_gestures.py test_sdk.py test_runtime.py test_guidance.py",
 }
 
 
@@ -42,47 +43,92 @@ def run(*args):
     subprocess.run(list(map(str, args)), check=True)
 
 
+def checkout(path, url, revision, marker):
+    if path.exists():
+        return
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix="fetch-") as tmp:
+        clone = Path(tmp) / "repo"
+        run("git", "clone", "--no-checkout", url, clone)
+        run("git", "-C", clone, "checkout", "--detach", revision)
+        if not (clone / marker).is_file():
+            raise ValueError(f"Missing {marker} in {url}")
+        clone.rename(path)
+
+
+def teacher_setup(runtime, settings, args):
+    source = args.tha4 or os.getenv("THA4_ROOT") or settings.get("THA4_ROOT")
+    root = Path(source).expanduser().resolve() if source else None
+    if not root and args.with_tha4:
+        root = runtime / "tha4"
+        checkout(root, tha.REPO + ".git", tha.REVISION, tha.MODE)
+    if root:
+        if not (root / tha.MODE).is_file():
+            raise ValueError(f"THA4 源码目录缺少 {tha.MODE}。{tha.REPO}")
+        settings["THA4_ROOT"] = str(root)
+    stored = settings.get("LIVE2D_THA4_WEIGHTS")
+    if args.tha4 and not tha.missing(tha.weights_dir(root)):
+        stored = None
+    supplied = args.tha4_weights or os.getenv("LIVE2D_THA4_WEIGHTS") or stored
+    if supplied:
+        folder = Path(supplied).expanduser().resolve(strict=True)
+        if folder.is_file():
+            folder = tha.import_weights(runtime, folder)
+        if tha.missing(folder) and args.with_tha4:
+            folder = tha.import_weights(runtime)
+        tha.verify(folder)
+        settings["LIVE2D_THA4_WEIGHTS"] = str(folder)
+    else:
+        settings.pop("LIVE2D_THA4_WEIGHTS", None)
+        folder = tha.weights_dir(root)
+        if args.with_tha4:
+            if tha.missing(folder):
+                folder = tha.import_weights(runtime)
+                settings["LIVE2D_THA4_WEIGHTS"] = str(folder)
+            else:
+                tha.verify(folder)
+    if args.device:
+        settings["LIVE2D_DEVICE"] = args.device
+
+
 def tools(home, runtime, args):
     cfg = runtime / "local.json"
     settings = json.loads(cfg.read_text(encoding="utf-8")) if cfg.exists() else {}
     for kind, (url, marker, revision) in SOURCES.items():
+        if args.target == "psd" and kind == "live" and not args.live:
+            continue
         key = "EASYVTUBER_ROOT" if kind == "easy" else "LIVE_SKILL_ROOT"
         opt = getattr(args,kind) or os.getenv(key) or settings.get(key)
         existing = home / "skills" / ("easyvtuber-live2d" if kind == "easy" else "live")
         path = Path(opt).expanduser().resolve() if opt else existing
         if not opt and not (path/marker).is_file() and args.with_tools:
             path = runtime / kind
-            if not path.exists():
-                with tempfile.TemporaryDirectory(dir=runtime, prefix="fetch-") as tmp:
-                    clone = Path(tmp) / kind
-                    run("git", "clone", "--no-checkout", url, clone)
-                    run("git", "-C", clone, "checkout", "--detach", revision)
-                    if not (clone / marker).is_file():
-                        raise ValueError(f"Missing {marker} in {kind} checkout")
-                    clone.rename(path)
+            checkout(path, url, revision, marker)
         if (path/marker).is_file():
             settings[key] = str(path.resolve())
         elif opt or args.with_tools:
             raise ValueError(f"Missing {key}: {path / marker}")
-    for k, path in (("CUBISM_CORE", args.core), ("THA4_ROOT", args.tha4)):
-        opt = path or os.getenv(k) or settings.get(k)
-        if opt:
-            src = require_core(opt) if k == "CUBISM_CORE" else Path(opt).expanduser().resolve(strict=True)
-            check = src if k == "CUBISM_CORE" else src/"src/tha4/poser/modes/mode_07.py"
-            if not check.is_file():
-                raise ValueError(f"Check {k}: {check}")
-            settings[k] = str(src)
-    if args.with_tools:
+    core = args.core or os.getenv("CUBISM_CORE") or settings.get("CUBISM_CORE")
+    if core and (args.target != "psd" or args.core):
+        settings["CUBISM_CORE"] = str(require_core(core))
+    comfy = args.comfy_python or (not args.python and settings.get("COMFY_PYTHON"))
+    if comfy:
+        source = comfy_env.interpreter(comfy)
+        exe = comfy_env.bridge(runtime, source, args.with_tools, args.target)
+        settings["COMFY_PYTHON"] = str(source)
+    elif args.with_tools:
         venv = runtime / "venv"
         if not venv.exists():
             run(sys.executable, "-m", "venv", venv)
         exe = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-        run(exe, "-m", "pip", "install", "-r", HERE / "requirements.txt")
+        run(exe, "-m", "pip", "install", *comfy_env.requirements(args.target).values())
     else:
         exe = Path(args.python or settings.get("Python") or sys.executable).absolute()
+        settings.pop("COMFY_PYTHON", None)
     if not exe.is_file():
         raise ValueError("Check Python executable")
     settings["Python"] = str(exe)
+    if args.target not in ("psd", "video"):
+        teacher_setup(runtime, settings, args)
     return settings
 
 
@@ -127,16 +173,63 @@ def install(home, args):
                 (backup/"live2d").rename(target)
             raise
     print("Installed", len(files), "files:",target)
-    print("Open a new Codex session and type $live2d.")
+    print("打开 Codex 新会话，输入 $live2d。可以直接附上立绘、PSD、模型目录或 ZIP。")
+    print("先不做角色时可以说「$live2d 检查这台电脑做完整模型还缺什么」。")
+    onboarding(target, settings, cfg, args.target)
+    return target
+
+
+def onboarding(target, settings, cfg, goal):
+    print("首次使用", target / "references/start.md")
     print("Tool settings:", cfg)
-    print("Run doctor with:", settings["Python"], target/"scripts/live2d.py", "doctor --target full")
-    if not settings.get("CUBISM_CORE"):
+    prefix = "& " if os.name == "nt" else ""
+    print(f'{prefix}"{settings["Python"]}" "{target / "scripts/live2d.py"}" guide --target {goal}')
+    if goal != "psd" and not settings.get("CUBISM_CORE"):
         print("\n" + GUIDE)
         print('也可在安装脚本所在目录执行 python install.py --configure-core "解压后的 SDK 目录"\n')
-    for key in ("EASYVTUBER_ROOT","LIVE_SKILL_ROOT","THA4_ROOT"):
-        if not settings.get(key):
-            print("Not configured:", key)
-    return target
+    print("依赖说明", target / "references/dependencies.md")
+    print("只调用 $live2d。拆层用 EasyVtuberLive2D，补画按需用本机 ComfyUI。")
+    if goal != "psd":
+        print("已有模型出片用 Easy + live + Node.js + Web Core + FFmpeg，无需 THA4。")
+    if goal != "psd" and not shutil.which("node"):
+        print("模型回读缺少 Node.js https://nodejs.org/")
+    for kind, key in (("easy","EASYVTUBER_ROOT"), ("live","LIVE_SKILL_ROOT")):
+        if goal == "psd" and kind == "live":
+            continue
+        print(kind, settings.get(key) or f"缺失，加 --with-tools 获取 {SOURCES[kind][0]}")
+    if goal in ("psd", "video"):
+        print("当前目标无需教师环境。后续要从立绘建模时，再用 --configure --target full 配置。")
+        return
+    root = settings.get("THA4_ROOT")
+    missing = tha.missing(tha.weights_dir(root, settings.get("LIVE2D_THA4_WEIGHTS")))
+    print("从立绘或 PSD 建模还需 PyTorch、THA4 源码和 mode_07 五个权重。")
+    if not root:
+        print("THA4 源码缺失", tha.REPO)
+    if missing:
+        print("缺失权重", ", ".join(missing), tha.MODELS)
+    if not root or missing:
+        print("可以复用 --comfy-python、--tha4 和 --tha4-weights。确认使用条款后可选 --with-tha4 自动补齐（权重约 610 MB，CC BY-NC 4.0）。")
+    print("安装后可用技能目录的 install.py --configure 配置依赖，无需重新安装技能。")
+
+
+def configure(home, args):
+    """Support users who installed only the skill folder, without a collection checkout."""
+    target = home / "skills/live2d"
+    if not (target / "SKILL.md").is_file():
+        raise ValueError("请先安装 live2d，或用 --home 指向已安装技能的 Codex 主目录。")
+    runtime = home / "live2d-runtime"
+    runtime.mkdir(parents=True, exist_ok=True)
+    cfg = runtime / "local.json"
+    settings = tools(home, runtime, args)
+    if cfg.exists():
+        backup = home / "backups" / ("live2d-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f"))
+        backup.mkdir(parents=True, exist_ok=False)
+        shutil.copyfile(cfg, backup / "local.json")
+    with tempfile.TemporaryDirectory(dir=runtime) as tmp:
+        staged = Path(tmp) / "local.json"
+        staged.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        staged.replace(cfg)
+    onboarding(target, settings, cfg, args.target)
 
 
 def configure_core(home, path):
@@ -161,29 +254,44 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--home", default=os.getenv("CODEX_HOME") or Path.home()/".codex", type=Path)
     ap.add_argument("--install",action="store_true")
+    ap.add_argument("--configure", action="store_true", help="Configure dependencies after installation without replacing the skill")
+    ap.add_argument("--target", choices=("psd", "video", "full", "model", "from-psd"), default="full",
+                    help="Only provision dependencies for this task. psd skips live/FFmpeg, video skips PSD tooling")
     ap.add_argument("--configure-core", type=Path, help="Save an extracted Web SDK folder or Core JS after installation")
     ap.add_argument("--update",action="store_true")
     ap.add_argument("--with-tools",action="store_true",help="Clone missing Easy/live and install base pip packages in an isolated venv")
+    ap.add_argument("--comfy-python", type=Path, help="Reuse trusted ComfyUI Python/torch in a private venv")
+    ap.add_argument("--with-tha4", action="store_true", help="Fetch missing THA4 code and official mode_07 weights (~610 MB, CC BY-NC 4.0)")
+    ap.add_argument("--tha4-weights", type=Path, help="Local mode_07 directory or official tha4-models.zip")
+    ap.add_argument("--device", choices=("auto","rocm","directml","cpu","cuda","mps"))
     for key in ("easy","live","core","tha4","python"):
         ap.add_argument("--"+key,type=Path)
     a = ap.parse_args()
+    if a.target in ("psd", "video") and any((a.with_tha4, a.tha4, a.tha4_weights, a.device)):
+        ap.error("当前目标不需要教师。请省略 THA4 和设备参数，或选择 --target full。")
     home = a.home.expanduser().resolve()
     if a.configure_core:
-        if a.install or a.update or a.with_tools or any((a.core,a.easy,a.live,a.tha4,a.python)):
+        if a.install or a.configure or a.update or a.with_tools or a.with_tha4 or any((a.core,a.easy,a.live,a.tha4,a.python,a.tha4_weights,a.comfy_python,a.device)):
             ap.error("Use --configure-core alone after installation, or --core with --install")
         configure_core(home, a.configure_core)
         return
+    if (a.with_tools or a.comfy_python) and a.python:
+        ap.error("Use --python alone for a complete environment, or --comfy-python with --with-tools")
+    if a.configure:
+        if a.install or a.update:
+            ap.error("Choose --configure for settings only, or --install [--update] to install the skill")
+        configure(home, a)
+        return
     if not a.install:
         print(f"Dry run: {len(list(sources()))} files → {home/'skills/live2d'}")
-        print("Add --install to write, --with-tools to fetch missing tooling, --update to replace an existing copy with a backup.")
+        print("Add --install to write, --with-tools for Easy/live, --update for a backed-up upgrade.")
+        print("可使用 --comfy-python 复用本地 PyTorch。仅建模需 THA4。--with-tha4 会补齐源码和权重（约 610 MB，CC BY-NC 4.0）。")
         return
-    if a.with_tools and a.python:
-        ap.error("Use --python for an existing environment or --with-tools for a new one")
     install(home,a)
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
         raise SystemExit(f"Installation failed: {exc}") from exc

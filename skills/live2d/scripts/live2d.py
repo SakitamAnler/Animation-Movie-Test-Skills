@@ -1,5 +1,7 @@
 """Local job ledger and resumable EasyVtuber commands. No automatic approval."""
 import argparse
+import contextlib
+import importlib
 import importlib.util
 import json
 import os
@@ -12,55 +14,125 @@ from pathlib import Path
 
 from common import load, run_cli, save, sha, tool_root
 from cubism_sdk import GUIDE, core_path
+from teacher import DEVICES, choose
+import teacher_assets as tha
 
 SPLIT = ["matte", "ownership", "m0", "split"]
 ROUTES = {"psd": SPLIT, "model": SPLIT + ["build", "release", "movie"],
           "full": SPLIT + ["build", "release", "movie"], "video": ["model_input", "movie"],
           "from-psd": ["split", "build", "release", "movie"]}
 ACTIONS = {"matte": ["matte"], "ownership": ["plan", "apply"], "m0": ["m0"],
-           "split": ["split", "hair", "occlusion"], "build": ["profile", "build"],
-           "release": ["package"]}
+           "split": ["split", "inventory", "adopt", "hair", "occlusion"], "build": ["profile", "build"],
+           "release": ["package"], "model_input": ["inspect"], "movie": ["perform", "verify", "deliver", "replay"]}
 
 
 def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def doctor(a):
+def environment(a):
     checks = {"python>=3.10": sys.version_info >= (3, 10)}
+    guidance = []
+    broken = {}
     for name in ["PIL", "numpy", "cv2"] + ([] if a.target == "video" else ["scipy", "psd_tools"]):
-        checks[name] = importlib.util.find_spec(name) is not None
+        try:
+            with contextlib.redirect_stdout(sys.stderr):
+                importlib.import_module(name)
+            checks[name] = True
+        except (ImportError, OSError, ValueError, RuntimeError, AttributeError) as exc:
+            checks[name] = False
+            broken[name] = str(exc)[:400]
+    if broken:
+        guidance.append("Python 基础包缺失或无法加载 " + ", ".join(broken)
+                        + "。核对配置的解释器，再用 install.py --configure --with-tools 补齐。")
     easy = tool_root("easy", a.easy, False)
     movie = "movie" in ROUTES[a.target]
     build = "build" in ROUTES[a.target]
+    if not build and (a.probe_teacher or a.device):
+        raise ValueError("只有 full、model 或 from-psd 需要 THA4 教师。")
     files = ["core_dump.cjs"] if a.target != "psd" else []
     if movie:
         live = tool_root("live", a.live, False)
         checks["live"] = str(live) if live and (live / "scripts/motion.py").is_file() else False
         checks["ffmpeg or imageio_ffmpeg"] = shutil.which("ffmpeg") or bool(importlib.util.find_spec("imageio_ffmpeg"))
+        if not checks["ffmpeg or imageio_ffmpeg"]:
+            guidance.append("MP4 编码需要 FFmpeg 或 imageio-ffmpeg，用 --with-tools 补齐。https://ffmpeg.org/")
         files += ["raster.py", "cubism_physics_sim.py"]
     if a.target != "video":
         files += ["psd_packager.py", "p1_hair_probe.py", "p1_occlusion_probe.py", "env_doctor.py",
                   "review_plan.py", "p0_matte_defringe.py", "p1_parse_color_id.py", "p1_pipeline.py"]
     if build:
-        files += ["package_vts.py", "workflow.py"]
-        root = Path(os.getenv("THA4_ROOT", ""))
-        weights = ["eyebrow_decomposer", "eyebrow_morphing_combiner", "face_morpher", "body_morpher", "upscaler"]
-        checks["THA4_ROOT + mode_07 weights (local build)"] = bool(os.getenv("THA4_ROOT")) and (
-            root / "src/tha4/poser/modes/mode_07.py").is_file() and any(
-            all((root / sub / (f + ".pt")).is_file() for f in weights)
-            for sub in ["data/tha4", "data/models/mode_07"])
-        checks["torch"] = importlib.util.find_spec("torch") is not None
+        files += ["package_vts.py", "workflow.py", "p2_distill_cli.py", "teacher_probe.py"]
+        if easy:
+            from teacher_build import checked_source, SCRIPTS
+            try:
+                for filename in SCRIPTS:
+                    checked_source(easy / "scripts", filename)
+                checks["Easy_teacher_adapter"] = True
+            except (ValueError, OSError) as exc:
+                checks["Easy_teacher_adapter"] = False
+                guidance.append(f"{exc} 用 --easy 指向兼容版本。https://github.com/yuyuyzl/EasyVtuberLive2D/tree/15f60358a878a5ebeaee89d645e5e307fd337067")
+        root, folder = tha.assets()
+        absent = tha.missing(folder)
+        checks["THA4_source"] = bool(root and (root / tha.MODE).is_file())
+        checks["THA4_weights"] = not absent
+        teacher = dict(source=str(root) if root else None, weights=str(folder) if folder else None,
+                       missing_weights=absent, comfy_python=os.getenv("COMFY_PYTHON"))
+        if not checks["THA4_source"]:
+            guidance.append(f"THA4 源码缺失。指向含 {tha.MODE} 的 --tha4 目录。{tha.REPO}")
+        if absent:
+            guidance.append(f"缺少 {', '.join(absent)}。用 --tha4-weights 指定目录或原版 ZIP。{tha.MODELS}")
+        if absent or not checks["THA4_source"]:
+            guidance.append("如需下载，在安装时显式加 --with-tha4（权重约 610 MB，CC BY-NC 4.0）。")
+        try:
+            probe = a.probe_teacher and checks["THA4_source"] and not absent
+            with contextlib.redirect_stdout(sys.stderr):
+                teacher.update(choose(a.device, probe=probe))
+            checks["torch"] = True
+            if teacher["backend"] == "cpu":
+                guidance.append("当前选择 CPU，完整采样耗时较长。")
+        except (RuntimeError, ImportError, OSError, AssertionError, ValueError, AttributeError) as exc:
+            teacher["error"] = str(exc)
+            checks["torch"] = "torch" in sys.modules
+            if isinstance(exc, tha.WeightError):
+                checks["THA4_weights"] = False
+                guidance.append("校验失败，请用 --tha4-weights 指定原版 ZIP 或完整权重目录。")
+            elif not checks["torch"]:
+                guidance.append("请检查 ComfyUI 实际使用的 Python 和 PyTorch。可用 --comfy-python 复用。https://pytorch.org/get-started/locally/")
+            else:
+                guidance.append("检查 teacher.error 和设备后端。可在相同环境加 --device cpu --probe-teacher 交叉验证。")
+        checks["teacher_device"] = "backend" in teacher
+        if a.probe_teacher:
+            checks["teacher_probe"] = bool(teacher.get("probe"))
     if a.target != "psd":
         checks["node"] = shutil.which("node")
         checks["CUBISM_CORE"] = core_path(os.getenv("CUBISM_CORE")) is not None
     checks["EasyVtuberLive2D"] = str(easy) if easy else False
     missing = [f for f in files if not easy or not (easy / "scripts" / f).is_file()]
-    report = dict(target=a.target, checks=checks, missing_scripts=missing)
+    report = dict(target=a.target, interpreter=sys.executable, checks=checks, missing_scripts=missing)
+    if broken:
+        report["import_errors"] = broken
+    if build:
+        report["teacher"] = teacher
+    if not easy:
+        guidance.append("EasyVtuberLive2D 用于分层、编译和模型回读。--easy 或 --with-tools · https://github.com/yuyuyzl/EasyVtuberLive2D")
+    elif missing:
+        guidance.append("EasyVtuberLive2D 脚本不全。检查 missing_scripts，或用 --easy 指向完整的兼容版本。")
+    if movie and not checks["live"]:
+        guidance.append("live 用于编排与出片。--live 或 --with-tools · https://github.com/vibe-motion/live")
+    if a.target != "psd" and not checks["node"]:
+        guidance.append("模型回读需 Node.js · https://nodejs.org/")
+    if guidance:
+        report["next_steps"] = guidance
     if checks.get("CUBISM_CORE") is False:
         report["CUBISM_CORE_help"] = GUIDE.splitlines()
+    return report
+
+
+def doctor(a):
+    report = environment(a)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if not all(checks.values()) or missing:
+    if not all(report["checks"].values()) or report["missing_scripts"]:
         raise SystemExit(2)
 
 
@@ -71,9 +143,32 @@ def fingerprint(file):
     return {"path": str(path), "sha256": sha(path)}
 
 
+def has_psd(j):
+    return j["target"] == "from-psd" or j["source"].get("kind") == "psd"
+
+
+def job_route(j):
+    route = ROUTES[j["target"]]
+    return route[route.index("split"):] if has_psd(j) else route
+
+
 def init(a):
     from PIL import Image
-    source = fingerprint(a.source)
+    from intake import identify, import_zip
+    job = a.job.resolve()
+    if job.exists():
+        raise ValueError(f"任务目录已存在。使用 guide --job \"{job}\" 继续或指定新的版本目录。")
+    path, detected = identify(a.source)
+    if detected == "from-psd" and a.target == "full":
+        a.target = "from-psd"
+    if (a.target == "video") != (detected == "video"):
+        raise ValueError("模型请用 video，立绘请用 full，分层 PSD 请用 from-psd。")
+    archive = None
+    if path.suffix.lower() == ".zip":
+        path, archive = import_zip(path, job)
+    source = fingerprint(path)
+    if archive:
+        source["archive"] = archive
     p = Path(source["path"])
     if a.target == "video":
         if not p.name.endswith(".model3.json"):
@@ -82,24 +177,25 @@ def init(a):
         source["resources"] = resources(p)["files"]
     else:
         with Image.open(p) as im:
-            if (a.target == "from-psd") != (im.format == "PSD"):
+            if (detected == "from-psd") != (im.format == "PSD") or (a.target == "from-psd" and im.format != "PSD"):
                 raise ValueError("Choose from-psd for an existing PSD")
             if im.getexif().get(274, 1) != 1:
                 raise ValueError("Resolve EXIF orientation into a separate approved master first")
             source.update(size=list(im.size), mode=im.mode)
-    job = a.job.resolve()
-    job.mkdir(parents=True, exist_ok=False)
-    if a.target == "from-psd":
+    if not archive:
+        job.mkdir(parents=True, exist_ok=False)
+    if detected == "from-psd":
+        source["kind"] = "psd"
         (job / "raw").mkdir()
         shutil.copyfile(p, job / "raw/avatar.psd")
     j = dict(schema=1, created=now(), target=a.target, source=source, tier=a.tier,
              brief=a.brief, shot_only=a.shot_only, reviews=[], prior_reviews=[])
     save(job / "job.json", j)
-    print(job, "→", ROUTES[a.target][0])
+    print(job, "→", job_route(j)[0])
 
 
 def validate(j):
-    route = ROUTES[j["target"]]
+    route = job_route(j)
     if fingerprint(j["source"]["path"]) != {k: j["source"][k] for k in ("path", "sha256")}:
         raise ValueError("Source changed. Start a new revision.")
     if j["source"].get("resources"):
@@ -116,7 +212,7 @@ def validate(j):
     return next(iter(route[len(j["reviews"]):]), None)
 
 
-def command(j, job, easy, act):
+def command(j, job, easy, act, device=None):
     p1, art = job / "p1", job / "p0/art.png"
     work, build = p1 / "work", job / "build"
     tag, psd = "avatar", p1 / "avatar.psd"
@@ -145,7 +241,14 @@ def command(j, job, easy, act):
         cmds[act] = ["workflow.py", "build", p1, tag, build, "--profile", job / "fit.json",
                      "--reviewed-psd", sha(psd), "--gpu-fraction", ".22", "--transbrow", "auto"]
     cmd = cmds[act]
-    return [sys.executable, str(easy / "scripts" / cmd[0]), *map(str, cmd[1:])]
+    prefix = [sys.executable]
+    if act == "build":
+        prefix.append(str(Path(__file__).with_name("teacher_build.py").resolve()))
+        if device:
+            prefix.extend(["--device", device])
+        if (job / "gestures.json").exists():
+            prefix.extend(["--gestures", str(job / "gestures.json")])
+    return [*prefix, str(easy / "scripts" / cmd[0]), *map(str, cmd[1:])]
 
 
 def verified_build(job, variant):
@@ -231,6 +334,8 @@ def existing_alpha(j, job, execute):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
+    from guidance import guide_args
+    guide_args(sub.add_parser("guide", help="根据素材和任务记录给出中文引导，不自动安装或生图"), ROUTES)
     for mode in ("doctor", "init", "status", "review", "reopen", "step"):
         p = sub.add_parser(mode)
         if mode != "doctor":
@@ -239,8 +344,10 @@ def main():
             p.add_argument("--target", choices=ROUTES, default="full")
         if mode in ("doctor", "step"):
             p.add_argument("--easy")
+            p.add_argument("--device", choices=DEVICES, help="THA4 device for this check or build")
         if mode == "doctor":
             p.add_argument("--live")
+            p.add_argument("--probe-teacher", action="store_true", help="Verify weights and run two real THA4 poses")
         if mode == "init":
             p.add_argument("--shot-only", action="store_true", help="Explicitly requested isolated camera or expression shot only")
             p.add_argument("--source", required=True)
@@ -257,10 +364,23 @@ def main():
             p.add_argument("action", choices=sum(ACTIONS.values(), []))
             p.add_argument("--execute", action="store_true")
             p.add_argument("--color-id", type=Path, help="Full-canvas Color-ID for plan")
+            p.add_argument("--master", type=Path, help="Same-canvas source PNG for the adopt step")
             p.add_argument("--trace-crops", action="store_true", help="Record full-size parents and exact crop boxes")
             p.add_argument("--keep-alpha", action="store_true", help="Preserve an approved transparent source")
             p.add_argument("--visual-review-complete", action="store_true")
+            p.add_argument("--note", help="审片记录，正式打包时必填")
+            p.add_argument("--take", type=Path, help="本轮表演的独立目录，默认为任务目录下 perform01")
+            p.add_argument("--delivery", type=Path, help="最终交付目录，默认为任务目录下 delivery")
+            p.add_argument("--live", help="已验证的 live 项目路径")
+            p.add_argument("--size", nargs=2, type=int, default=[1440,1440])
+            p.add_argument("--fps", type=int, choices=[15,20,30,60], default=60)
+            source = p.add_mutually_exclusive_group()
+            source.add_argument("--scene", type=Path)
+            source.add_argument("--motion", type=Path)
     a = parser.parse_args()
+    if a.mode == "guide":
+        from guidance import guide
+        return guide(a, ROUTES, environment, init, validate)
     if a.mode == "doctor":
         return doctor(a)
     if a.mode == "init":
@@ -277,8 +397,20 @@ def main():
         save(ledger, j)
     stage = validate(j)
     if a.mode == "step":
-        if a.action not in ACTIONS.get(stage, []) or (j["target"] == "from-psd" and a.action == "split"):
+        if a.device and a.action != "build":
+            raise ValueError("--device 只适用于建模阶段的 build。")
+        if a.action not in ACTIONS.get(stage, []) or (has_psd(j) and a.action == "split"):
             raise ValueError(f"Cannot execute {a.action} at {stage}")
+        if a.master and a.action != "adopt":
+            raise ValueError("--master 只用于 adopt 接入同源母图。")
+        if a.action in ("inventory", "adopt"):
+            if not has_psd(j):
+                raise ValueError("inventory 和 adopt 仅用于已有 PSD。")
+            from psd_input import run_psd_step
+            return run_psd_step(a, j, job)
+        if stage in ("model_input", "movie"):
+            from delivery import run_step
+            return run_step(a, j, job)
         if a.keep_alpha:
             if a.action != "matte" or a.trace_crops or a.color_id:
                 raise ValueError("--keep-alpha only applies to matte")
@@ -289,10 +421,7 @@ def main():
                 if src.convert("RGBA").getchannel("A").getextrema()[0] < 255:
                     raise ValueError("Source contains alpha. Review it and use --keep-alpha or prepare a separate master.")
         easy = tool_root("easy", a.easy)
-        cmd = command(j, job, easy, a.action)
-        if a.action == "build" and (job / "gestures.json").exists():
-            cmd = [sys.executable, str(Path(__file__).with_name("gestures.py").resolve()),
-                   str(job / "gestures.json"), *cmd[1:]]
+        cmd = command(j, job, easy, a.action, a.device)
         if a.trace_crops:
             if a.action not in ("m0", "split"):
                 raise ValueError("--trace-crops requires m0 or split")
@@ -323,6 +452,9 @@ def main():
                               "p1/edges/report.json", "p1/qc/qc_report.json"]}
         targets = [job / name for name in required.get(stage, [])]
         extra = {}
+        if stage == "model_input":
+            from delivery import checked_neutral
+            targets.extend(checked_neutral(job / "neutral", j["source"]))
         if stage == "build":
             extra["variant"] = a.variant or "avatar"
             targets.extend(verified_build(job, extra["variant"]))
@@ -336,7 +468,11 @@ def main():
         if stage == "release":
             targets.append(verify_archive(job, j["reviews"][-1]["variant"]))
         if stage == "movie" and not j.get("shot_only", False):
-            targets.extend(verify_performance(job, j, a.delivery or job/"delivery"))
+            from delivery import checked_replay, current_paths
+            dest = (a.delivery or current_paths(job)[1]).resolve()
+            targets.extend(verify_performance(job, j, dest))
+            targets.extend(checked_replay(dest))
+            extra["delivery"] = str(dest)
         files.update(targets)
         if ledger in files:
             raise ValueError("The ledger cannot be its own evidence")
@@ -358,11 +494,15 @@ def main():
             edge = load(job / "p1/edges/report.json")
             if not edge["roundtrip"] or edge["psd_sha256"] != sha(job / "p1/avatar.psd"):
                 raise ValueError("P1.5 roundtrip failed or is stale")
+            qc = load(job / "p1/qc/qc_report.json")
+            if not qc.get("pass") or qc.get("all_errors"):
+                raise ValueError(f"分层验收尚未通过，请检查 p1/qc/qc_report.json {qc.get('all_errors')}")
         j["reviews"].append(dict(time=now(), stage=stage, note=a.note,
                                  files=[fingerprint(p) for p in sorted(files)], **extra))
         save(ledger, j)
         stage = validate(j)
-    steps = [v for v in ACTIONS.get(stage, []) if not (v == "split" and j["target"] == "from-psd")]
+    excluded = {"split"} if has_psd(j) else {"inventory", "adopt"}
+    steps = [v for v in ACTIONS.get(stage, []) if v not in excluded]
     print(json.dumps(dict(target=j["target"], brief=j["brief"], next_review=stage, actions=steps,
                           reviewed=[r["stage"] for r in j["reviews"]]), ensure_ascii=False, indent=2))
 

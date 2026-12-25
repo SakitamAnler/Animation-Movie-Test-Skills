@@ -17,7 +17,8 @@ class SdkOnboarding(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.home = Path(tmp.name).resolve()
         self.env = dict(os.environ, CODEX_HOME=str(self.home), PYTHONUTF8="1")
-        for name in ("CUBISM_CORE", "THA4_ROOT", "EASYVTUBER_ROOT", "LIVE_SKILL_ROOT"):
+        for name in ("CUBISM_CORE", "THA4_ROOT", "EASYVTUBER_ROOT", "LIVE_SKILL_ROOT",
+                     "LIVE2D_DEVICE", "LIVE2D_THA4_WEIGHTS", "COMFY_PYTHON"):
             self.env.pop(name, None)
         self.skill = self.home / "skills/live2d"
         self.cfg = self.home / "live2d-runtime/local.json"

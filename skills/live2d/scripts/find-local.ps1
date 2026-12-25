@@ -12,7 +12,7 @@ function Find-Live2DLocalPaths {
         $probe = if ($Marker) { Join-Path $item $Marker } else { $item }
         if (Test-Path -LiteralPath $probe -PathType Leaf) {
             $node = Get-Item -LiteralPath $item
-            $path = if ($node.LinkType -and $node.PSObject.Methods['ResolveLinkTarget']) {
+            $path = if ($node.Name -notmatch '^python' -and $node.LinkType -and $node.PSObject.Methods['ResolveLinkTarget']) {
                 $node.ResolveLinkTarget($true).FullName
             } else { $node.FullName }
             if (-not $seen.ContainsKey($path)) {
@@ -24,7 +24,7 @@ function Find-Live2DLocalPaths {
 }
 
 $configFile = Join-Path $codex 'live2d-runtime/local.json'
-$cfg = if (Test-Path -LiteralPath $configFile) { Get-Content -LiteralPath $configFile -Raw | ConvertFrom-Json }
+$cfg = if (Test-Path -LiteralPath $configFile) { Get-Content -LiteralPath $configFile -Encoding UTF8 -Raw | ConvertFrom-Json }
 $cores = @($env:CUBISM_CORE, $cfg.CUBISM_CORE)
 foreach ($dir in @("$root/.live-tools", $root)) {
     if (Test-Path -LiteralPath $dir -PathType Container) {
@@ -34,6 +34,13 @@ foreach ($dir in @("$root/.live-tools", $root)) {
     }
 }
 [pscustomobject]@{
+    COMFY_PYTHON = @(Find-Live2DLocalPaths @($env:COMFY_PYTHON, $cfg.COMFY_PYTHON, "$root/python_embeded/python.exe",
+        "$root/python_embedded/python.exe", "$root/ComfyUI_windows_portable/python_embeded/python.exe",
+        "$root/ComfyUI/.venv/Scripts/python.exe", "$root/ComfyUI/ComfyUI/.venv/Scripts/python.exe",
+        "$root/ComfyUI/ComfyUI/.venv/bin/python",
+        "$root/ComfyUI/.venv/bin/python", "$root/ComfyUI/venv/bin/python", "$root/ComfyUI/venv/Scripts/python.exe"))
+    LIVE2D_THA4_WEIGHTS = @(Find-Live2DLocalPaths @($env:LIVE2D_THA4_WEIGHTS, $cfg.LIVE2D_THA4_WEIGHTS) 'upscaler.pt')
+    LIVE2D_DEVICE = if ($env:LIVE2D_DEVICE) { $env:LIVE2D_DEVICE } elseif ($cfg.LIVE2D_DEVICE) { $cfg.LIVE2D_DEVICE } else { 'auto' }
     Python = @(Find-Live2DLocalPaths @($cfg.Python, "$root/.easy-env/Scripts/python.exe", "$root/.venv/Scripts/python.exe",
         "$root/.easy-env/bin/python", "$root/.venv/bin/python"))
     EASYVTUBER_ROOT = @(Find-Live2DLocalPaths @($env:EASYVTUBER_ROOT, $cfg.EASYVTUBER_ROOT, "$root/EasyVtuberLive2D",

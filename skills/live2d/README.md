@@ -12,6 +12,12 @@
 
 ## 怎么说
 
+**[第一次使用，按已有素材选一句](references/start.md)**　·　[缺少的项目怎么补](references/dependencies.md)　·　[按问题返修](references/dialogue.md)
+
+> $live2d 我刚下载好，先帮我检查环境。能复用的工具继续用，需要我做的事单独说明。
+
+> $live2d 这是已有模型 ZIP。沿用待机动作，检查双手与头发，给我演示视频和能导入的角色包。
+
 > $live2d 用这张最终图做可以导入 VTube Studio 的模型和五秒演示。保留姿势和颗粒。手指后面的头发、刘海、编发和耳后分别检查。补画用本机 ComfyUI，按 4096×4096 原图坐标完成。
 
 > 先给我看实际拆层的分区图，把手拿开看看后面有没有断发。这个位置重新补，脸和衣服不动。
@@ -42,6 +48,8 @@
 
 ## 从仓库安装
 
+**[先看外部项目清单与下载入口](references/dependencies.md)**。只用一个 `$live2d` 入口。EasyVtuberLive2D 负责分层、编译与回读，live 负责编排与渲染。只有从立绘或 PSD 建模才要用 PyTorch、THA4 源码和五个模型文件。
+
 **首次制作模型或出片**　请在电脑上打开 [Live2D 官方中文下载页](https://www.live2d.com/zh-CHS/sdk/download/web/)，阅读并按需同意页面条款，在 **Cubism SDK for Web** 下选择“下载最新版”。将 ZIP 解压到固定位置，找到含有 `Core/live2dcubismcore.min.js` 的目录。仅拆分 PSD 可跳过此步。
 
 安装后直接告诉 Codex「`$live2d 配置 SDK，解压目录是 D:/Tools/CubismSdkForWeb`」，或在本模块目录执行 `python install.py --configure-core "D:/Tools/CubismSdkForWeb"`。换成自己的路径。已有官方 Web SDK 时可沿用，无需重复下载。
@@ -59,9 +67,17 @@ python install.py --install --easy "D:/tools/EasyVtuberLive2D" --live "D:/tools/
 python install.py --install --with-tools
 ~~~
 
+**已有 ComfyUI 和 PyTorch** 时，用下面一行替换上面的基础安装。安装器在技能自己的目录创建环境，只补其中缺少的包。把示例改为实际解释器路径。旧版用户在 `--install` 后加 `--update`。
+
+~~~powershell
+python install.py --install --with-tools --comfy-python "D:/ComfyUI/.venv/Scripts/python.exe" --device auto
+~~~
+
+**如果只缺 THA4**，可用 `--tha4` 指向源码，`--tha4-weights` 指向已有权重目录或原版 ZIP。阅读[作者的模型许可 CC BY-NC 4.0](https://github.com/pkhungurn/talking-head-anime-4-demo#disclaimer)并确认下载后，可执行 `python install.py --configure --with-tha4`，完整权重 ZIP 约 610 MB。AMD 机器务必用配置的解释器执行 `scripts/live2d.py doctor --target full --probe-teacher`。查看[设备选择、回退与验证方法](references/dependencies.md#amd-和其他设备)。
+
 - 新安装只向技能目录写入 `live2d`。安装器把缺少的 Easy 和 live 放到独立的 `live2d-runtime` 目录，使用已测试的 [Easy 版本](https://github.com/yuyuyzl/EasyVtuberLive2D/tree/15f60358a878a5ebeaee89d645e5e307fd337067) 与 [live 版本](https://github.com/vibe-motion/live/tree/dcc5ee8384497c351b725ec1eff23ba17c16377d)。已有工具会继续沿用，安装器保留用户自己安装的其他技能。
 - 默认安装到 `~/.codex/skills/live2d`。可设置 `CODEX_HOME` 或指定 `--home`。本地工具路径写进同一 Codex 主目录的 `live2d-runtime/local.json`，不进入仓库。后续以其中的 Python 运行脚本，环境变量可覆盖路径。
-- 更新使用 `--install --update`，原技能和配置会备份到同一 Codex 主目录下的 `backups`。不要直接在已经安装的副本里运行安装器。随后在可用该技能的新对话里调用 `$live2d`。
+- 更新技能从最新仓库使用 `--install --update`，原技能和配置会备份到同一 Codex 主目录下的 `backups`。只配置依赖则可[在已安装副本中使用 `--configure`](references/dependencies.md#只下载了技能文件夹)。随后在可用该技能的新对话里调用 `$live2d`。
 - `--with-tools` 不会获取权重、SDK、VTube Studio、ComfyUI、GPU 版 PyTorch 或用户角色。缺少授权依赖时会指出具体环节。已有运行模型的用户可以跳过生图和 THA4。
 - 使用时直接说“`$live2d` 按原图完成 VTS 角色和演示，保留双手动作、头发和表情联动，自己复查交付”。执行者负责绘制层级表、按角色创建绑定和动作检查计划，不用用户先学参数名。
 

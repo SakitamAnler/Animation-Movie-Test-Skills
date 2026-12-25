@@ -6,12 +6,13 @@
 
 ## 1　环境与信任边界
 
-先读 [仓库安装说明](../README.md)。`S` 表示本技能根，`E` 表示 EasyVtuberLive2D 根，`L` 表示 live 根，`J` 表示单次任务目录。环境变量只为当前会话设置。依赖来自用户认可的本地安装。工作流、Python 脚本和 Core JS 会执行代码，先识别来源。不要执行素材包里不明脚本。
+先读 [依赖和设备选择](dependencies.md) 与 [仓库安装说明](../README.md)。`S` 表示本技能根，`E` 表示 EasyVtuberLive2D 根，`L` 表示 live 根，`J` 表示单次任务目录。环境变量只为当前会话设置。依赖来自用户认可的本地安装。工作流、Python 脚本和 Core JS 会执行代码，先识别来源。不要执行素材包里不明脚本。
 
 在 Windows 上，先在用户项目根执行只读路径探测。脚本只列出候选，不导入或启动找到的代码。项目安装时将 `$S` 换成当前技能实际路径。
 
 ~~~powershell
-$S = (Resolve-Path "$HOME/.codex/skills/live2d").Path
+$homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
+$S = (Resolve-Path "$homeDir/skills/live2d").Path
 $localTools = & "$S/scripts/find-local.ps1"
 $localTools | ConvertTo-Json
 ~~~
@@ -27,11 +28,11 @@ $env:THA4_ROOT = $localTools.THA4_ROOT[0]
 $ctl = "$S/scripts/live2d.py"
 $env:PYTHONUTF8 = "1"
 $env:NB3_BACKEND = "manual"
-& $py $ctl doctor --target full
-& $py "$E/scripts/env_doctor.py" --target full_moc3 --tier fullbody --quality balanced --concurrency 1
+& $py $ctl doctor --target full --probe-teacher
 ~~~
 
-- `doctor` 检查当前 Python、包、脚本、权重路径及命令是否存在。退出 2 时读缺项。它不测试 CUDA、显存、模型质量或授权。以 Easy 的 `references/environment_and_backends.md` 和 `env_doctor.py` 做下一步诊断。新环境检查 `self_test.py` 和 `test_v9.py` 的用法后运行相应自测。
+- `doctor` 检查 Python、源码、权重文件清单及设备候选，退出 2 时读缺项。`--probe-teacher` 校验五个文件并跑两次真实推理。Easy 自带的 `env_doctor.py` 按 CUDA/MPS 与默认权重目录判定，可能漏掉 CPU、DirectML 或外置权重。此时核对本技能的实际探测及构建报告。模型能否交付仍由上游审查和审片决定。
+- `step … build` 通过 `teacher_build.py` 在子进程中对固定版本的 Easy 选择设备、指定权重、限制口型批量。保留原有的采样、手势扩展与编译审核。结果见 `build/p2/teacher-runtime.json`。仅执行 `workflow.py` 无法复现这些设置。临时指定设备时，预检与实际构建传同一个 `--device`。
 - `psd` 用 `doctor --target psd` 和上游 `--target p1_psd`，无需教师、Core 和 live。`model` 用 live 做内部动作检查。`video` 不需 ComfyUI、THA4 和教师训练，仍需官方 Core、Easy 光栅器和 live。
 - 只在需要时加载 `E/SKILL.md` 及当前步骤引用。发现版本不同先核对脚本 `--help`、结构和目录命名。缺少依赖时先完成可独立的部分，说明哪一步受影响。不要自动下载大权重、改全局环境或误动其他项目。
 - 执行命令后检查 `$LASTEXITCODE` 和文件。`manual` 有一个可预期停点，明确报 `Manual backend active` 且产生了对应任务时转入 [本地生成](comfy.md)。其他非零退出先诊断。不要把一整页命令盲目串行执行。
@@ -142,6 +143,9 @@ $archive = "$J/release/${variant}_VTS.zip"
 
 ## 6　从现有输入接手
 
+- **第一次从模型或 ZIP 制作**。先走 [首次接手流程](start.md#现成模型到最终视频)。`step "$J" inspect --execute` 自动做中立回读。`step "$J" perform --execute` 生成镜头和动作证据。已生成视频、只有动作检查中断时用 `step "$J" verify --execute`。它保留已有报告并创建新的检查目录。`current-take.json` 保存当前的镜头、动作报告和交付路径，下一次 `guide --job "$J" --json` 可接着做。
+- **先检查 PSD**。`guide --source "$psd" --job "$J" --begin --brief "$actualRequest"` 按现有 PSD 建档。只查分层时加 `--target psd`，只交付模型时加 `--target model`。执行 `step "$J" inventory --execute`，查看 `raw/inventory.json` 中的实际画布、层序、分组、蒙版、显隐、混合方式、清单和缺失记录。没有标签不能据此断言某一层缺画。
+- **接入已精修的 PSD**。若 `can_stage` 为真且与原画一致，执行 `step "$J" adopt --master "$master" --execute`。现有母图应为同坐标 PNG。脚本会重读清单、图层和哈希，在空闲的 `p1` 目录保留一份工作副本。没有母图时可先省略 `--master` 检查发片。撤层对照仍需同源母图。`adopt` 不会写入任何审核结论。
 - **已有正式模型**。`init "$J" --target video --source "$M" --brief "…"`。先回读 `neutral`，审查后用 `review "$J" model_input --note "$notes" --files "$J/neutral/report.json"`。接 [实际动作与检查](performance.md)。只有用户明确只要局部镜头时才在 init 加 `--shot-only`，审查独立影片后登记实际视频。做片时不需要补 PSD 或教师报告。只查串动可直接执行隔离测试。
 - **已有 PSD**。`--target from-psd` 会复制一份到 `raw/avatar.psd`。原文件保持不动。确认是否为兼容的平层 RGBA，补齐同源 manifest、默认复合、同尺寸原画及 `work/orig_normalized.png`。如已过 P1.5，把已核对的 PSD 复制到 p1/avatar.psd，并接入对应的 `edges`、`qc` 报告，复核 PSD 哈希。不可重复做边缘精修。普通美术 PSD 先在副本展开组、烘焙特殊混合，按上游规范重建可追溯图层并核对合成。只有一张扁平预览时回到母图路线。
 - **未精修 PSD**。用独立的原始目录 `$raw`，调用 `p15_edges.py --psd "$raw/avatar.psd" --manifest "$raw/layers_manifest_avatar.json" --orig "$master" --tag avatar --out-dir "$J/p1"`，核对本版本输出和缺失的 QC。仅在新建副本内操作。随后从第 4 节开始。

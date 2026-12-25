@@ -49,13 +49,20 @@ def stage(model, out, motion):
     print(out/model.name)
 
 
-def make_checks(plan, samples, ranges):
+def validate_plan(plan, ranges=None, drawables=None):
+    """Catch missing controls and wrong mesh names before rendering a full movie."""
     groups, hands = plan["groups"], plan["visible_hands"]
-    if hands not in (0,1,2):
+    if type(hands) is not int or hands not in (0,1,2):
         raise ValueError("Check how many visible hands need animation")
     required = {"head","expression","body","hair"} | {f"hand{i+1}" for i in range(hands)}
-    if not required <= groups.keys() or not all(groups[k] for k in required):
-        raise ValueError("Missing performance group")
+    missing = [k for k in sorted(required) if not groups.get(k)]
+    if missing:
+        raise ValueError(f"缺少必要的动作组 {missing}。请按实际可见手数检查 performance.json。")
+    for group, controls in groups.items():
+        if not isinstance(controls, list) or not all(isinstance(c, str) and c for c in controls):
+            raise ValueError(f"动作组 {group} 需要参数名称列表。")
+        if ranges is not None and set(controls) - set(ranges):
+            raise ValueError(f"{group} 含模型没有的参数 {sorted(set(controls) - set(ranges))}，请核对 neutral/controls.json。")
     seen = set()
     for name in required:
         if name.startswith("hand") and len(set(groups[name])) < 3:
@@ -64,24 +71,36 @@ def make_checks(plan, samples, ranges):
             if seen.intersection(groups[name]):
                 raise ValueError("Hand controls must be independently addressable")
             seen.update(groups[name])
-    track_report(samples, ranges, {p for group in groups.values() for p in group})
-    cases, poses, covered = [], [], set()
+    covered = set()
     for p in plan["probes"]:
         group, parameter = p["group"], p["parameter"]
-        if parameter not in groups[group] or not p["fixed"] or p["target"] in p["fixed"]:
+        if (parameter not in groups.get(group, []) or not isinstance(p["fixed"], list)
+                or not p["fixed"] or p["target"] in p["fixed"]):
             raise ValueError(f"Invalid isolation group {group}")
+        if drawables is not None:
+            unknown = {p["target"], *p["fixed"]} - set(drawables)
+            if unknown:
+                raise ValueError(f"{parameter} 指向不存在的网格 {sorted(unknown)}，核对实际模型后再渲染。")
         if not math.isfinite(p["min_px"]) or p["min_px"] <= 0:
             raise ValueError("Specify a positive visible displacement in source pixels")
-        vals = [f[parameter] for f in samples]
-        lo, hi = vals.index(min(vals)), vals.index(max(vals))
-        poses.extend([{parameter: vals[i]} for i in (lo,hi)])
-        cases.append(dict(parameter=parameter, group=group, lo=lo, hi=hi, target=p["target"],
-                          min_px=p["min_px"], fixed=p["fixed"]))
         covered.add((group,parameter))
     for group in required:
         if group.startswith("hand") or group == "hair":
             if any((group,k) not in covered for k in groups[group]):
                 raise ValueError("Missing independent movement tests for " + group)
+
+
+def make_checks(plan, samples, ranges):
+    validate_plan(plan)
+    track_report(samples, ranges, {p for group in plan["groups"].values() for p in group})
+    cases, poses = [], []
+    for p in plan["probes"]:
+        group, parameter = p["group"], p["parameter"]
+        vals = [f[parameter] for f in samples]
+        lo, hi = vals.index(min(vals)), vals.index(max(vals))
+        poses.extend([{parameter: vals[i]} for i in (lo,hi)])
+        cases.append(dict(parameter=parameter, group=group, lo=lo, hi=hi, target=p["target"],
+                          min_px=p["min_px"], fixed=p["fixed"]))
     return cases, poses
 
 
@@ -211,6 +230,8 @@ def pack(model, proof, shot, out, note):
 
 
 def produce(args, model, easy):
+    plan = load(args.plan)
+    validate_plan(plan)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     child = [sys.executable, Path(__file__).with_name("shot.py").resolve(), "--easy", easy]
@@ -225,7 +246,6 @@ def produce(args, model, easy):
     folder = out / "runtime" / ("model_" + model.name.removesuffix(".model3.json"))
     stage(model, folder, args.motion)
     target = folder / model.name
-    plan = load(args.plan)
     tracked = sorted({n for vs in plan["groups"].values() for n in vs})
     subprocess.run(child + ["--model", target, "--idle", "--fps", str(args.fps),
                     "--size", *map(str,args.size), "--out", out/"shot",

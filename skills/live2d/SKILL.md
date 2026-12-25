@@ -1,24 +1,61 @@
 ---
 name: live2d
-description: 从立绘拆层、绑定手势与发摆，生成 VTube Studio 模型和演示视频。也可从分层 PSD 或现有 Live2D 模型开始，修复发片遮挡、手边白边和动作串动，回放待机动作。
+description: 从立绘拆层、绑定手势与发摆，生成 VTube Studio 模型和演示视频。支持首次安装检查、依赖配置、从 PSD 或 VTS 模型 ZIP 接手、继续上次工程、修复白边断发和动作串动。用户说 live2d 怎么用、只查环境、导入模型、做待机、检查手势或输出实模短片时适用。
 metadata:
   short-description: 从立绘拆层、绑定手势与发摆，生成 VTube Studio 模型和演示视频
 ---
 
 # live2d
 
-**首次使用与配置 SDK**　安装后第一次调用、用户只说“配置 SDK”或开始模型制作与出片时，先检查本地配置和可信路径。仅做 PSD 时跳过这项检查。配置环境无需先提供角色。
+## 收到第一句话怎么接
+
+用户只用 `$live2d`。你负责查找、安装已获授权的依赖、实际制作、审片、修复和交付。**先看本轮需求、附件和已选工程，再决定是否需要提问。** 不把命令表、内部阶段名或环境检查 JSON 原样发给用户。
+
+| 用户现在给了什么 | 第一步 | 接下来 |
+| --- | --- | --- |
+| 只有 `$live2d`，没有上下文 | 用下方三句引导，允许用户直接发文件。确认后只走对应路线 | 无需先提供硬件型号、路径清单或工作流参数 |
+| “先检查”“我装好了”“还要装什么” | 读 [首次接手流程](references/start.md)，用 `guide --target full` 检查，已知只出片或拆层则换目标 | 告知哪些能做、可以代办什么、哪一步需要本人。不要先索要角色 |
+| 立绘、PSD、模型 ZIP 或目录 | 用 `guide --source` 识别，先看图或读取模型。已有明确要求时直接建档制作 | 说明将保留哪些内容、预计交付物和当前阻塞。明确的文件不重复确认 |
+| 已有任务或“继续上次” | 已知版本用 `guide --job`。没给路径就从当前工作区用 `guide --resume` 找工程，再核对原件和记录 | 多个候选按对话中确认的角色与版本选择。无法区分才询问。保留之前认可的版本 |
+| “这里有白边”“手和衣服一起扭” | 先查看指定版本并复现最小问题，读 [返修对话](references/dialogue.md) | 修最早产生问题的步骤，复查同一段动作。禁止直接换母图 |
+
+**没有素材和目标时可这样说**
+
+“你可以发一张立绘，我会做成能导入 VTube Studio 的模型，附一段用这个模型跑出来的演示。已有 PSD、模型文件夹或 ZIP 也可以直接发。如果想先看看电脑能做哪一步，回复「检查环境」就行。”
+
+**回复先给用户能做的下一件事。** 检查结果按“现在能做”“我来处理”“需要你”整理，省略空项。已有路径时先验证，能代办的就继续做。仅当需要用户选择时明确解释原因，给出可以直接回复的中文选项。缺文件时给官方链接、解压位置、需要回传的路径和补完后如何继续。
+
+**进度反馈要有证据。** 首次说明当前素材、目标和能先做的事。分层阶段展示真实分区和撤开手、头发后的接缝。动作阶段展示双手与发片实际回放。用户只要最终效果时自行完成这些审查，不逐层等确认。最后先给可打开的视频、带动作模型包和使用说明，再给工程证据和仍未验证的范围。
+
+## 只检查这次用到的项目
+
+用户只调用 `$live2d`。首次安装、收到新角色或遇到依赖错误时，按 [项目依赖、ComfyUI 复用与 AMD 检查](references/dependencies.md) 检查环境。**先用中文告诉用户本次哪些项目已经可用、还缺什么、分别影响哪一步，再开始耗时的拆层或补画。** 对缺少的项目提供下表对应链接和可执行的下一步，不要等编译失败才解释。若只问安装或设备，先完成环境检查，无须提供角色。
+
+| 目标 | 实际依赖 | 可跳过 |
+| --- | --- | --- |
+| 只拆 PSD | Python 基础包和 [EasyVtuberLive2D](https://github.com/yuyuyzl/EasyVtuberLive2D)。需补画时用已有的 [ComfyUI](https://github.com/Comfy-Org/ComfyUI)、工作流和本地模型 | live、THA4、Web Core |
+| 已有模型出片 | Easy 负责模型回读，[live](https://github.com/vibe-motion/live) 负责编排，另需 [Node.js](https://nodejs.org/)、Web Core 和 FFmpeg（可用 imageio-ffmpeg） | THA4、PyTorch、ComfyUI 服务 |
+| 从立绘或 PSD 建模 | 上述制作和出片组件，加 [PyTorch](https://pytorch.org/)、[THA4 源码](https://github.com/pkhungurn/talking-head-anime-4-demo) 和 [五个 mode_07 权重](https://github.com/pkhungurn/talking-head-anime-4-demo#download-the-modelsdataset-files) | 离线出片可跳过 VTube Studio 实机跟踪 |
+
+1. `--with-tools` 只补 Easy、live 和基础 Python 包。优先寻找用户的 ComfyUI 解释器，用 `--comfy-python` 将其包接入隔离环境。不要在原环境改 torch、装后端或卸载插件。借用 Python 无需运行 ComfyUI 服务。
+2. 分开检查教师源码与权重。支持 `--tha4` 和 `--tha4-weights` 指定目录或权重 ZIP。用户知悉 [权重许可 CC BY-NC 4.0](https://github.com/pkhungurn/talking-head-anime-4-demo#disclaimer) 及约 610 MB 下载量后，可选 `--with-tha4` 补齐。已装的技能从最新仓库运行安装器，加 `--install --update` 保留配置。
+3. 完整建模用配置的 Python 运行 `scripts/live2d.py doctor --target full --probe-teacher`。AMD 先检查 ROCm/HIP，已有 DirectML 可试运行，CPU 也能跑真实教师。报告实际后端及回退原因，不能把设备识别当作推理成功。只做 PSD 或视频分别用 `--target psd` 或 `--target video`，不加载教师。
+4. [只下载了技能文件夹](references/dependencies.md#只下载了技能文件夹)的用户可直接从当前技能目录运行 `install.py --configure` 加所需参数。先检查再补缺项，无需重新安装技能。旧版安装器缺少该选项时才从仓库更新。
+
+## 准备 Web Core
+
+首次调用涉及模型、出片或用户只说“配置 SDK”时，先检查本地配置和可信路径。仅做 PSD 时跳过这项检查。配置环境无需先提供角色。
 
 - 缺少或找不到 Core 时，直接给用户可点击的 [Live2D 中文官网 · 下载 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/)。说明由本人阅读条款并决定是否同意，选择 Web 栏下的“下载最新版”，解压到固定位置，然后只需告诉你解压路径。不要代签、镜像 SDK 或索要用户上传 SDK。可以继续不依赖 Core 的阶段。
 - 用户已提供 SDK 路径时，定位包含 `Core/live2dcubismcore.min.js` 的目录。对已安装技能执行 `python "<技能目录>/install.py" --configure-core "<SDK 目录>"`，用配置的解释器运行 `scripts/live2d.py doctor --target video`，建模另查 `full`。核对 `CUBISM_CORE`、环境变量覆盖和其他缺项。已有可用配置就沿用，不反复提醒。仅检查路径不代表实模验证通过。
 
-调用 `$live2d` 后接手整个任务。用户只输入技能名时，先核对本轮附件与已选工程。已有明确目标就继续执行。没有素材或目标时，简短询问要从立绘、分层 PSD 还是已有模型开始，提示可直接附文件。不要求用户先调用其他技能。
+## 一直做到可回放的交付
 
 **正式成品默认包含可在 VTube Studio 加载后播放的动作。** 先读 [完整动作与同源出片](references/performance.md)。执行者主动确认可见手数和真实绑定，检查角色的手臂、腕、手指、转头、表情、身体、分区发摆与回位。优先采用用户认可版本的 `IdleAnimation`。新角色没有待机时，先依据真实分层和实际控制编排，写入独立运行包后回读该包渲染。禁止用通用面部场景代交完整演示。
 
 **交付门槛**　上游基础包只作为输入。`performance.py produce` 生成运行副本、视频和动作检查，审片后用 `pack` 交付 `VTS-with-idle.zip` 与 `performance.mp4`，再解压抽帧复核。能力缺失就定位到具体图层、参数或动作，返回制作。不得把声明“模型支持手腕”、单次隔离测试或镜头移动当作成片已有手势。若用户明确只要 PSD 或局部诊断，按要求停在该范围。
 
-负责把用户的目标做完。用户说一次 `$live2d` 即可。你负责定位依赖、看图、跑命令、记录判断、返工和交付。每个阶段只读相关指南。除非用户只要方法，否则要实际操作文件和验证成品。
+从已有模型接手走 `inspect → model_input 审查 → perform → deliver → movie 审查`。`deliver` 会从实际交付 ZIP 解压、重播并比对关键帧。中断后按 `guide --job` 的结果执行 `replay` 或恢复上一步。新角色在基础模型包审查后进入同一表演流程。详情见 [首次接手与续做](references/start.md)。
 
 ## 先确定这次从哪里接手
 
@@ -38,7 +75,7 @@ metadata:
 
 ## 联动顺序与边界
 
-1. 找到本技能根目录 `S`。阅读 [环境与阶段命令](references/runbook.md)，运行 `scripts/live2d.py doctor`。以显式路径或环境变量定位可信的 EasyVtuberLive2D 与 live。不要从不明工程目录自动执行脚本。保留两个上游原件。
+1. 找到本技能根目录 `S`。按 [首次接手流程](references/start.md) 和 [环境与阶段命令](references/runbook.md) 执行与目标匹配的检查。以显式路径或环境变量定位可信的 EasyVtuberLive2D 与 live。不要从不明工程目录自动执行脚本。保留两个上游原件。
 2. 先读 `EASYVTUBER_ROOT/SKILL.md` 及对应阶段的 references，调用其真实脚本。已有模型可从 Easy 的 Core 回读进入。默认本地 ComfyUI 接 `manual`，用户指定的生图服务和项目要求优先。没有授权不得切换云端、付费服务或上传素材。
 3. 再读 `LIVE_SKILL_ROOT/SKILL.md`、`references/motion-recipes.md` 和 `references/custom-passes.md`，沿用其镜头设计和渲染入口。输入为已经核对的模型、参数、贴图。跳过 live 的重新生图、分层与整图变形步骤。用户不需要再点名第二个技能。
 4. 工程写入技能目录以外的独立版本目录。脚本默认预览命令，`step --execute` 才启动上游。人工审片由执行者实际查看，不能以“用户没反对”代替。不要为通过门限伪造审核、抽样、时间戳或报告。

@@ -2,7 +2,9 @@
 import hashlib
 import json
 import os
+import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 
@@ -20,7 +22,8 @@ def local_settings():
     config = home / "live2d-runtime/local.json"
     if here.parent.parent == home/"skills/live2d" and config.is_file():
         settings = load(config)
-        for k in ("EASYVTUBER_ROOT", "LIVE_SKILL_ROOT", "THA4_ROOT", "CUBISM_CORE"):
+        for k in ("EASYVTUBER_ROOT", "LIVE_SKILL_ROOT", "THA4_ROOT", "CUBISM_CORE",
+                  "LIVE2D_DEVICE", "LIVE2D_THA4_WEIGHTS", "COMFY_PYTHON"):
             value = settings.get(k)
             if value:
                 os.environ.setdefault(k, value)
@@ -78,5 +81,9 @@ def add_scripts(name, value):
 def run_cli(main):
     try:
         main()
+    except subprocess.CalledProcessError as exc:
+        raise SystemExit(f"步骤执行失败，退出码 {exc.returncode}。请按上方原因处理，再用 guide --job 检查可续做的步骤。") from exc
+    except zipfile.BadZipFile as exc:
+        raise SystemExit("模型 ZIP 无效或内容校验失败，请保留原件，核对下载是否完整。") from exc
     except (ValueError, OSError, KeyError, RuntimeError, TypeError, ImportError) as exc:
         raise SystemExit(f"ERROR: {exc}") from exc

@@ -2,6 +2,8 @@
 
 用户只需说“用 `$live2d` 做最终效果”。执行者负责下面的操作。目标是模型导入后有待机表演，视频来自同一模型、同一动作文件。把上游基础 ZIP 和最终带动作 ZIP 分开，用户拿到后者。
 
+推荐先用 [任务内的 inspect、perform 和 deliver](start.md#现成模型到最终视频)。以下分解命令用于定制与调试。`deliver` 包含打包和 ZIP 复播。只有动作检查中断时用 `step "$J" verify --execute`，只有复播中断时用 `step "$J" replay --execute`。已有目录保留，重做镜头用 `--take` 和 `--delivery` 选择独立版本。
+
 ## 1　先查模型，不猜参数
 
 使用 [实操手册](runbook.md) 的 `$S`、`$py`、`$J` 和 `$M`。已有 VTS 模型先只读 `.vtube.json`，核对 FileReferences.Model、IdleAnimation、物理、模型和纹理哈希。遇到多个版本对比安装目录和工程文件。不要从系统正在运行 VTS 推断当前显示的是哪个版本。无需动运行中的程序、配置或摄像头。
@@ -56,5 +58,5 @@ $runtime = (Get-ChildItem "$take/runtime" -Recurse -Filter "*.model3.json" | Whe
 & $py $P pack --model "$runtime" --shot "$take/shot" --proof "$take/proof" --out "$J/delivery" --visual-review "$notes"
 ~~~
 
-4. 解压 `delivery/VTS-with-idle.zip` 到新目录，使用解压出的 entry 与同尺寸同帧率 `shot.py --idle --frames …` 重跑手势峰值和首尾。对比模型、贴图、动作及抽帧哈希。用户收到带待机动作的 ZIP、`performance.mp4`、`delivery.json`、源工程和限制。`delivery.json` 记录离线验证，实机加载与面捕证据另列。
+4. 分开执行上面的 `pack` 时，还要运行 `& $py $ctl step "$J" replay --take "$take" --delivery "$J/delivery" --execute`。它将 `delivery/VTS-with-idle.zip` 解压到临时目录，按相同画幅和帧率重跑手部和发摆峰值及首尾，对比模型、贴图、动作及每个选中原始帧。用户收到带待机动作的 ZIP、`performance.mp4`、`使用说明.md`、`delivery.json`、`replay.json`、源工程和限制。实机加载与面捕证据另列。
 5. 用户只想看已导入模型的效果时，可直接用 `shot.py --model … --idle --out …`。完整交付仍须用 `performance.py verify --model … --shot … --plan … --out …` 与 pack 补齐检查。用户配置和身份信息留在私有工程内。公开模型前检查该模型所有引用资源与设置，绝不能把私人运行包放入技能仓库。

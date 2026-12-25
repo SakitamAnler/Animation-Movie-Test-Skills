@@ -144,7 +144,8 @@ def main():
     src = Path(argv[1]) / (argv[2] + ".psd")
     if sha(src) != cfg["psd_sha256"]:
         raise ValueError("Gesture profile belongs to another PSD")
-    sys.path.insert(0, str(entry.parent))
+    if str(entry.parent) not in sys.path:
+        sys.path.insert(0, str(entry.parent))
     import p3_compiler
     extend_compiler(p3_compiler, cfg, Path(argv[3]) / "gesture-evidence")
     sys.argv = [str(entry), *argv]
