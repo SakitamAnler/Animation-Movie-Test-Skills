@@ -15,10 +15,10 @@
 
 ## Quick start
 
-**Holo cards** · Run this at the root of a local checkout containing `flashcard`. In a new session, ask Codex to [check the renderer](skills/flashcard/README.md#运行环境).
+**Holo cards** · Run this in your target project. In a new session, ask Codex to [check the renderer](skills/flashcard/README.md#运行环境).
 
 ~~~sh
-npx skills add . --skill flashcard -a codex
+npx skills add xiaobuhua/Animation-Movie-Test-Skills --skill flashcard -a codex
 ~~~
 
 **Live2D** · Run this in your target project.
@@ -65,18 +65,18 @@ a video rendered from that ZIP.
 Turn an illustration or photo into an offline interactive holographic card, a transparent animated WebP and a GIF with a backdrop.
 
 <p align="center">
-  <a href="docs/flashcard.md"><img src="assets/flashcard/orbit.webp" width="276" alt="A ringed planet tilts inside a gold frame as foil glints pass over its rings."></a>
+  <a href="assets/flashcard/crimson-crown.webp"><img src="assets/flashcard/crimson-crown.webp" width="45%" alt="Light sweeps across the crown and scarlet cloak as the portrait tilts."></a>
+  <a href="assets/flashcard/crimson-crown-turn.webp"><img src="assets/flashcard/crimson-crown-turn.webp" width="45%" alt="The card turns through 360 degrees to reveal a ruby, a crown and a stained-glass rose on the reverse."></a>
   <br>
-  <sub><strong>Aureole</strong> · 5.04 s front loop · <a href="skills/flashcard/examples/orbit.png">Source art</a> · <a href="skills/flashcard/examples/orbit.json">Settings</a></sub>
+  <sub><strong>The Crimson Crown</strong> · Foil highlights on the left · 360° turn on the right · <a href="assets/flashcard/crimson-crown.html">Interactive HTML</a></sub>
 </p>
 
 ~~~text
-$flashcard Make a two-sided holographic card from this image.
-Keep the artwork intact and put the title on the page.
-Include a transparent animation.
+$flashcard Use this character as a reference for a waist-up portrait against stained glass.
+Put the crown and ruby on the back. Include the interactive card and a transparent animation.
 ~~~
 
-Press F to flip a two-sided card in the HTML viewer. Animated exports loop the front.
+Open the [interactive HTML file](assets/flashcard/crimson-crown.html), select **Download raw file** and open the downloaded file in a browser. Drag to rotate, press **F** to flip and double-click to reset.
 
 [Module](skills/flashcard/) · [Walkthrough in Chinese](docs/flashcard.md) · [Renderer](https://github.com/deepslit/holo-card-3d) · [Back to directory](#skill-directory)
 

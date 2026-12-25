@@ -1,6 +1,22 @@
 # flashcard
 
-发一张 PNG、JPEG 或 WebP 给 Codex，输入 `$flashcard`。没有素材时可以先说「试做星环」。默认制作离线网页、透明 WebP 和带背景的 GIF。仅需交互版时说「只出网页」。
+<p align="center">
+  <a href="../../assets/flashcard/crimson-crown.webp"><img src="../../assets/flashcard/crimson-crown.webp" width="45%" alt="绯冠正面左右倾斜，流光扫过金冠和红披风。"></a>
+  <a href="../../assets/flashcard/crimson-crown-turn.webp"><img src="../../assets/flashcard/crimson-crown-turn.webp" width="45%" alt="卡片旋转一周，侧边闪过金光，背面是彩窗、王冠和红宝石纹章。"></a>
+  <br>
+  <sub><strong>绯冠</strong> · 左侧为正面流光 · 右侧为 360° 翻面 · <a href="../../assets/flashcard/crimson-crown.html">离线交互版 HTML</a></sub>
+</p>
+
+[打开绯冠交互版](../../assets/flashcard/crimson-crown.html)，在 GitHub 点 **Download raw file**，用浏览器打开下载的文件。横拖旋转，按 **F** 翻面，双击复位。[查看制作记录](../../docs/flashcard.md#演示记录)
+
+发一张 PNG、JPEG 或 WebP 给 Codex，输入 `$flashcard`。想试做同款，可附上角色图和下面的要求。默认制作离线网页、透明 WebP 和带背景的 GIF。仅需交互版时说「只出网页」。
+
+~~~text
+$flashcard 参考这张立绘重新画一张半身卡面，背景用深色彩窗。
+卡背用角色的王冠和红宝石做纹章，给我能翻面的网页和透明动图。
+~~~
+
+如果想直接使用原画，可以说「保留原图，只做闪卡效果」。没有素材时也可以[试做星环](#试做星环)。
 
 ## 运行环境
 

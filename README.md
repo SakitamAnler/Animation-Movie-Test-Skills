@@ -15,10 +15,10 @@
 
 ## 快速安装
 
-**全息闪卡**　从包含 `flashcard` 的本地合集根目录运行。首次使用时请 Codex [检查渲染环境](skills/flashcard/README.md#运行环境)。
+**全息闪卡**　在目标项目目录运行。首次使用时请 Codex [检查渲染环境](skills/flashcard/README.md#运行环境)。
 
 ~~~sh
-npx skills add . --skill flashcard -a codex
+npx skills add xiaobuhua/Animation-Movie-Test-Skills --skill flashcard -a codex
 ~~~
 
 **Live2D**　在目标项目目录运行。
@@ -61,17 +61,21 @@ $live2d 用原来的待机做一段循环演示。
 给一张立绘或照片，得到能拖动的离线全息闪卡、透明 WebP 和带背景的 GIF。
 
 <p align="center">
-  <a href="docs/flashcard.md"><img src="assets/flashcard/orbit.webp" width="276" alt="星环闪卡左右倾斜，金色行星环上滑过亮光，流沙沿下沿移动。"></a>
+  <a href="assets/flashcard/crimson-crown.webp"><img src="assets/flashcard/crimson-crown.webp" width="45%" alt="绯冠正面左右倾斜，流光扫过金冠和红披风。"></a>
+  <a href="assets/flashcard/crimson-crown-turn.webp"><img src="assets/flashcard/crimson-crown-turn.webp" width="45%" alt="卡片旋转一周，侧边闪过金光，背面是彩窗、王冠和红宝石纹章。"></a>
   <br>
-  <sub><strong>星环</strong> · 5.04 秒正面循环 · <a href="skills/flashcard/examples/orbit.png">透明原图</a> · <a href="docs/flashcard.md">复现与翻面</a></sub>
+  <sub><strong>绯冠</strong> · 左侧为正面流光 · 右侧为 360° 翻面 · <a href="assets/flashcard/crimson-crown.html">离线交互版 HTML</a></sub>
 </p>
 
+点上方的「离线交互版 HTML」，选择 **Download raw file**，再用浏览器打开下载的文件。横拖旋转，按 **F** 翻面，双击复位。
+
 ~~~text
-$flashcard 用这张图做一张可以翻面的流麻卡。
-保留原画，标题放在网页上，另给我一份透明动图。
+$flashcard 参考这张立绘，画一张彩窗背景的半身闪卡。
+保留金发、紫瞳和红披风，卡背用王冠和红宝石。
+给我能翻面的网页和一份透明动图。
 ~~~
 
-[技能与安装](skills/flashcard/) · [第一次做卡](docs/flashcard.md) · [星环配置](skills/flashcard/examples/orbit.json) · [返回目录](#技能目录)
+[技能与安装](skills/flashcard/) · [第一次做卡](docs/flashcard.md) · [绯冠制作记录](docs/flashcard.md#演示记录) · [返回目录](#技能目录)
 
 ## 制作教程
 

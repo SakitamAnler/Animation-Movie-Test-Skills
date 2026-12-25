@@ -2,7 +2,16 @@
 
 # 从一张图做出能翻面的闪卡
 
-## 先试星环
+<p align="center">
+  <a href="../assets/flashcard/crimson-crown.webp"><img src="../assets/flashcard/crimson-crown.webp" width="45%" alt="绯冠正面左右倾斜，流光扫过金冠和红披风。"></a>
+  <a href="../assets/flashcard/crimson-crown-turn.webp"><img src="../assets/flashcard/crimson-crown-turn.webp" width="45%" alt="卡片旋转一周，侧边闪过金光，背面是彩窗、王冠和红宝石纹章。"></a>
+  <br>
+  <sub><strong>绯冠</strong> · 左侧为正面流光 · 右侧为 360° 翻面 · <a href="../assets/flashcard/crimson-crown.html">离线交互版 HTML</a></sub>
+</p>
+
+[下载绯冠交互版](../assets/flashcard/crimson-crown.html)时，在 GitHub 选择 **Download raw file**。用支持 WebGL2 的浏览器打开下载的 HTML，横拖旋转、按 **F** 翻面、双击复位。点击「工艺」可以切换材质和灯光。
+
+## 先试一张卡
 
 在包含本模块的合集根目录安装。下方命令从当前检出版本读取技能。
 
@@ -12,11 +21,7 @@ npx skills add . --skill flashcard -a codex
 
 新开 Codex 会话，输入 `$flashcard 先检查环境，然后试做星环，给我能翻面的网页和循环动图。` 已有渲染器可以直接告诉 Codex 路径。第一次配置见[运行环境](../skills/flashcard/README.md#运行环境)。
 
-<p align="center">
-  <img src="../assets/flashcard/orbit.webp" width="276" alt="金色行星环从左到右闪动，卡框随角度变化，背景透出。">
-</p>
-
-用支持 WebGL2 的浏览器打开输出的 HTML。横拖到侧面时观察卡边，按 F 看卡背，双击回到正面。网页里的工艺面板可以试换材质。要把选中的效果用到动图上，把预设或选择告诉 Codex 再导出。
+「星环」是模块自带的[离线测试样例](../assets/flashcard/orbit.webp)。做自己的角色卡时，直接附上立绘或已有卡面。
 
 ## 换成自己的图
 
@@ -40,13 +45,14 @@ $flashcard 继续上次工程，保留当前版本。
 
 ## 演示记录
 
-使用本模块的[原创星环图](../skills/flashcard/examples/orbit.png)和[配置](../skills/flashcard/examples/orbit.json)，由 [holo-card-3d](https://github.com/deepslit/holo-card-3d/tree/ade0286c1b8b9a62322ebcf38344e119028199e2) 在本地生成星云背景、浮雕深度和卡背。测试环境为 Windows、Python 3.11、NumPy 2.4.3、Pillow 12.3.0 和 OpenCV 5.0.0。[复现步骤](../skills/flashcard/README.md#试做星环)
+「绯冠」以一张金发、紫瞳、红披风的全身立绘为参考。用内置 imagegen 重绘半身卡面，让王冠对齐彩窗中心。再以卡面为参考，把王冠和胸前的红宝石做成卡背纹章。原始立绘没有随演示上传。
 
-| 交付物 | 检查结果 |
+[渲染器](https://github.com/deepslit/holo-card-3d/tree/ade0286c1b8b9a62322ebcf38344e119028199e2) 把完整插画作为正面，使用 `full_art_glass` 窄边框、`crimson-gold` 配色和 `cosmos_waves` 全息纹理。用人脸区域限制高光，保留紫瞳细节。角色和彩窗在同一层，转动时能看到的是卡面反光、浮雕和卡片厚度。
+
+| 演示 | 实际制作与检查 |
 | --- | --- |
-| HTML | Chrome 离线渲染，通过正面、90° 侧边、180° 背面和 375 像素宽视口检查。未测手机陀螺仪和实际帧率。 |
-| 透明 WebP | 690 × 960，84 帧，每帧 60 毫秒。抽检四角透明度为零，图层检查无警告。 |
-| GIF | 460 × 640，84 帧，5.04 秒，带深色背景，无限循环。 |
-| 首页预览 | 由同一份 WebP 缩至 276 × 384，保留 84 帧和原时长。 |
+| 左侧正面 | 将 690 × 960 透明 WebP 缩至 345 × 480，保留 84 帧，每帧 60 毫秒，循环 5.04 秒。 |
+| 右侧翻面 | 在 Chrome 离线加载双面 HTML，从 WebGL 画布逐帧取景。104 帧，每帧 50 毫秒，循环 5.2 秒。检查了正面、侧边、背面和回转。 |
+| 离线网页 | 支持自由旋转和切换工艺。动图是预览，在网页中才能拖动。未测试手机陀螺仪。 |
 
-动图展示正面倾斜，首尾都能看到完整光环和下方题字。两次独立导出的同格式文件逐字节一致。网页和动图采用不同渲染方式，高光位置会有差异。
+默认导出的 WebP 和 GIF 只展示正面倾斜。右侧翻面动图单独从网页录制。
