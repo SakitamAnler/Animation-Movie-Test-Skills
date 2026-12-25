@@ -3,10 +3,25 @@
 </h1>
 
 <p align="center">
-  <strong>Codex 动画技能</strong> · <a href="#live2d">演示</a> · <a href="#制作教程">教程</a> · <a href="README.en.md" lang="en">English</a>
+  <strong>Codex 动画技能</strong> · <a href="#技能目录">技能目录</a> · <a href="#快速安装">安装</a> · <a href="#制作教程">教程</a> · <a href="README.en.md" lang="en">English</a>
 </p>
 
+## 技能目录
+
+| 技能与演示 | 准备素材 | 成品 | 入口 |
+| --- | --- | --- | --- |
+| [`$live2d`](#live2d) | 立绘、分层 PSD 或模型 ZIP | VTube Studio 模型与演示视频 | [教程](docs/live2d.md) · [源码](skills/live2d/) |
+| [`$flashcard`](#flashcard) | 立绘或照片 | 交互全息卡、透明 WebP 与 GIF | [教程](docs/flashcard.md) · [源码](skills/flashcard/) |
+
 ## 快速安装
+
+**全息闪卡**　从包含 `flashcard` 的本地合集根目录运行。首次使用时请 Codex [检查渲染环境](skills/flashcard/README.md#运行环境)。
+
+~~~sh
+npx skills add . --skill flashcard -a codex
+~~~
+
+**Live2D**　在目标项目目录运行。
 
 ~~~sh
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
@@ -16,7 +31,6 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
 
 [不用终端安装](docs/install.md#让-codex-安装) · [配置制作工具](docs/install.md#安装到当前项目) · [更新旧版](docs/install.md#更新与排查)
 
-<a name="技能目录"></a>
 <a name="动作演示"></a>
 
 ## live2d
@@ -40,7 +54,24 @@ $live2d 用原来的待机做一段循环演示。
 给我角色包和用它回放的视频。
 ~~~
 
-[技能主页](skills/live2d/) · [首次使用](skills/live2d/references/start.md) · [依赖清单](skills/live2d/references/dependencies.md) · [动作示例](skills/live2d/examples/full-scene.json)
+[技能主页](skills/live2d/) · [首次使用](skills/live2d/references/start.md) · [依赖清单](skills/live2d/references/dependencies.md) · [动作示例](skills/live2d/examples/full-scene.json) · [返回目录](#技能目录)
+
+## flashcard
+
+给一张立绘或照片，得到能拖动的离线全息闪卡、透明 WebP 和带背景的 GIF。
+
+<p align="center">
+  <a href="docs/flashcard.md"><img src="assets/flashcard/orbit.webp" width="276" alt="星环闪卡左右倾斜，金色行星环上滑过亮光，流沙沿下沿移动。"></a>
+  <br>
+  <sub><strong>星环</strong> · 5.04 秒正面循环 · <a href="skills/flashcard/examples/orbit.png">透明原图</a> · <a href="docs/flashcard.md">复现与翻面</a></sub>
+</p>
+
+~~~text
+$flashcard 用这张图做一张可以翻面的流麻卡。
+保留原画，标题放在网页上，另给我一份透明动图。
+~~~
+
+[技能与安装](skills/flashcard/) · [第一次做卡](docs/flashcard.md) · [星环配置](skills/flashcard/examples/orbit.json) · [返回目录](#技能目录)
 
 ## 制作教程
 

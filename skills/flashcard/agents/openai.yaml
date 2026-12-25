@@ -1,0 +1,4 @@
+interface:
+  display_name: "flashcard"
+  short_description: "把立绘或照片做成可倾斜的全息闪卡，导出离线网页和循环动图"
+  default_prompt: "用 $flashcard 把这张立绘做成流麻闪卡，保留原画，给我交互网页和透明动图。"

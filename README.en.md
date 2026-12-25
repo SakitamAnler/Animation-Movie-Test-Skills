@@ -3,10 +3,25 @@
 </h1>
 
 <p align="center">
-  <strong>Animation for Codex</strong> · <a href="#live2d">Demo</a> · <a href="#guides">Guides</a> · <a href="README.md" lang="zh-CN">简体中文</a>
+  <strong>Animation for Codex</strong> · <a href="#skill-directory">Skill directory</a> · <a href="#quick-start">Install</a> · <a href="#guides">Guides</a> · <a href="README.md" lang="zh-CN">简体中文</a>
 </p>
 
+## Skill directory
+
+| Skill and demo | Input | Output | Links |
+| --- | --- | --- | --- |
+| [`$live2d`](#live2d) | Illustration, layered PSD or model ZIP | VTube Studio model and demo video | [Guide](docs/live2d.md) · [Source](skills/live2d/) |
+| [`$flashcard`](#flashcard) | Illustration or photo | Interactive holo card, transparent WebP and GIF | [Guide](docs/flashcard.md) · [Source](skills/flashcard/) |
+
 ## Quick start
+
+**Holo cards** · Run this at the root of a local checkout containing `flashcard`. In a new session, ask Codex to [check the renderer](skills/flashcard/README.md#运行环境).
+
+~~~sh
+npx skills add . --skill flashcard -a codex
+~~~
+
+**Live2D** · Run this in your target project.
 
 ~~~sh
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
@@ -43,7 +58,27 @@ Send the VTube Studio ZIP and
 a video rendered from that ZIP.
 ~~~
 
-[Skill](skills/live2d/) · [First session](skills/live2d/references/start.md) · [Dependencies](skills/live2d/references/dependencies.md) · [Motion example](skills/live2d/examples/full-scene.json)
+[Skill](skills/live2d/) · [First session](skills/live2d/references/start.md) · [Dependencies](skills/live2d/references/dependencies.md) · [Motion example](skills/live2d/examples/full-scene.json) · [Back to directory](#skill-directory)
+
+## flashcard
+
+Turn an illustration or photo into an offline interactive holographic card, a transparent animated WebP and a GIF with a backdrop.
+
+<p align="center">
+  <a href="docs/flashcard.md"><img src="assets/flashcard/orbit.webp" width="276" alt="A ringed planet tilts inside a gold frame as foil glints pass over its rings."></a>
+  <br>
+  <sub><strong>Aureole</strong> · 5.04 s front loop · <a href="skills/flashcard/examples/orbit.png">Source art</a> · <a href="skills/flashcard/examples/orbit.json">Settings</a></sub>
+</p>
+
+~~~text
+$flashcard Make a two-sided holographic card from this image.
+Keep the artwork intact and put the title on the page.
+Include a transparent animation.
+~~~
+
+Press F to flip a two-sided card in the HTML viewer. Animated exports loop the front.
+
+[Module](skills/flashcard/) · [Walkthrough in Chinese](docs/flashcard.md) · [Renderer](https://github.com/deepslit/holo-card-3d) · [Back to directory](#skill-directory)
 
 ## Guides
 

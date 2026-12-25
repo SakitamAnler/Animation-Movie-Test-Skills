@@ -1,0 +1,14 @@
+{
+  "title": "星环 · AUREOLE",
+  "badge": "VI / SAR",
+  "subtitle": "行星图鉴",
+  "key_color": "rgba",
+  "theme_palette": "celestial-gold",
+  "fallback_frame": "classic_sar_gold",
+  "bg_preset": "celestial_nebula",
+  "holo_pattern": "cosmos_waves",
+  "lighting_preset": "moonlit_prism",
+  "face_box": null,
+  "scene_tier": "legendary",
+  "seed": 606
+}
