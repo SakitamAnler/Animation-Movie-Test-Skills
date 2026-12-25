@@ -1,0 +1,36 @@
+{
+  "psd_sha256": "REPLACE_WITH_THE_REVIEWED_PSD_SHA256",
+  "canvas": [4096,4096],
+  "controls": {
+    "ParamArmNear":[0,0.5,1], "ParamWrist":[0,0.5,1], "ParamPoint":[0,0.5,1],
+    "ParamFold":[0,0.5,1], "ParamBreezeBangs":[-1,0,1]
+  },
+  "layers": {
+    "NearSleeve":[
+      {"id":"ParamArmNear","pivot":[1050,2320],"degrees":-2.25,"ramp":[[1050,2260],[1050,1860]]}
+    ],
+    "NearCuff":[
+      {"id":"ParamArmNear","pivot":[1050,2320],"degrees":-2.25,"ramp":[[1050,2260],[1050,1860]]}
+    ],
+    "NearCuffLip":[
+      {"id":"ParamArmNear","pivot":[1050,2320],"degrees":-2.25,"ramp":[[1050,2260],[1050,1860]]}
+    ],
+    "NearHand":[
+      {"id":"ParamWrist","pivot":[910,1770],"degrees":-12,"ramp":[[910,1812],[910,1675]]},
+      {"id":"ParamArmNear","pivot":[1050,2320],"degrees":-2.25,"ramp":[[1050,2260],[1050,1860]]}
+    ],
+    "DigitIndex":[
+      {"id":"ParamPoint","pivot":[1192,1376],"degrees":-9},
+      {"id":"ParamWrist","pivot":[910,1770],"degrees":-12,"ramp":[[910,1812],[910,1675]]},
+      {"id":"ParamArmNear","pivot":[1050,2320],"degrees":-2.25,"ramp":[[1050,2260],[1050,1860]]}
+    ],
+    "DigitMiddle":[
+      {"id":"ParamFold","pivot":[1156,1440],"degrees":-4.8},
+      {"id":"ParamWrist","pivot":[910,1770],"degrees":-12,"ramp":[[910,1812],[910,1675]]},
+      {"id":"ParamArmNear","pivot":[1050,2320],"degrees":-2.25,"ramp":[[1050,2260],[1050,1860]]}
+    ],
+    "HairBangM":[
+      {"id":"ParamBreezeBangs","pivot":[1950,660],"shift":[-12,-4],"ramp":[[1950,660],[1950,1110]]}
+    ]
+  }
+}

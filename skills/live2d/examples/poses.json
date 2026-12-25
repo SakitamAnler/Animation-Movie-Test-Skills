@@ -1,0 +1,8 @@
+[
+  {},
+  {"ParamBreezeBangs": 0.85},
+  {"ParamWrist": 0.7},
+  {"ParamEyeLOpen": 0, "ParamEyeROpen": 1},
+  {"ParamEyeLOpen": 1, "ParamEyeROpen": 0},
+  {"ParamAngleX": 10, "ParamAngleY": -4, "ParamMouthOpenY": 0.35}
+]

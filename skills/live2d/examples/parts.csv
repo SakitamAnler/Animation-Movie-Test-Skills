@@ -1,0 +1,3 @@
+id,role,screen_side,anatomical_side,parent,behind,in_front_of,root_xy,fork_xy,tip_xy,bbox_xyxy,hidden_surface,contact_anchor,allowed_drivers,forbidden_drivers,source_plate,proof,status
+ExampleLock,side_hair_R,left,R,Head,IndexFinger,Collar,"[x0,y0]","[x1,y1]","[x2,y2]","[left,top,right,bottom]",hair behind hand,branch origin,head+hair,independent wrist,replace me,remove front and move both ways,example_only
+ExamplePalm,hand_R,left,R,Wrist,CuffLip,CuffBack,,,,,skin under cuff,cheek contact,arm+wrist,hair wind,replace me,rotate and return,example_only

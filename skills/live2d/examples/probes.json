@@ -1,0 +1,14 @@
+[
+  {
+    "roi":[1120,1050,1510,1430],
+    "front":["DigitIndex"],
+    "under":["Face","HairTempleScreenLeft"],
+    "shifts":[[15,0],[-15,0]]
+  },
+  {
+    "roi":[730,1560,1320,2020],
+    "front":["NearCuffLip"],
+    "under":["NearHand","NearCuff"],
+    "shifts":[[10,0],[-10,4]]
+  }
+]

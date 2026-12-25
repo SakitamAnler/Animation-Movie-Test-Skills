@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"frames":[0,1], "changed":["ParamBreezeBangs"], "moving":["ArtHairBangM"],
+     "fixed":["ArtNearHand","ArtNearSleeve","ArtFarSleeve"], "tolerance_px":0.05},
+    {"frames":[0,2], "changed":["ParamWrist"], "moving":["ArtDigitIndex"],
+     "fixed":["ArtHairBangM","ArtHairSide","ArtFarSleeve"], "tolerance_px":0.05}
+  ]
+}

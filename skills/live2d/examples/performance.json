@@ -1,0 +1,23 @@
+{
+  "visible_hands": 2,
+  "groups": {
+    "head": ["ParamAngleX","ParamAngleZ","ParamEyeBallX"],
+    "expression": ["ParamEyeLOpen","ParamEyeROpen","ParamMouthOpenY"],
+    "body": ["ParamBodyAngleZ","ParamBreath"],
+    "hair": ["ParamBreezeBangs","ParamBreezeBraid","ParamBreezeSilk"],
+    "hand1": ["ParamArmNear","ParamWrist","ParamPoint","ParamFold"],
+    "hand2": ["ParamArmFar","ParamFarWrist","ParamSpread"]
+  },
+  "probes": [
+    {"group":"hand1","parameter":"ParamArmNear","target":"ArtNearSleeve","fixed":["ArtHairBangM","ArtFarSleeve"],"min_px":2},
+    {"group":"hand1","parameter":"ParamWrist","target":"ArtNearHand","fixed":["ArtHairBangM","ArtCollar","ArtNearSleeve"],"min_px":5},
+    {"group":"hand1","parameter":"ParamPoint","target":"ArtDigitIndex","fixed":["ArtNearHand","ArtHairBangM","ArtNearSleeve"],"min_px":3},
+    {"group":"hand1","parameter":"ParamFold","target":"ArtDigitMiddle","fixed":["ArtDigitIndex","ArtNearSleeve"],"min_px":1},
+    {"group":"hand2","parameter":"ParamArmFar","target":"ArtFarSleeve","fixed":["ArtHairSide","ArtNearSleeve"],"min_px":2},
+    {"group":"hand2","parameter":"ParamFarWrist","target":"ArtFarHand","fixed":["ArtHairSide","ArtFarSleeve"],"min_px":3},
+    {"group":"hand2","parameter":"ParamSpread","target":"ArtDistalLittle","fixed":["ArtFarHand","ArtFarSleeve"],"min_px":2},
+    {"group":"hair","parameter":"ParamBreezeBangs","target":"ArtHairBangM","fixed":["ArtNearHand","ArtNearSleeve","ArtCollar"],"min_px":2},
+    {"group":"hair","parameter":"ParamBreezeBraid","target":"ArtHairBraid","fixed":["ArtFace","ArtNearHand","ArtCollar"],"min_px":1},
+    {"group":"hair","parameter":"ParamBreezeSilk","target":"ArtHairSilk","fixed":["ArtNearHand","ArtNearSleeve","ArtCollar"],"min_px":2}
+  ]
+}

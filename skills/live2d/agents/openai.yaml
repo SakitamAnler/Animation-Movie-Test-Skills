@@ -1,0 +1,4 @@
+interface:
+  display_name: "live2d"
+  short_description: "从立绘拆层、绑定手势与发摆，生成 VTube Studio 模型和演示视频"
+  default_prompt: "$live2d 用这份素材制作 VTube Studio 模型和演示视频，检查手势、发摆和表情。"

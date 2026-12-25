@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="224" viewBox="0 0 1120 224" role="img" aria-labelledby="title description">
+  <title id="title">Animation Movie Test Skills</title>
+  <desc id="description">A keyframe timeline on a dark indigo animation slate.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".4">
+      <stop stop-color="#111626"/>
+      <stop offset=".6" stop-color="#1c2036"/>
+      <stop offset="1" stop-color="#302e50"/>
+    </linearGradient>
+    <linearGradient id="stroke">
+      <stop stop-color="#8788ce"/>
+      <stop offset=".5" stop-color="#e4c6f8"/>
+      <stop offset="1" stop-color="#f7abc3"/>
+    </linearGradient>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle r=".9" cx="11" cy="11" fill="#dcdafe" opacity=".24"/>
+    </pattern>
+    <path id="key" d="m0 -7 7 7 -7 7 -7 -7Z"/>
+    <path id="tick" d="M0 0v6m11 -6v3m11 -3v3m11 -3v3"/>
+  </defs>
+  <rect width="1120" height="224" rx="18" fill="url(#ink)"/>
+  <rect x="682" y="20" width="414" height="182" fill="url(#paper)"/>
+  <g font-family="Consolas, monospace" font-size="14" fill="#cbcbee">
+    <path d="M48 42v16l14-8z" fill="#f8b3cb"/>
+    <text x="76" y="55" letter-spacing="3">CODEX  /  MOTION LAB</text>
+    <text x="49" y="179" fill="#a8b0d4" font-size="15" letter-spacing="2">01   ·   LIVE2D</text>
+    <path d="M211 174H258" stroke="#838bae"/>
+    <text x="278" y="179" fill="#c2c9e8" font-size="15" letter-spacing="1.2">MODEL   /   MOTION   /   PREVIEW</text>
+  </g>
+  <text x="46" y="126" fill="#f5f4ff" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.5">Animation Movie <tspan fill="#dfc9fc">Test Skills</tspan></text>
+  <g transform="translate(715 46)" stroke="#b7b6da" opacity=".74">
+    <use href="#tick"/><use href="#tick" x="44"/><use href="#tick" x="88"/><use href="#tick" x="132"/>
+    <use href="#tick" x="176"/><use href="#tick" x="220"/><use href="#tick" x="264"/><use href="#tick" x="308"/>
+    <path d="M352 0v6"/>
+  </g>
+  <g fill="none" stroke-width="1">
+    <path d="M715 160H1067M715 94H1067M715 127H1067" stroke="#dcd9ff" opacity=".14"/>
+    <path d="M715 160C784 160 770 97 831 97S914 154 981 154Q1027 154 1067 120" stroke="#929edb" stroke-dasharray="5 6" stroke-width="2"/>
+    <path d="M715 160C812 160 804 77 891 77S986 148 1067 110" stroke="url(#stroke)" stroke-width="3"/>
+    <path d="M891 47V185" stroke="#ffb3cc"/>
+    <path d="M846 77H936" stroke="#f7cee3"/>
+  </g>
+  <circle cx="846" cy="77" r="3" fill="#f6cbe4"/>
+  <circle cx="936" cy="77" r="3" fill="#f6cbe4"/>
+  <use href="#key" x="715" y="160" fill="#aaaef2"/>
+  <use href="#key" x="891" y="77" fill="#fcdded"/>
+  <use href="#key" x="1067" y="110" fill="#f6a8c4"/>
+  <path d="M884 39h14v11l-7 6-7-6Z" fill="#ffb3cc"/>
+  <text x="715" y="191" font-size="12" font-family="Consolas, monospace" fill="#b9b8db">00:00</text>
+  <text x="1067" y="191" text-anchor="end" font-size="12" font-family="Consolas, monospace" fill="#b9b8db">00:05</text>
+</svg>
