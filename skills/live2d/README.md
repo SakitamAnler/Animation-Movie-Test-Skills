@@ -1,30 +1,29 @@
 # live2d
 
-[技能合集](https://github.com/SakitamAnler/Animation-Movie-Test-Skills) · [观看动作演示](https://github.com/SakitamAnler/Animation-Movie-Test-Skills#动作演示) · [安装](#从仓库安装) · [制作手册](references/runbook.md) · [示例](examples/)
+[技能合集](https://github.com/SakitamAnler/Animation-Movie-Test-Skills) · [动作演示](https://github.com/SakitamAnler/Animation-Movie-Test-Skills#live2d) · [安装](#从仓库安装) · [制作手册](references/runbook.md) · [示例](examples/)
 
-| 在 Codex 输入 | 选项名称 | 中文说明 |
-| --- | --- | --- |
-| `$live2d` | `live2d` | 从立绘拆层、绑定手势与发摆，生成 VTube Studio 模型和演示视频 |
+在 Codex 输入 `$live2d`，附上立绘、分层 PSD 或完整模型 ZIP。你可以只做拆层，也可以继续绑定、编排手势，输出 VTube Studio 角色包和用这个包回放的演示视频。
 
-一个面向 Codex 的中文 Live2D 制作技能。给一张角色图就能从选图、拆分、补画、绑定走到 VTube Studio 运行包与实模视频。已有 PSD 或现成模型可从中途开始，返修保留上一次的工程。
+~~~sh
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
+~~~
 
-用户只需调用 **`$live2d`**。技能会调度本地工具，要求执行者查看关键画面并处理异常。它依赖单独安装的 EasyVtuberLive2D、live 和对应运行环境。仅安装本仓库不会自动获得第三方软件、生成模型或权重。
+在项目根目录运行，需要 Git 和 [Node.js 22.20+](https://github.com/vercel-labs/skills#quick-start)。新开 Codex 会话，输入 `$live2d 先查环境，能复用的工具继续用。` 这条安装命令只注册技能，后续按任务[配置外部工具](references/dependencies.md#只下载了技能文件夹)。已装用户直接使用原来的入口。
 
 ## 怎么说
 
 **[第一次使用，按已有素材选一句](references/start.md)**　·　[缺少的项目怎么补](references/dependencies.md)　·　[按问题返修](references/dialogue.md)
 
-> $live2d 我刚下载好，先帮我检查环境。能复用的工具继续用，需要我做的事单独说明。
+~~~text
+$live2d 用这张最终立绘做 VTube Studio 角色和五秒演示。
+保留姿势和颗粒。把手移开，看看后面有没有断发。
+刘海、编发和耳后分别检查。用本机 ComfyUI 补画，
+保持原图尺寸和位置，脸和衣服不动。
+~~~
 
-> $live2d 这是已有模型 ZIP。沿用待机动作，检查双手与头发，给我演示视频和能导入的角色包。
+已有模型时，直接说「`$live2d 这是完整模型 ZIP。沿用待机动作，检查双手与头发，给我视频和能导入的角色包。`」
 
-> $live2d 用这张最终图做可以导入 VTube Studio 的模型和五秒演示。保留姿势和颗粒。手指后面的头发、刘海、编发和耳后分别检查。补画用本机 ComfyUI，按 4096×4096 原图坐标完成。
-
-> 先给我看实际拆层的分区图，把手拿开看看后面有没有断发。这个位置重新补，脸和衣服不动。
-
-> 这版挥手时头发也在动。固定镜头，单独测试手腕和发梢，再修错误的联动。
-
-> $live2d 我已有 .model3.json，做一段两秒的偏头眨眼。只用现有模型，别重新生图。
+返修可以接着说「这版挥手时头发也在动。固定镜头，单独测试手腕和发梢，再修错误的联动。」
 
 ## 流程
 
@@ -48,11 +47,16 @@
 
 ## 从仓库安装
 
+**已用 npx 安装**　在项目根目录运行 `python .agents/skills/live2d/install.py --configure --with-tools --target video` 配置已有模型回放。拆层用 `psd`，从立绘或 PSD 建模用 `full`。工具保存在用户的 `live2d-runtime`。无需再运行 `--install`。更新前备份项目内的改动，运行 `npx skills update live2d -p`。
+
 **[先看外部项目清单与下载入口](references/dependencies.md)**。只用一个 `$live2d` 入口。EasyVtuberLive2D 负责分层、编译与回读，live 负责编排与渲染。只有从立绘或 PSD 建模才要用 PyTorch、THA4 源码和五个模型文件。
 
 **首次制作模型或出片**　请在电脑上打开 [Live2D 官方中文下载页](https://www.live2d.com/zh-CHS/sdk/download/web/)，阅读并按需同意页面条款，在 **Cubism SDK for Web** 下选择“下载最新版”。将 ZIP 解压到固定位置，找到含有 `Core/live2dcubismcore.min.js` 的目录。仅拆分 PSD 可跳过此步。
 
 安装后直接告诉 Codex「`$live2d 配置 SDK，解压目录是 D:/Tools/CubismSdkForWeb`」，或在本模块目录执行 `python install.py --configure-core "D:/Tools/CubismSdkForWeb"`。换成自己的路径。已有官方 Web SDK 时可沿用，无需重复下载。
+
+<details>
+<summary><strong>在多个项目共用技能，使用 Python 安装器</strong></summary>
 
 下面的命令在含有 `install.py` 的**模块目录**执行。从合集根目录先运行 `cd skills/live2d`。使用 Python 3.10 以上版本。Windows 可把 `python` 换成 `py -3.11`。默认只显示安装计划。已有依赖时用下面第一种方式，路径换成你已有的安装。仅安装技能可省略所有路径选项，后续用环境变量指定工具。
 
@@ -81,11 +85,16 @@ python install.py --install --with-tools --comfy-python "D:/ComfyUI/.venv/Script
 - `--with-tools` 不会获取权重、SDK、VTube Studio、ComfyUI、GPU 版 PyTorch 或用户角色。缺少授权依赖时会指出具体环节。已有运行模型的用户可以跳过生图和 THA4。
 - 使用时直接说“`$live2d` 按原图完成 VTS 角色和演示，保留双手动作、头发和表情联动，自己复查交付”。执行者负责绘制层级表、按角色创建绑定和动作检查计划，不用用户先学参数名。
 
+</details>
+
 ## 手动安装与环境检查
+
+<details>
+<summary><strong>手动指定工具路径、依赖版本和 Python 解释器</strong></summary>
 
 已有本地环境时，先在作品目录运行 `& "$HOME/.codex/skills/live2d/scripts/find-local.ps1" | ConvertTo-Json` 检查候选。按 [实操手册](references/runbook.md) 选择已安装的依赖，只安装缺失项。
 
-1. 把仓库放到 `$CODEX_HOME/skills/live2d`，默认是 `~/.codex/skills/live2d`。根下应直接看到 [SKILL.md](SKILL.md) 和 `agents/openai.yaml`。也可以按工作区约定放在 `.agents/skills/live2d`。避免同时启用多份同名技能。
+1. 把合集里的 `skills/live2d` 目录放到 `$CODEX_HOME/skills/live2d`，默认是 `~/.codex/skills/live2d`。根下应直接看到 [SKILL.md](SKILL.md) 和 `agents/openai.yaml`。也可以按工作区约定放在 `.agents/skills/live2d`。避免同时启用多份同名技能。
 2. 按需要准备 [EasyVtuberLive2D](https://github.com/yuyuyzl/EasyVtuberLive2D) 和 [live](https://github.com/vibe-motion/live)。可直接使用用户已有安装，无需复制它们的源码到本仓库。实现对照的 Easy 版本为 `15f60358a878a5ebeaee89d645e5e307fd337067`。live 需要 `scripts/motion.py` 的 `track` 和 `scripts/render.py` 的 `main(renderer_class)`。上游更新后重新检查接口。
 3. 使用 Python 3.10+，建议 3.11 的独立环境。按 [requirements.txt](requirements.txt) 安装基础依赖。正式蒸馏另按设备安装匹配的 PyTorch、[THA4](https://github.com/pkhungurn/talking-head-anime-4-demo) 源码与 mode_07 权重。运行模型需从 [Live2D 官方](https://www.live2d.com/zh-CHS/sdk/download/web/) 获取适用的 Core JS。视频需要支持 libx264 的 FFmpeg，找不到系统命令时会尝试使用 imageio-ffmpeg。
 4. 生成素材时使用已配置的本机 ComfyUI 及可信的 API 工作流。仓库提供单参考图模板，不含模型。多参考和其他模型接法见 [本地生成](references/comfy.md)。本技能不会自动启动服务、下载权重、切换到云端或上传素材。
@@ -111,6 +120,8 @@ $py = (Resolve-Path .venv/Scripts/python.exe).Path
 ~~~
 
 按目标改为 `psd`、`model`、`from-psd` 或 `full`。工具按显式 `--easy` / `--live`、环境变量、安装器写入的本地配置、Codex 技能目录的顺序定位依赖。已有项目级副本时由执行者确认其来源并设置变量，工作目录名不会触发自动执行。
+
+</details>
 
 ## 默认交付什么
 

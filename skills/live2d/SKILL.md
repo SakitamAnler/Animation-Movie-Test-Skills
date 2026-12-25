@@ -38,9 +38,9 @@ metadata:
 | 从立绘或 PSD 建模 | 上述制作和出片组件，加 [PyTorch](https://pytorch.org/)、[THA4 源码](https://github.com/pkhungurn/talking-head-anime-4-demo) 和 [五个 mode_07 权重](https://github.com/pkhungurn/talking-head-anime-4-demo#download-the-modelsdataset-files) | 离线出片可跳过 VTube Studio 实机跟踪 |
 
 1. `--with-tools` 只补 Easy、live 和基础 Python 包。优先寻找用户的 ComfyUI 解释器，用 `--comfy-python` 将其包接入隔离环境。不要在原环境改 torch、装后端或卸载插件。借用 Python 无需运行 ComfyUI 服务。
-2. 分开检查教师源码与权重。支持 `--tha4` 和 `--tha4-weights` 指定目录或权重 ZIP。用户知悉 [权重许可 CC BY-NC 4.0](https://github.com/pkhungurn/talking-head-anime-4-demo#disclaimer) 及约 610 MB 下载量后，可选 `--with-tha4` 补齐。已装的技能从最新仓库运行安装器，加 `--install --update` 保留配置。
+2. 分开检查教师源码与权重。支持 `--tha4` 和 `--tha4-weights` 指定目录或权重 ZIP。用户知悉 [权重许可 CC BY-NC 4.0](https://github.com/pkhungurn/talking-head-anime-4-demo#disclaimer) 及约 610 MB 下载量后，可选 `--with-tha4` 补齐。
 3. 完整建模用配置的 Python 运行 `scripts/live2d.py doctor --target full --probe-teacher`。AMD 先检查 ROCm/HIP，已有 DirectML 可试运行，CPU 也能跑真实教师。报告实际后端及回退原因，不能把设备识别当作推理成功。只做 PSD 或视频分别用 `--target psd` 或 `--target video`，不加载教师。
-4. [只下载了技能文件夹](references/dependencies.md#只下载了技能文件夹)的用户可直接从当前技能目录运行 `install.py --configure` 加所需参数。先检查再补缺项，无需重新安装技能。旧版安装器缺少该选项时才从仓库更新。
+4. 按当前实际加载的 `SKILL.md` 定位本技能。已安装的用户可直接从[本技能目录配置工具](references/dependencies.md#只下载了技能文件夹)。npx 项目安装在 `.agents/skills/live2d`，从此处运行 `install.py --configure`。运行环境仍在用户的 `$CODEX_HOME/live2d-runtime`。不要为配置工具再注册一份技能。用户要求更新时，npx 项目先核对锁文件和本地改动，再按原方式更新。Python 安装则从新版合集运行 `--install --update`。
 
 ## 准备 Web Core
 

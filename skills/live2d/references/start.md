@@ -51,7 +51,7 @@ if (-not $py -or -not (Test-Path -LiteralPath $py)) { $py = "python" }
 & $py $ctl guide
 ~~~
 
-若是工作区内的安装，`$S` 改为本次技能实际目录。先在可信位置检查解释器能运行，Windows 商店别名失效时改用已找到的 Python 3.10+ 实际路径。执行 `find-local.ps1` 查看候选。缺少配置可直接从技能目录[补依赖](dependencies.md#只下载了技能文件夹)，配置后再次读取 `$py`。
+若是 npx 项目安装，在执行代码前将 `$S` 那行换成 `$S = (Resolve-Path -LiteralPath ".agents/skills/live2d").Path`，或使用当前技能的绝对路径。`$config` 继续指向用户的 Codex 主目录。先在可信位置检查解释器能运行，Windows 商店别名失效时改用已找到的 Python 3.10+ 实际路径。执行 `find-local.ps1` 查看候选。缺少配置可直接从技能目录[补依赖](dependencies.md#只下载了技能文件夹)，配置后再次读取 `$py`。
 
 ### 按本轮素材选一条
 

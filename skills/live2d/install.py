@@ -212,11 +212,18 @@ def onboarding(target, settings, cfg, goal):
     print("安装后可用技能目录的 install.py --configure 配置依赖，无需重新安装技能。")
 
 
+def installed_target(home):
+    """Project installs keep tools in the user's Codex home, outside the project and its lockfile."""
+    target = HERE if HERE.parts[-3:] == (".agents", "skills", "live2d") else home / "skills/live2d"
+    if not (target / "SKILL.md").is_file():
+        raise ValueError("请先安装 live2d。项目安装请从 .agents/skills/live2d/install.py 配置。"
+                         "用户安装可用 --home 指向已安装技能的 Codex 主目录。")
+    return target
+
+
 def configure(home, args):
     """Support users who installed only the skill folder, without a collection checkout."""
-    target = home / "skills/live2d"
-    if not (target / "SKILL.md").is_file():
-        raise ValueError("请先安装 live2d，或用 --home 指向已安装技能的 Codex 主目录。")
+    target = installed_target(home)
     runtime = home / "live2d-runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     cfg = runtime / "local.json"
@@ -235,8 +242,7 @@ def configure(home, args):
 def configure_core(home, path):
     core = require_core(path)
     cfg = home / "live2d-runtime/local.json"
-    if not (home / "skills/live2d/SKILL.md").is_file():
-        raise ValueError("请先安装 live2d，可在 --install 时用 --core 指定 SDK 目录。")
+    installed_target(home)
     settings = json.loads(cfg.read_text(encoding="utf-8")) if cfg.exists() else {}
     settings["CUBISM_CORE"] = str(core)
     cfg.parent.mkdir(parents=True, exist_ok=True)

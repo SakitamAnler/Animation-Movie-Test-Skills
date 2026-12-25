@@ -37,4 +37,6 @@ release/
 *.png
 *.webp
 *.gif
+!assets/seaside-studio.png
 !assets/live2d/silver-r2.gif
+!assets/live2d/silver-r2.webp

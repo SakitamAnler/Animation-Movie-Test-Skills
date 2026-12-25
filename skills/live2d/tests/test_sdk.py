@@ -1,6 +1,7 @@
 """Exercise first-run help and SDK configuration in a clean, disposable Codex home."""
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -49,6 +50,37 @@ class SdkOnboarding(unittest.TestCase):
         result = self.doctor("video")
         self.assertTrue(result["checks"]["CUBISM_CORE"])
         self.assertNotIn("CUBISM_CORE_help", result)
+
+    def test_project_install_keeps_config_outside_the_project(self):
+        root = self.home / "作品 空间"
+        project = root / ".agents/skills/live2d"
+        shutil.copytree(MODULE, project, ignore=shutil.ignore_patterns("__pycache__", ".git"))
+        before = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+        self.call(project / "install.py", "--configure-core", self.sdk)
+        message = self.call(project / "install.py", "--configure", "--target", "video")
+        self.assertIn(str(project / "scripts/live2d.py"), message)
+        self.assertEqual(json.loads(self.cfg.read_text(encoding="utf-8"))["CUBISM_CORE"], str(self.js))
+        self.assertFalse(self.skill.exists())
+        self.assertEqual(before, {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()})
+        # A project cannot redirect the configured SDK through an adjacent local.json.
+        fake = root / ".agents/live2d-runtime/local.json"
+        fake.parent.mkdir()
+        fake.write_text('{"CUBISM_CORE": "no-such-file"}', encoding="utf-8")
+        self.skill = project
+        self.env["CUBISM_CORE"] = ""
+        self.assertTrue(self.doctor("video")["checks"]["CUBISM_CORE"])
+        self.env["CUBISM_CORE"] = str(self.home / "explicit-missing.js")
+        self.assertFalse(self.doctor("video")["checks"]["CUBISM_CORE"])
+        self.env.pop("CUBISM_CORE")
+        self.cfg.unlink()
+        self.assertFalse(self.doctor("video")["checks"]["CUBISM_CORE"])
+
+    def test_collection_checkout_is_not_an_installed_project(self):
+        checkout = self.home / "repo/skills/live2d"
+        shutil.copytree(MODULE, checkout, ignore=shutil.ignore_patterns("__pycache__", ".git"))
+        output = self.call(checkout / "install.py", "--configure", status=1)
+        self.assertIn("请先安装", output)
+        self.assertFalse(self.cfg.exists())
 
     def test_bad_path_preserves_previous_settings(self):
         self.assertNotIn(URL, self.call(MODULE / "install.py", "--install", "--core", self.sdk))

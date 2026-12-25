@@ -17,16 +17,18 @@ def load(path):
 
 
 def local_settings():
-    here = Path(__file__).resolve()
+    skill = Path(__file__).resolve().parents[1]
     home = Path(os.getenv("CODEX_HOME") or Path.home()/".codex").resolve()
     config = home / "live2d-runtime/local.json"
-    if here.parent.parent == home/"skills/live2d" and config.is_file():
+    # Only read the user's configuration. Never import settings next to a project skill.
+    installed = skill == home/"skills/live2d" or skill.parts[-3:] == (".agents", "skills", "live2d")
+    if installed and config.is_file():
         settings = load(config)
         for k in ("EASYVTUBER_ROOT", "LIVE_SKILL_ROOT", "THA4_ROOT", "CUBISM_CORE",
                   "LIVE2D_DEVICE", "LIVE2D_THA4_WEIGHTS", "COMFY_PYTHON"):
             value = settings.get(k)
-            if value:
-                os.environ.setdefault(k, value)
+            if value and not os.environ.get(k):
+                os.environ[k] = value
 
 
 local_settings()

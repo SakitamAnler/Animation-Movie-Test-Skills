@@ -33,11 +33,14 @@ $live2d 我要从立绘制作完整模型。先检查本机依赖，复用我的
 
 ## 只下载了技能文件夹
 
+**用 npx 安装到了项目里**　从原项目根目录运行 `python .agents/skills/live2d/install.py --configure --with-tools --target video`。只拆层改用 `psd`，从立绘或 PSD 建模改用 `full`。已有 ComfyUI 可在同一条命令后加下文的 `--comfy-python` 参数。工具路径仍保存在用户的 Codex 主目录。下方 PowerShell 中的 `$S` 设为本项目的可信技能目录，`$homeDir` 保持不变。
+
 如果你已通过 Codex 安装了新版 `live2d`，可以在技能目录里直接配置依赖。无需再次克隆合集。先用 `doctor` 读出缺项。若尚无本地配置，用你已有的 Python 3.10+ 执行下面的示例。Windows 便携版的解释器示例需要换成你实际的路径。
 
 ~~~powershell
 $homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
 $S = Join-Path $homeDir "skills/live2d"
+# 项目安装改用 $S = (Resolve-Path -LiteralPath ".agents/skills/live2d").Path
 python "$S/scripts/live2d.py" doctor --target full
 python "$S/install.py" --configure --with-tools --comfy-python "D:/ComfyUI_windows_portable/python_embeded/python.exe" --device auto
 ~~~
@@ -101,7 +104,9 @@ python "$S/install.py" --configure --with-tha4
 $homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
 $cfg = Get-Content -LiteralPath "$homeDir/live2d-runtime/local.json" -Encoding UTF8 -Raw | ConvertFrom-Json
 $py = $cfg.Python
-$ctl = "$homeDir/skills/live2d/scripts/live2d.py"
+$S = Join-Path $homeDir "skills/live2d"
+# 项目安装改用 $S = (Resolve-Path -LiteralPath ".agents/skills/live2d").Path
+$ctl = "$S/scripts/live2d.py"
 & $py $ctl doctor --target full --probe-teacher
 ~~~
 

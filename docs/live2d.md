@@ -73,4 +73,4 @@ $M = (Resolve-Path "./my-model/avatar.model3.json").Path
 - 在应用里选择角色，先观察待机，再开启所需跟踪。分别检查动作叠加、物理、表情和循环回位。离线视频无法覆盖设备跟踪的差异。
 - 保留源工程、PSD 与绑定资料以便返修。运行模型 `.moc3` 和 Cubism Editor 的工程格式 `.cmo3` 用途不同。
 
-[看一遍 Silver R2 的检查过程](silver-r2.md) · [返回技能目录](../README.md#技能目录)
+[看一遍 Silver R2 的检查过程](silver-r2.md) · [返回首页演示](../README.md#live2d)

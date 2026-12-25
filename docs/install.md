@@ -2,22 +2,57 @@
 
 # 安装 live2d
 
-安装的目标是让 Codex 识别 **`$live2d`**。它会按任务调用依赖。你只需要准备当前任务要用的工具。
+只选一种安装方式。已经用过 `$live2d` 时，先看[如何更新](#更新与排查)，避免同一项目出现两份同名技能。
 
-基础安装包括 [EasyVtuberLive2D](https://github.com/yuyuyzl/EasyVtuberLive2D)、[live](https://github.com/vibe-motion/live) 和 [基础 Python 包](../skills/live2d/requirements.txt)，含视频编码工具 imageio-ffmpeg。[全部外部项目的用途和下载入口](../skills/live2d/references/dependencies.md) · [已有 ComfyUI 或 AMD 显卡](#复用-comfyui-和补齐-tha4)
+[让 Codex 安装](#让-codex-安装) · [只装到当前项目](#安装到当前项目) · [在多个项目里用](#首次安装) · [复用 ComfyUI](#复用-comfyui-和补齐-tha4) · [核对环境](#验证安装)
 
-| 想完成的事 | 基础安装之外要准备 | 检查目标 |
+技能注册后，用 Python 3.10 或更新版本运行制作脚本。`--with-tools` 会安装缺少的 [EasyVtuberLive2D](https://github.com/yuyuyzl/EasyVtuberLive2D)、[live](https://github.com/vibe-motion/live) 和本次目标需要的 [Python 基础包](../skills/live2d/requirements.txt)。[按任务查看全部依赖](../skills/live2d/references/dependencies.md)
+
+| 想完成的事 | 基础工具之外要准备 | 检查目标 |
 | --- | --- | --- |
 | 分层、整理 PSD | 补画时需要本地 ComfyUI、可用的工作流及相应模型 | `psd` |
 | 用现有角色演示动作 | Node.js、[官方 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/) 中的 Core JS、完整的运行模型目录 | `video` |
 | 从立绘生成 VTube Studio 模型和演示 | 上述环境、[THA4](https://github.com/pkhungurn/talking-head-anime-4-demo) 的源码与 mode_07 权重、适配设备的 PyTorch | `full` |
 | 模型实机加载与面捕 | VTube Studio，使用真人跟踪时还需设备和权限 | 在应用内另行测试 |
 
+## 让 Codex 安装
+
+复制下面这段到 Codex。最后一行可以换成“只检查现有 PSD”或“我有模型 ZIP，只要视频”。
+
+~~~text
+请从 https://github.com/SakitamAnler/Animation-Movie-Test-Skills
+安装 skills/live2d，只注册 live2d。已有旧版就保留配置，按原方式备份和更新。
+先找本机的 ComfyUI 和已有工具。只补缺失的基础工具，下载权重前告诉我用途和大小。
+我要从立绘做模型和视频。
+~~~
+
+装完在新会话里输入 `$live2d`，检查[技能名称和本机环境](#验证安装)。
+
+## 安装到当前项目
+
+在项目根目录使用 Git 和 [Node.js 22.20 或更新版本](https://github.com/vercel-labs/skills#quick-start) 运行以下命令。
+
+~~~sh
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
+~~~
+
+1. 确认项目中出现 `.agents/skills/live2d/SKILL.md` 和 `skills-lock.json`。在同一项目新开 Codex 会话，输入 `$live2d 先查环境，复用已有工具。`
+2. 说明手头有立绘、PSD 还是模型包。等 Codex 列出缺项，再让它配置本次要用的工具。已有 ComfyUI 时告诉它安装目录。
+3. 用现有模型出片时，按[官方 Web SDK 步骤](#配置网页端核心库)准备 Core。只拆层可跳过。最后按[验证安装](#验证安装)检查本次目标。
+
+**手动配置**　下面以现有模型出片为例。从项目根目录运行。已有 ComfyUI 时可在命令末尾加 `--comfy-python "D:/ComfyUI/.venv/Scripts/python.exe"`，换成你自己的路径。
+
+~~~sh
+python .agents/skills/live2d/install.py --configure --with-tools --target video
+~~~
+
+按需将 `video` 换成 `psd` 或 `full`。技能留在项目里。工具和路径保存在用户的 `$CODEX_HOME/live2d-runtime`，默认是 `~/.codex/live2d-runtime`，同一用户的项目共用这份配置。
+
+本页后续命令以合集为例。用项目安装时，将 `skills/live2d/install.py` 换成 `.agents/skills/live2d/install.py`，把 `--install` 换成 `--configure`。单独设置 SDK 时只用 `--configure-core`。无需再执行下一节。
+
 ## 首次安装
 
-**让 Codex 代办**　复制[首页的安装请求](../README.md#技能目录)到 Codex。必要时把“从立绘做模型和视频”改成“只检查现有 PSD”或“我有模型 ZIP，只要视频”。装完在新会话输入 `$live2d`，选项名是 `live2d`，下方有中文说明。检查通过后继续原任务。
-
-**自己安装**　按下面三行操作。已有本地 ComfyUI 时先看[复用已有环境](#复用-comfyui-和补齐-tha4)，再执行第三行。
+**多个项目共用**　用下面的 Python 安装器把技能装到 Codex 用户目录。已有 ComfyUI 时先看[复用已有环境](#复用-comfyui-和补齐-tha4)，再执行第三行。
 
 在终端确认 `git --version` 和 `python --version` 能运行。Python 需 3.10 或更高版本，Windows 上可用 `py -3.11` 代替 `python`。若已下载 ZIP，解压后进入含 `skills` 子目录的合集根目录，跳过前两行。
 
@@ -95,7 +130,7 @@ python skills/live2d/install.py --install --python "D:/env/Scripts/python.exe" -
 $live2d 只检查本机能否用现成模型出片，列出缺少的工具。不要开始生成。
 ~~~
 
-也可以直接执行检查。以下示例验证已有模型出片，将 `video` 换成表中的检查目标可切换任务。
+也可以直接执行检查。先通过 `--with-tools` 或指定已有环境完成工具配置。以下示例验证已有模型出片，将 `video` 换成表中的检查目标可切换任务。
 
 **Windows · PowerShell**
 
@@ -104,6 +139,8 @@ $homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".cod
 $config = Get-Content -LiteralPath "$homeDir/live2d-runtime/local.json" -Encoding UTF8 -Raw | ConvertFrom-Json
 $py = $config.Python
 $S = "$homeDir/skills/live2d"
+# 若通过 npx 安装，在可信项目根目录改用下一行
+# $S = ".agents/skills/live2d"
 & $py "$S/scripts/live2d.py" doctor --target video
 ~~~
 
@@ -118,14 +155,24 @@ $S = "$homeDir/skills/live2d"
 ~~~sh
 home_dir="${CODEX_HOME:-$HOME/.codex}"
 py="$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["Python"])' "$home_dir/live2d-runtime/local.json")"
-"$py" "$home_dir/skills/live2d/scripts/live2d.py" doctor --target video
+skill="$home_dir/skills/live2d"
+# 若通过 npx 安装，在可信项目根目录改用下一行
+# skill=".agents/skills/live2d"
+"$py" "$skill/scripts/live2d.py" doctor --target video
 ~~~
 
 `checks` 中每项应为有效路径或 `true`，`missing_scripts` 应为空。`doctor` 检查的是依赖是否就位。用 [已有模型回放](live2d.md#从现有模型开始) 确认能否得到实际画面。示例验收使用 Windows、Python 3.11。其他系统的命令供适配时参考。
 
 ## 更新与排查
 
-在克隆的合集根目录执行更新。ZIP 用户下载新版本解压后，直接执行第二行。
+**用 npx 安装的项目**　在原项目根目录先检查，再更新这一项。有本地改动时先备份或提交，更新后核对 `skills-lock.json`，重新打开会话。详见 [skills 命令说明](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update)。
+
+~~~sh
+npx skills check live2d -p
+npx skills update live2d -p
+~~~
+
+**用 Python 安装的用户**　在克隆的合集根目录执行更新。ZIP 用户下载新版本解压后，直接执行第二行。
 
 ~~~sh
 git pull --ff-only
@@ -136,7 +183,8 @@ python skills/live2d/install.py --install --update
 
 | 看到的情况 | 先检查这里 |
 | --- | --- |
-| 输入 `$live2d` 没有选项 | 核对安装输出与 Codex 当前的 `CODEX_HOME`，确认 `skills/live2d/SKILL.md` 直接存在，重开会话 |
+| 输入 `$live2d` 没有选项 | 项目安装时在同一项目打开会话，检查 `.agents/skills/live2d/SKILL.md`。用户安装时检查 `$CODEX_HOME/skills/live2d/SKILL.md` |
+| 已用 npx 安装却提示“请先安装” | 先更新到支持项目配置的版本，再运行 `python .agents/skills/live2d/install.py --configure --with-tools --target video`，按需要改目标 |
 | 提示 `Already installed` | 从合集源码运行 `--install --update`，保留旧版本备份 |
 | 缺 `CUBISM_CORE` | `--core` 要指向官方的 `live2dcubismcore.min.js` 文件，检查 Node.js 命令是否可用 |
 | 装完只能拆层 | 核对目标所需的 Core、教师权重与实际使用的 Python。只回放模型时用 `--target video` |
