@@ -47,6 +47,9 @@ python skills/live2d/install.py --install --with-tools
 
 安装器会下载指定版本的 EasyVtuberLive2D 和 live，并创建独立的 Python 环境。全新安装只注册一个技能。打开 Codex 新会话，输入 **`$live2d`**，选择 **`live2d`**。
 
+> [!IMPORTANT]
+> **首次制作模型或导出视频，请先到 [Live2D 中文官网下载 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/)。** 阅读页面条款，在 **Cubism SDK for Web** 下选择“下载最新版”，解压后告诉 Codex「`$live2d 配置 SDK，解压目录是 D:/Tools/CubismSdkForWeb`」。请换成自己的路径。只做 PSD 拆层可跳过。[下载和验证步骤](docs/install.md#配置网页端核心库)
+
 > **live2d**<br>
 > 从立绘拆层、绑定手势与发摆，生成 VTube Studio 模型和演示视频
 

@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from scripts.cubism_sdk import GUIDE, require_core
+
 HERE = Path(__file__).resolve().parent
 EASY_REV = "15f60358a878a5ebeaee89d645e5e307fd337067"
 LIVE_REV = "dcc5ee8384497c351b725ec1eff23ba17c16377d"
@@ -21,8 +23,8 @@ FILESET = {
     "agents": "openai.yaml",
     "references": "casebook.md comfy.md dialogue.md parts.md release.md rig-motion.md runbook.md performance.md",
     "examples": "handoff.md isolation.json parts.csv ph3.api.json poses.json probes.json face-only.json performance.json gestures.json full-scene.json",
-    "scripts": "check_bundle.py comfy.py common.py find-local.ps1 layers.py live2d.py native.py ranges.cjs shot.py gestures.py motion3_source.py performance.py",
-    "tests": "test_workflow.py test_gestures.py",
+    "scripts": "check_bundle.py comfy.py common.py cubism_sdk.py find-local.ps1 layers.py live2d.py native.py ranges.cjs shot.py gestures.py motion3_source.py performance.py",
+    "tests": "test_workflow.py test_gestures.py test_sdk.py",
 }
 
 
@@ -65,7 +67,7 @@ def tools(home, runtime, args):
     for k, path in (("CUBISM_CORE", args.core), ("THA4_ROOT", args.tha4)):
         opt = path or os.getenv(k) or settings.get(k)
         if opt:
-            src = Path(opt).expanduser().resolve(strict=True)
+            src = require_core(opt) if k == "CUBISM_CORE" else Path(opt).expanduser().resolve(strict=True)
             check = src if k == "CUBISM_CORE" else src/"src/tha4/poser/modes/mode_07.py"
             if not check.is_file():
                 raise ValueError(f"Check {k}: {check}")
@@ -128,22 +130,49 @@ def install(home, args):
     print("Open a new Codex session and type $live2d.")
     print("Tool settings:", cfg)
     print("Run doctor with:", settings["Python"], target/"scripts/live2d.py", "doctor --target full")
-    for key in ("EASYVTUBER_ROOT","LIVE_SKILL_ROOT","CUBISM_CORE","THA4_ROOT"):
+    if not settings.get("CUBISM_CORE"):
+        print("\n" + GUIDE)
+        print('也可在安装脚本所在目录执行 python install.py --configure-core "解压后的 SDK 目录"\n')
+    for key in ("EASYVTUBER_ROOT","LIVE_SKILL_ROOT","THA4_ROOT"):
         if not settings.get(key):
             print("Not configured:", key)
     return target
+
+
+def configure_core(home, path):
+    core = require_core(path)
+    cfg = home / "live2d-runtime/local.json"
+    if not (home / "skills/live2d/SKILL.md").is_file():
+        raise ValueError("请先安装 live2d，可在 --install 时用 --core 指定 SDK 目录。")
+    settings = json.loads(cfg.read_text(encoding="utf-8")) if cfg.exists() else {}
+    settings["CUBISM_CORE"] = str(core)
+    cfg.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cfg.parent) as tmp:
+        staged = Path(tmp) / "local.json"
+        staged.write_text(json.dumps(settings, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+        staged.replace(cfg)
+    print("已保存 CUBISM_CORE", core)
+    if os.getenv("CUBISM_CORE") and Path(os.environ["CUBISM_CORE"]).expanduser().resolve() != core:
+        print("注意：环境变量 CUBISM_CORE 会覆盖本地配置，请同步更新或取消该变量。")
+    print("在 Codex 输入「$live2d 检查模型回放环境」验证配置。")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--home", default=os.getenv("CODEX_HOME") or Path.home()/".codex", type=Path)
     ap.add_argument("--install",action="store_true")
+    ap.add_argument("--configure-core", type=Path, help="Save an extracted Web SDK folder or Core JS after installation")
     ap.add_argument("--update",action="store_true")
     ap.add_argument("--with-tools",action="store_true",help="Clone missing Easy/live and install base pip packages in an isolated venv")
     for key in ("easy","live","core","tha4","python"):
         ap.add_argument("--"+key,type=Path)
     a = ap.parse_args()
     home = a.home.expanduser().resolve()
+    if a.configure_core:
+        if a.install or a.update or a.with_tools or any((a.core,a.easy,a.live,a.tha4,a.python)):
+            ap.error("Use --configure-core alone after installation, or --core with --install")
+        configure_core(home, a.configure_core)
+        return
     if not a.install:
         print(f"Dry run: {len(list(sources()))} files → {home/'skills/live2d'}")
         print("Add --install to write, --with-tools to fetch missing tooling, --update to replace an existing copy with a backup.")

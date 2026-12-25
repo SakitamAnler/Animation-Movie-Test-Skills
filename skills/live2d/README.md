@@ -42,6 +42,10 @@
 
 ## 从仓库安装
 
+**首次制作模型或出片**　请在电脑上打开 [Live2D 官方中文下载页](https://www.live2d.com/zh-CHS/sdk/download/web/)，阅读并按需同意页面条款，在 **Cubism SDK for Web** 下选择“下载最新版”。将 ZIP 解压到固定位置，找到含有 `Core/live2dcubismcore.min.js` 的目录。仅拆分 PSD 可跳过此步。
+
+安装后直接告诉 Codex「`$live2d 配置 SDK，解压目录是 D:/Tools/CubismSdkForWeb`」，或在本模块目录执行 `python install.py --configure-core "D:/Tools/CubismSdkForWeb"`。换成自己的路径。已有官方 Web SDK 时可沿用，无需重复下载。
+
 下面的命令在含有 `install.py` 的**模块目录**执行。从合集根目录先运行 `cd skills/live2d`。使用 Python 3.10 以上版本。Windows 可把 `python` 换成 `py -3.11`。默认只显示安装计划。已有依赖时用下面第一种方式，路径换成你已有的安装。仅安装技能可省略所有路径选项，后续用环境变量指定工具。
 
 ~~~powershell
@@ -67,7 +71,7 @@ python install.py --install --with-tools
 
 1. 把仓库放到 `$CODEX_HOME/skills/live2d`，默认是 `~/.codex/skills/live2d`。根下应直接看到 [SKILL.md](SKILL.md) 和 `agents/openai.yaml`。也可以按工作区约定放在 `.agents/skills/live2d`。避免同时启用多份同名技能。
 2. 按需要准备 [EasyVtuberLive2D](https://github.com/yuyuyzl/EasyVtuberLive2D) 和 [live](https://github.com/vibe-motion/live)。可直接使用用户已有安装，无需复制它们的源码到本仓库。实现对照的 Easy 版本为 `15f60358a878a5ebeaee89d645e5e307fd337067`。live 需要 `scripts/motion.py` 的 `track` 和 `scripts/render.py` 的 `main(renderer_class)`。上游更新后重新检查接口。
-3. 使用 Python 3.10+，建议 3.11 的独立环境。按 [requirements.txt](requirements.txt) 安装基础依赖。正式蒸馏另按设备安装匹配的 PyTorch、[THA4](https://github.com/pkhungurn/talking-head-anime-4-demo) 源码与 mode_07 权重。运行模型需从 [Live2D 官方](https://www.live2d.com/sdk/download/web/) 获取适用的 Core JS。视频需要支持 libx264 的 FFmpeg，找不到系统命令时会尝试使用 imageio-ffmpeg。
+3. 使用 Python 3.10+，建议 3.11 的独立环境。按 [requirements.txt](requirements.txt) 安装基础依赖。正式蒸馏另按设备安装匹配的 PyTorch、[THA4](https://github.com/pkhungurn/talking-head-anime-4-demo) 源码与 mode_07 权重。运行模型需从 [Live2D 官方](https://www.live2d.com/zh-CHS/sdk/download/web/) 获取适用的 Core JS。视频需要支持 libx264 的 FFmpeg，找不到系统命令时会尝试使用 imageio-ffmpeg。
 4. 生成素材时使用已配置的本机 ComfyUI 及可信的 API 工作流。仓库提供单参考图模板，不含模型。多参考和其他模型接法见 [本地生成](references/comfy.md)。本技能不会自动启动服务、下载权重、切换到云端或上传素材。
 
 以下示例在空的依赖目录使用 PowerShell 7，已有安装时直接设置路径。变量只对当前会话有效。路径中有空格时保留引号。在 macOS 或 Linux 上将环境变量改用 `export`，Python 入口改为相应解释器。

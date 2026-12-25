@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from common import load, run_cli, save, sha, tool_root
+from cubism_sdk import GUIDE, core_path
 
 SPLIT = ["matte", "ownership", "m0", "split"]
 ROUTES = {"psd": SPLIT, "model": SPLIT + ["build", "release", "movie"],
@@ -52,10 +53,13 @@ def doctor(a):
         checks["torch"] = importlib.util.find_spec("torch") is not None
     if a.target != "psd":
         checks["node"] = shutil.which("node")
-        checks["CUBISM_CORE"] = Path(os.getenv("CUBISM_CORE", "")).is_file()
+        checks["CUBISM_CORE"] = core_path(os.getenv("CUBISM_CORE")) is not None
     checks["EasyVtuberLive2D"] = str(easy) if easy else False
     missing = [f for f in files if not easy or not (easy / "scripts" / f).is_file()]
-    print(json.dumps(dict(target=a.target, checks=checks, missing_scripts=missing), ensure_ascii=False, indent=2))
+    report = dict(target=a.target, checks=checks, missing_scripts=missing)
+    if checks.get("CUBISM_CORE") is False:
+        report["CUBISM_CORE_help"] = GUIDE.splitlines()
+    print(json.dumps(report, ensure_ascii=False, indent=2))
     if not all(checks.values()) or missing:
         raise SystemExit(2)
 

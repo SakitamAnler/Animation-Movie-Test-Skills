@@ -10,6 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from common import add_scripts, load, run_cli, save, sha
+from cubism_sdk import require_core
 from check_bundle import inspect_core, resources
 from motion3_source import evaluator, replay_scene, track_report
 
@@ -240,8 +241,7 @@ def main():
     p.add_argument("--live")
     p.add_argument("--core", default=os.getenv("CUBISM_CORE"))
     a = p.parse_args()
-    if not a.core or not Path(a.core).is_file():
-        p.error("Set CUBISM_CORE to trusted official live2dcubismcore.min.js")
+    a.core = require_core(a.core)
     if (a.poses and (a.frames or a.require_motion)) or (not a.poses and a.isolation):
         p.error("Use --frames and --require-motion for video and --isolation with --poses")
     os.environ["CUBISM_CORE"] = str(Path(a.core).resolve())

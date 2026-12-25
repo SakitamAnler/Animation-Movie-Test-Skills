@@ -7,7 +7,7 @@
 | 想完成的事 | 基础安装之外要准备 | 检查目标 |
 | --- | --- | --- |
 | 分层、整理 PSD | 补画时需要本地 ComfyUI、可用的工作流及相应模型 | `psd` |
-| 用现有角色演示动作 | Node.js、[官方 Cubism SDK for Web](https://www.live2d.com/sdk/download/web/) 中的 Core JS、完整的运行模型目录 | `video` |
+| 用现有角色演示动作 | Node.js、[官方 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/) 中的 Core JS、完整的运行模型目录 | `video` |
 | 从立绘生成 VTube Studio 模型和演示 | 上述环境、[THA4](https://github.com/pkhungurn/talking-head-anime-4-demo) 的源码与 mode_07 权重、适配设备的 PyTorch | `full` |
 | 模型实机加载与面捕 | VTube Studio，使用真人跟踪时还需设备和权限 | 在应用内另行测试 |
 
@@ -23,7 +23,28 @@ python skills/live2d/install.py --install --with-tools
 
 省略 `--install` 可只看计划。`--with-tools` 会拉取缺失的 EasyVtuberLive2D 与 live，建立 Python 虚拟环境并安装基础依赖。已经有对应工具时优先复用。新下载的依赖位于 `live2d-runtime`，全新安装的技能列表里只增加 `live2d`。
 
-如果已取得 Core JS，可以在上面最后一条命令后加 `--core "D:/SDK/Core/live2dcubismcore.min.js"`。使用你本机的实际路径。安装器不下载 SDK、模型或权重。
+## 配置网页端核心库
+
+制作模型、检查动作或导出演示需要 Cubism SDK for Web 中的 Core JS。`--with-tools` 不含 SDK。仅拆分 PSD 可跳过。已有官方 SDK 的用户直接从第 3 步开始。
+
+1. 在电脑上打开 **[Live2D 中文官网 · Cubism SDK for Web 下载页](https://www.live2d.com/zh-CHS/sdk/download/web/)**。阅读软件许可协议及隐私政策，自行决定是否同意，按页面说明填写信息。
+2. 找到 **Cubism SDK for Web** 一栏，选择 **下载最新版**。将 ZIP 解压到打算长期保留的目录。请选 Web 版，Cubism Editor、Unity 版和 Native 版均不适用。
+3. 打开解压后的目录，找到包含 `Core/live2dcubismcore.min.js` 的那一层。若解压后有两层同名文件夹，选能直接看到 `Core` 的内层。无需上传 SDK 文件。
+4. 在 Codex 中发送下面这句，换成实际目录。
+
+~~~text
+$live2d 配置 SDK，解压目录是 D:/Tools/CubismSdkForWeb，保存后检查模型回放环境。
+~~~
+
+也可在合集根目录手动配置。以下命令只保存路径，不会重新安装技能或下载工具。
+
+~~~sh
+python skills/live2d/install.py --configure-core "D:/Tools/CubismSdkForWeb"
+~~~
+
+首次安装时也可以将 `--core "D:/Tools/CubismSdkForWeb"` 加到安装命令末尾。两种方式均接受 SDK 根目录、`Core` 子目录或 JS 文件的完整路径。使用自定义 `--home` 安装时，配置命令应指定同一个 `--home`。
+
+继续做 [安装检查](#验证安装)。`CUBISM_CORE` 为 `true` 表示找到了文件。若仍为 `false`，先确认解压路径，再检查旧的环境变量是否覆盖了本地配置。实际回放还需要 Node.js 及完整模型。
 
 ## 复用现有环境
 

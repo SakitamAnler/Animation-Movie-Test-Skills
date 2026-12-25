@@ -11,6 +11,7 @@ import zipfile
 
 from check_bundle import resources
 from common import inside, load, run_cli, save, sha
+from cubism_sdk import require_core
 from motion3_source import idle_path, replay_scene, track_report
 
 
@@ -264,9 +265,8 @@ def main():
     if a.mode == "stage":
         stage(model, a.out, a.motion)
     elif a.mode in ("verify","produce"):
-        if not a.core:
-            p.error("Set CUBISM_CORE")
-        os.environ["CUBISM_CORE"] = str(Path(a.core).resolve(strict=True))
+        a.core = str(require_core(a.core))
+        os.environ["CUBISM_CORE"] = a.core
         easy = tool_root("easy", a.easy)
         if a.mode == "produce":
             produce(a,model,easy)
