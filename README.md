@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <strong>Codex 动画技能</strong> · <a href="#技能目录">技能目录</a> · <a href="#快速安装">安装</a> · <a href="#制作教程">教程</a> · <a href="README.en.md" lang="en">English</a>
+  <strong>Codex 动画技能</strong> · <a href="#技能目录">技能目录</a> · <a href="#快速安装">安装</a> · <a href="README.en.md" lang="en">English</a>
 </p>
 
 ## 技能目录
@@ -76,40 +76,6 @@ $flashcard 参考这张立绘，画一张彩窗背景的半身闪卡。
 ~~~
 
 [技能与安装](skills/flashcard/) · [第一次做卡](docs/flashcard.md) · [绯冠制作记录](docs/flashcard.md#演示记录) · [返回目录](#技能目录)
-
-## 制作教程
-
-- **有立绘**　[拆层与补画](docs/live2d.md#从立绘开始)。移开手指，检查发丝是否接得上。
-- **有 PSD**　[核对图层与绑定](docs/live2d.md#从分层文件开始)。单独转动手腕，观察袖口和衣领。
-- **有模型**　[回放与打包](docs/live2d.md#从现有模型开始)。从交付包重播，核对视频里的动作。
-- **要返修**　[按画面定位问题](docs/live2d.md#返修时怎么说)。保留认可的版本，只改出问题的部位。
-
-> **首次制作模型或视频**　请从 [Live2D 官网下载 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/)，解压后告诉 Codex 路径。仅拆 PSD 可跳过。
->
-> 从立绘或 PSD 建模还需要 [THA4 源码和五个权重](skills/live2d/references/dependencies.md#只缺-tha4-怎么办)。已有模型出片可跳过 THA4。可[复用 ComfyUI 的 Python 和 PyTorch](docs/install.md#复用-comfyui-和补齐-tha4)。
-
-## 常见问题
-
-<details>
-<summary>为什么还需要其他项目？</summary>
-
-在 Codex 里只调用 `$live2d`。它用 [EasyVtuberLive2D](https://github.com/yuyuyzl/EasyVtuberLive2D) 拆层、编译和读取模型，用 [live](https://github.com/vibe-motion/live) 编排动作并渲染。已有工具可以继续用。[按任务核对依赖](skills/live2d/references/dependencies.md)
-
-</details>
-
-<details>
-<summary>角色会眨眼，手却不动，怎么查？</summary>
-
-先核对模型正在使用的待机文件，再单独测试手腕和手指。缺少动作就补曲线，缺少独立网格就回到分层与绑定。[查看 Silver R2 的排查过程](docs/silver-r2.md#排查手势缺失)
-
-</details>
-
-<details>
-<summary>可以下载演示角色吗？</summary>
-
-仓库提供技能、脚本、配置示例和演示动图。角色原图、模型、纹理、SDK 和权重需自行准备。真人面捕和插件效果需要在 VTube Studio 中另行验证。
-
-</details>
 
 ---
 

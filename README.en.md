@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <strong>Animation for Codex</strong> · <a href="#skill-directory">Skill directory</a> · <a href="#quick-start">Install</a> · <a href="#guides">Guides</a> · <a href="README.md" lang="zh-CN">简体中文</a>
+  <strong>Animation for Codex</strong> · <a href="#skill-directory">Skill directory</a> · <a href="#quick-start">Install</a> · <a href="README.md" lang="zh-CN">简体中文</a>
 </p>
 
 ## Skill directory
@@ -79,42 +79,6 @@ Put the crown and ruby on the back. Include the interactive card and a transpare
 Open the [interactive HTML file](assets/flashcard/crimson-crown.html), select **Download raw file** and open the downloaded file in a browser. Drag to rotate, press **F** to flip and double-click to reset.
 
 [Module](skills/flashcard/) · [Walkthrough in Chinese](docs/flashcard.md) · [Renderer](https://github.com/deepslit/holo-card-3d) · [Back to directory](#skill-directory)
-
-## Guides
-
-The detailed guides are in Chinese. Choose the one that matches your starting point.
-
-- **Illustration** · [Separate the layers](docs/live2d.md#从立绘开始) and inspect the hair behind the fingers.
-- **Layered PSD** · [Check the rig](docs/live2d.md#从分层文件开始) by moving the wrist independently of the collar.
-- **Model ZIP** · [Render and package](docs/live2d.md#从现有模型开始) the idle motion, then replay the delivered ZIP.
-- **Revision** · [Identify an unwanted movement](docs/live2d.md#返修时怎么说) and preserve the last approved version.
-
-> **Before building or rendering**　Download the [Cubism SDK for Web](https://www.live2d.com/en/sdk/download/web/) from Live2D and tell Codex where you extracted it. Skip this step for PSD work.
->
-> Building a rig from artwork also requires [THA4 source and five weights](skills/live2d/references/dependencies.md#只缺-tha4-怎么办). Existing models can skip THA4. You can [reuse ComfyUI's Python and PyTorch](docs/install.md#复用-comfyui-和补齐-tha4).
-
-## FAQ
-
-<details>
-<summary>Which tools does the skill use?</summary>
-
-You only invoke `$live2d`. [EasyVtuberLive2D](https://github.com/yuyuyzl/EasyVtuberLive2D) handles layers, compilation and model inspection. [live](https://github.com/vibe-motion/live) handles motion and rendering. See the [setup guide](docs/install.md) for project configuration and updates.
-
-</details>
-
-<details>
-<summary>Why does the face move while the hands stay still?</summary>
-
-Check the active idle file first. Test the wrist and finger controls separately. A missing motion curve calls for editing the animation. A missing mesh calls for revisiting the layers and rig. [See the Silver R2 checks](docs/silver-r2.md#排查手势缺失).
-
-</details>
-
-<details>
-<summary>Can I download the demo character?</summary>
-
-The repository includes the skill, scripts, sample configurations and an animated preview. Bring your own artwork or model, SDK and weights. Face tracking and plugin behavior need separate checks in VTube Studio.
-
-</details>
 
 ---
 
