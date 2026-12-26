@@ -38,6 +38,9 @@ release/
 *.webp
 *.gif
 !assets/seaside-studio.png
+!assets/summer.webp
+!assets/summer-still.webp
+!assets/summer.mp4
 !assets/live2d/silver-r2.gif
 !assets/live2d/silver-r2.webp
 !assets/flashcard/orbit.webp

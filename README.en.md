@@ -1,9 +1,14 @@
 <h1 align="center">
-  <img src="assets/seaside-studio.png" width="100%" alt="Animation Movie Test Skills">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/summer-still.webp">
+    <img src="assets/summer.webp" width="100%" alt="Animation Movie Test Skills · Summer at Your Fingertips. Kurusu’s hands and hair separate into layers and reassemble. She blinks and smiles before two holographic cards appear.">
+  </picture>
 </h1>
 
 <p align="center">
-  <strong>Animation for Codex</strong> · <a href="#skill-directory">Skill directory</a> · <a href="#quick-start">Install</a> · <a href="README.md" lang="zh-CN">简体中文</a>
+  <strong>Animation for Codex</strong> · <a href="#skill-directory">Skills</a> · <a href="#quick-start">Install</a> · <a href="README.md" lang="zh-CN">简体中文</a>
+  <br>
+  <sub><a href="assets/summer.mp4?raw=true" title="Summer at Your Fingertips">Download film with sound</a> · 28 s · 60 fps · 9.4 MB</sub>
 </p>
 
 ## Skill directory

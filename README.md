@@ -1,9 +1,14 @@
 <h1 align="center">
-  <img src="assets/seaside-studio.png" width="100%" alt="Animation Movie Test Skills">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/summer-still.webp">
+    <img src="assets/summer.webp" width="100%" alt="Animation Movie Test Skills · 指尖的夏天。来栖的双手和发片逐层展开，合拢后她眨眼微笑，画面切换到两张全息闪卡。">
+  </picture>
 </h1>
 
 <p align="center">
   <strong>Codex 动画技能</strong> · <a href="#技能目录">技能目录</a> · <a href="#快速安装">安装</a> · <a href="README.en.md" lang="en">English</a>
+  <br>
+  <sub>《指尖的夏天》 · <a href="assets/summer.mp4?raw=true">下载有声版</a> · 28 秒 · 60 fps · 9.4 MB</sub>
 </p>
 
 ## 技能目录
