@@ -6,9 +6,9 @@
 </h1>
 
 <p align="center">
-  <strong>Animation for Codex</strong> · <a href="#skill-directory">Skills</a> · <a href="#quick-start">Install</a> · <a href="README.md" lang="zh-CN">简体中文</a>
+  <strong>Codex Animation</strong> · <a href="#skill-directory">Skills</a> · <a href="#quick-start">Install</a> · <a href="README.md" lang="zh-CN">中文</a>
   <br>
-  <sub><a href="assets/summer.mp4?raw=true" title="Summer at Your Fingertips">Download film with sound</a> · 28 s · 60 fps · 9.4 MB</sub>
+  <sub><a href="https://raw.githubusercontent.com/SakitamAnler/Animation-Movie-Test-Skills/refs/heads/main/assets/summer.mp4" title="Summer at Your Fingertips">Download film with sound</a> · 28 s · 60 fps · 9.4 MB</sub>
 </p>
 
 ## Skill directory

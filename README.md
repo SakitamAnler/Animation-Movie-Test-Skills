@@ -8,7 +8,7 @@
 <p align="center">
   <strong>Codex 动画技能</strong> · <a href="#技能目录">技能目录</a> · <a href="#快速安装">安装</a> · <a href="README.en.md" lang="en">English</a>
   <br>
-  <sub>《指尖的夏天》 · <a href="assets/summer.mp4?raw=true">下载有声版</a> · 28 秒 · 60 fps · 9.4 MB</sub>
+  <sub>《指尖的夏天》 · <a href="https://raw.githubusercontent.com/SakitamAnler/Animation-Movie-Test-Skills/refs/heads/main/assets/summer.mp4">下载有声版</a> · 28 秒 · 60 fps · 9.4 MB</sub>
 </p>
 
 ## 技能目录
