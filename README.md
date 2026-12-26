@@ -88,13 +88,23 @@ $live2d 用这张立绘做五秒待机循环。
 ## Flashcard
 
 <p align="center">
-  <a href="docs/flashcard.md">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
-      <img src="assets/flashcard/kurusu-layers.webp" width="100%" alt="来栖闪卡。左侧成卡倾斜，光线扫过金边。右侧的背景、人物和卡框依次合拢再展开。">
-    </picture><br>
-    制作教程
-  </a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
+    <img src="assets/flashcard/kurusu-layers.webp" width="670" alt="来栖闪卡。左侧成卡倾斜，光线扫过金边。右侧的背景、人物和卡框依次合拢再展开。">
+  </picture>
+</p>
+
+选一张图，指定反光的位置和卡背图案。默认导出可离线试玩的网页、透明 WebP 和带背景的 GIF。
+
+~~~text
+$flashcard 把这张立绘做成双面闪卡。
+保留原画，让光扫过金边，别遮住眼睛。
+卡背画一簇蓝色绣球花。
+给我能翻面的离线网页和透明动图。
+~~~
+
+<p align="center">
+  <a href="docs/flashcard.md">制作教程</a>
 </p>
 
 ## Expression

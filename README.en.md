@@ -89,13 +89,26 @@ and a video of the loop.
 ## Flashcard
 
 <p align="center">
-  <a href="docs/flashcard.md">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
-      <img src="assets/flashcard/kurusu-layers.webp" width="100%" alt="The finished Kurusu card tilts on the left as light catches its gold rim. On the right, the background, character and frame come together and separate again.">
-    </picture><br>
-    Guide
-  </a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
+    <img src="assets/flashcard/kurusu-layers.webp" width="670" alt="The finished Kurusu card tilts on the left as light catches its gold rim. On the right, the background, character and frame come together and separate again.">
+  </picture>
+</p>
+
+Describe where the light should fall and what to put on the back. By default, you get an interactive offline page, a transparent animated WebP and a GIF with a background.
+
+~~~text
+$flashcard Make a foil card.
+Keep the artwork on the front.
+Let light sweep over the rim
+without covering her eyes.
+Put blue hydrangeas on the back.
+Export an offline HTML card
+and a transparent WebP loop.
+~~~
+
+<p align="center">
+  <a href="docs/flashcard.md">Guide</a>
 </p>
 
 ## Expression
