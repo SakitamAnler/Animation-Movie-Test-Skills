@@ -104,7 +104,7 @@ $flashcard 把这张立绘做成双面闪卡。
 ~~~
 
 <p align="center">
-  <a href="docs/flashcard.md">制作教程</a>
+  <a href="docs/flashcard.md">制作教程</a> · <a href="skills/flashcard/README.md#试做星环">试做星环</a> · <a href="assets/flashcard/crimson-crown-turn.webp">翻面演示</a> · <a href="skills/flashcard/">源码</a>
 </p>
 
 ## Expression

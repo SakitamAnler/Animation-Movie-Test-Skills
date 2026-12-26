@@ -108,7 +108,7 @@ and a transparent WebP loop.
 ~~~
 
 <p align="center">
-  <a href="docs/flashcard.md">Guide</a>
+  <a href="docs/flashcard.md">Guide</a> · <a href="skills/flashcard/README.md#试做星环">Try Aureole</a> · <a href="assets/flashcard/crimson-crown-turn.webp">Flip</a> · <a href="skills/flashcard/">Source</a>
 </p>
 
 ## Expression
