@@ -1,0 +1,4 @@
+interface:
+  display_name: "expression"
+  short_description: "保留原画制作角色表情差分，导出透明 PNG、分层 PSD 和可选的 Live2D 面部模型"
+  default_prompt: "$expression 给这个角色制作六种表情，保留原画，导出透明 PNG 和分层 PSD。"

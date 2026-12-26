@@ -23,6 +23,7 @@ Start a new Codex session in the same project, attach your artwork and choose a 
 
 - [**`$live2d`**](#live2d)　Animate a character for VTube Studio with blinks, head turns and hand gestures.
 - [**`$flashcard`**](#flashcard)　Turn an illustration or photo into a holographic card you can tilt and flip.
+- [**`$expression`**](#expression)　Make expression sets, refine a mouth and optionally rig blinks and speech.
 
 <details>
 <summary>Install just one skill</summary>
@@ -39,15 +40,26 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a codex
 ~~~
 
+**Character expressions (this branch)**
+
+The upstream command includes merged skills only. Run these commands once in the target project to install `expression` from this branch.
+
+~~~sh
+git clone --depth 1 --branch feat/expression --filter=blob:none --sparse https://github.com/xiaobuhua/Animation-Movie-Test-Skills.git expression-src
+git -C expression-src sparse-checkout set skills/expression
+npx skills add ./expression-src --skill expression -a codex
+~~~
+
 </details>
 
 <details>
 <summary>What else do I need?</summary>
 
-The command installs the skills only. Both use Python 3.10 or later. Give Codex the paths to your existing tools so it can check what’s missing.
+The command installs the skills only. All three use Python 3.10 or later. Give Codex the paths to your existing tools so it can check what’s missing.
 
 - **Live2D**　For rigging or video rendering, [download Cubism SDK for Web](https://www.live2d.com/en/sdk/download/web/), unzip it and tell Codex where to find it. You can skip the SDK for layer separation. Building a model from artwork or a PSD also requires the THA4 source and weights. If you use ComfyUI, [check whether you can reuse its Python and PyTorch environment](docs/install.md#复用-comfyui-和补齐-tha4).
 - **Flashcard**　You’ll need [holo-card-3d](skills/flashcard/README.md#运行环境) and a browser with WebGL 2 support. Codex can reuse an existing renderer.
+- **Expression**　[Static exports](skills/expression/README.md#运行环境) use the VN tools and aligned artwork or existing layers. Only the optional face model requires EasyVtuberLive2D and official Web Core.
 
 </details>
 
@@ -104,6 +116,42 @@ Open the [interactive card file](assets/flashcard/crimson-crown.html) and click 
 
 <p align="center">
   <img src="assets/flashcard/crimson-crown-turn.webp" width="280" alt="A full turn reveals the gold crown and ruby on the back of the card.">
+</p>
+
+</details>
+
+## Expression
+
+<p align="center">
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/smile-still.webp"><img src="assets/expression/smile.webp" width="30%" alt="Silver smiles and blinks twice. Open the smile preset."></picture></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#A-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/sleepy-still.webp"><img src="assets/expression/sleepy.webp" width="30%" alt="Her eyelids slowly fall and her lips stay closed. Open the sleepy preset."></picture></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#S-talk"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/resigned-still.webp"><img src="assets/expression/resigned.webp" width="30%" alt="She speaks with a wry expression, then returns to rest. Open the resigned preset."></picture></a>
+</p>
+
+Turn one illustration into transparent PNGs and a layered PSD. Click a portrait to try Smile, Sleepy or Resigned.
+
+~~~text
+$expression Make six
+expressions, including
+sleepy and resigned.
+Keep the original art.
+For sleepy, use heavy
+lids and closed lips.
+Export transparent PNGs
+and a layered PSD.
+~~~
+
+<p align="center">
+  <a href="docs/expression.md">Guide</a> · <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en">Try it</a> · <a href="assets/expression/Silver.html">Offline</a> · <a href="skills/expression/">Source</a>
+</p>
+
+<details>
+<summary>Watch all ten expressions here</summary>
+
+Open the player to [blink](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#A-blink), [talk](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#S-talk) or [play all ten](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-auto). Press <kbd>9</kbd> to reset.
+
+<p align="center">
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-auto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp"><img src="assets/expression/silver.webp" width="670" alt="A recording of all ten expressions. Click to open the automatic demo."></picture></a>
 </p>
 
 </details>

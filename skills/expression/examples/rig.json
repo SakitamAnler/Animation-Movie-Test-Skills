@@ -1,0 +1,21 @@
+{
+  "expressions": ["neutral", "joy", "surprised", "angry", "sad", "shy"],
+  "labels": {
+    "neutral": "常态",
+    "joy": "开心",
+    "surprised": "惊讶",
+    "angry": "生气",
+    "sad": "难过",
+    "shy": "害羞"
+  },
+  "parts": {
+    "brow_left": [436, 188, 87, 32],
+    "brow_right": [204, 188, 87, 32],
+    "eye_left": [436, 287, 92, 59],
+    "eye_right": [204, 287, 92, 59],
+    "mouth": [320, 452, 89, 58]
+  },
+  "cleanup_regions": {},
+  "skinSamples": [[306, 323, 336, 339], [228, 391, 252, 408]],
+  "featherReferencePixels": 3
+}

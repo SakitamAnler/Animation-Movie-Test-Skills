@@ -23,6 +23,7 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills -a codex
 
 - [**`$live2d`**](#live2d)　让角色眨眼、转头、抬手，导出 VTube Studio 模型。
 - [**`$flashcard`**](#flashcard)　把立绘或照片做成能倾斜、翻面的全息闪卡。
+- [**`$expression`**](#expression)　给同一角色做表情差分，局部改嘴型，按需绑定眨眼与说话。
 
 <details>
 <summary>只安装一个技能</summary>
@@ -39,6 +40,16 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a codex
 ~~~
 
+**立绘表情差分（本分支）**
+
+上游安装命令只包含已合并的技能。单独安装本分支的 `expression`，请在目标项目目录运行一次。
+
+~~~sh
+git clone --depth 1 --branch feat/expression --filter=blob:none --sparse https://github.com/xiaobuhua/Animation-Movie-Test-Skills.git expression-src
+git -C expression-src sparse-checkout set skills/expression
+npx skills add ./expression-src --skill expression -a codex
+~~~
+
 </details>
 
 <details>
@@ -48,6 +59,7 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a cod
 
 - **Live2D**　建模或导出视频时，从 [Live2D 官网下载 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/) 并解压。只拆图层可以跳过 SDK。从立绘或 PSD 建模还需要 THA4 源码和权重。已有 ComfyUI 时，可先[检查能否复用 Python 和 PyTorch](docs/install.md#复用-comfyui-和补齐-tha4)。
 - **全息闪卡**　需要 [holo-card-3d 渲染器](skills/flashcard/README.md#运行环境) 和支持 WebGL 2 的浏览器。已有渲染器可以直接复用。
+- **表情差分**　[静态制作](skills/expression/README.md#运行环境)需要 VN 组装器及对齐的脸部素材或已有图层。只在导出面部模型时另备 EasyVtuberLive2D 和官方 Web Core。
 
 </details>
 
@@ -100,6 +112,38 @@ $flashcard 把这张立绘做成双面闪卡。
 
 <p align="center">
   <img src="assets/flashcard/crimson-crown-turn.webp" width="280" alt="绯冠旋转一周，露出卡背的金色王冠与红宝石。">
+</p>
+
+</details>
+
+## Expression
+
+<p align="center">
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/smile-still.webp"><img src="assets/expression/smile.webp" width="30%" alt="银发少女微笑着连眨两次眼睛，点击试玩微笑。"></picture></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#A-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/sleepy-still.webp"><img src="assets/expression/sleepy.webp" width="30%" alt="她困倦地垂下眼皮，嘴唇轻合，点击试玩困倦。"></picture></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#S-talk"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/resigned-still.webp"><img src="assets/expression/resigned.webp" width="30%" alt="她无奈地开口说话，嘴角恢复到原位，点击试玩无奈。"></picture></a>
+</p>
+
+用一张立绘做出多种表情。点图试玩微笑、困倦和无奈。
+
+~~~text
+$expression 做六种表情。
+保留原画，要有困倦和无奈。
+困倦时眼皮低垂，嘴唇轻合。
+导出透明 PNG 和分层 PSD。
+~~~
+
+<p align="center">
+  <a href="docs/expression.md">制作教程</a> · <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/">在线试玩</a> · <a href="assets/expression/Silver.html">离线版</a> · <a href="skills/expression/">源码</a>
+</p>
+
+<details>
+<summary>在本页观看十种表情的完整录屏</summary>
+
+点 [眨眼](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#A-blink)、[说话](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#S-talk) 或 [自动演示](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-auto) 直接进入对应动作。按 <kbd>9</kbd> 复位。
+
+<p align="center">
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-auto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp"><img src="assets/expression/silver.webp" width="670" alt="银发角色的十种表情切换录屏。点击进入自动演示。"></picture></a>
 </p>
 
 </details>
