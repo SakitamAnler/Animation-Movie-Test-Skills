@@ -23,7 +23,7 @@ Start a new Codex session in the same project, attach your artwork and choose a 
 
 - [**`$live2d`**](#live2d)　Animate a character for VTube Studio with blinks, head turns and hand gestures.
 - [**`$flashcard`**](#flashcard)　Turn an illustration or photo into a holographic card you can tilt and flip.
-- [**`$expression`**](#expression)　Make expression sets, refine a mouth and optionally rig blinks and speech. [Install from this branch](skills/expression/README.md#在-codex-里开始)
+- [**`$expression`**](#expression)　Make expression sets, refine a mouth and optionally rig blinks and speech.
 
 <details>
 <summary>Install just one skill</summary>
@@ -122,32 +122,47 @@ Open the [interactive card file](assets/flashcard/crimson-crown.html) and click 
 
 ## Expression
 
-Start with one illustration or layered PSD. Export transparent expressions on the original canvas and a layered PSD, then add blinking, speech and expression switching if you like.
-
 <p align="center">
-  <a href="https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp">
-      <img src="assets/expression/silver.webp" width="760" alt="The silver-haired character blinks slowly, speaks and cycles through sleepy, resigned, smiling and winking poses. Open the interactive ten-expression player.">
-    </picture>
-  </a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-blink"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/smile-still.webp">
+    <img src="assets/expression/smile.webp" width="30%" alt="Silver smiles and blinks twice. Open the smile preset.">
+  </picture></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#A-blink"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/sleepy-still.webp">
+    <img src="assets/expression/sleepy.webp" width="30%" alt="Her eyelids slowly fall and her lips stay closed. Open the sleepy preset.">
+  </picture></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#S-talk"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/resigned-still.webp">
+    <img src="assets/expression/resigned.webp" width="30%" alt="She speaks with a wry expression, then returns to rest. Open the resigned preset.">
+  </picture></a>
 </p>
 
+Make a set of expressions from an illustration or layered PSD while keeping the original pose. Click a portrait to try Smile, Sleepy or Resigned.
+
+~~~text
+$expression Make six expressions for this character.
+Include a smile, a wink, joy, surprise, sleepiness and resignation.
+For the sleepy look, lower the eyelids and keep the lips together.
+Keep the original art. Export transparent PNGs and a layered PSD.
+~~~
+
 <p align="center">
-  <a href="https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html"><strong>▶ Try all ten expressions</strong></a> · <a href="assets/expression/Silver.html">Offline player</a> · <a href="docs/expression.md">Guide</a> · <a href="skills/expression/">Source</a>
+  <a href="docs/expression.md">Guide</a> · <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en">Try all ten expressions</a> · <a href="assets/expression/Silver.html">Offline player</a> · <a href="skills/expression/">Source</a>
 </p>
 
-Click the image to open the player. Press <kbd>A</kbd> for sleepy or <kbd>S</kbd> for resigned. The two lower buttons play a blink and a silent speech sample. The online preview uses raw.githack.com and may ask for confirmation. To play offline, choose **Download raw file** on GitHub and open the HTML in a browser.
+<details>
+<summary>Watch all ten expressions in this README</summary>
 
-Attach the artwork, then keep working in the same conversation.
+Open the player to [blink](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#A-blink), [talk](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#S-talk) or [play all ten](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-auto). Press <kbd>9</kbd> to reset.
 
-> $expression Make six expressions for this character. Keep the original art and export transparent PNGs and a layered PSD.
+<p align="center">
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-auto"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp">
+    <img src="assets/expression/silver.webp" width="670" alt="A recording of all ten expressions. Click to open the automatic demo.">
+  </picture></a>
+</p>
 
-> Add sleepy and resigned.
-
-> The sleepy mouth looks a little odd. Can I see a few versions?
-
-> I like A. Make a Live2D model that can blink, talk and switch expressions.
+</details>
 
 ---
 

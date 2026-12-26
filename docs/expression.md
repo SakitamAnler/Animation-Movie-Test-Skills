@@ -5,18 +5,18 @@
 上传一张立绘，在同一个对话里完成选表情、改嘴型和绑定。已有 PSD 时也可以从中间开始。
 
 <p align="center">
-  <a href="https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html"><img src="../assets/expression/silver.webp" width="760" alt="银发角色轮换十种表情，演示困倦慢眨、无奈说话和微笑复位。"></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-auto"><img src="../assets/expression/silver.webp" width="670" alt="银发角色轮换十种表情，演示困倦慢眨、无奈说话和微笑复位。"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html"><strong>打开交互演示</strong></a> · <a href="../assets/expression/Silver.html">离线 HTML</a> · <a href="../skills/expression/README.md#在-codex-里开始">单独安装</a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/"><strong>打开交互演示</strong></a> · <a href="../assets/expression/Silver.html">离线 HTML</a> · <a href="../skills/expression/README.md#在-codex-里开始">单独安装</a>
 </p>
 
 ## 先试一下银发角色
 
 按 <kbd>A</kbd> 看困倦，点「眨眼测试」看上眼睑慢慢落下。换成 <kbd>S</kbd> 无奈，点「说话测试」看嘴角怎么回到原位。按 <kbd>9</kbd> 回到微笑。点「查看全图」可以观察手、衣服与头发是否固定。「自动演示」会依次切换十种表情。
 
-GitHub 首页播放动图。点图后由 [raw.githack.com](https://raw.githack.com/) 加载仓库里固定版本的 HTML，首次可能显示确认页。无法访问时，点上方离线 HTML，在 GitHub 选择 **Download raw file**，然后用浏览器打开。无需安装 Live2D，也不需要开启摄像头。
+首页三张特写分别打开[微笑眨眼](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-blink)、[困倦慢眨](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#A-blink)和[无奈说话](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#S-talk)。本页上方是录屏，点图直接进入 [GitHub Pages 交互版](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-auto)。也可以在 GitHub 的离线 HTML 页面选择 **Download raw file**，再用浏览器打开下载的文件。两种方式都无需安装 Live2D 或开启摄像头。
 
 ## 从一张立绘开始
 
@@ -51,7 +51,8 @@ GitHub 首页播放动图。点图后由 [raw.githack.com](https://raw.githack.c
 | 原画和静态层 | 4096 × 4096 画布，原尺寸 1024 × 1024 脸部窗口。19 个像素层，10 个图层复合 |
 | 面部绑定 | 15 个网格。复用闭眼与说话笔触，睫尾随眼睑移动。困倦静息嘴型采用候选 A 轻合 |
 | 网页 | 使用原工程采样的图像和过渡播放无声动作。快捷键 1–8、A、S，9 复位。HTML 内嵌素材，可断网打开 |
-| 首页动图 | 从同一 HTML 录制，1036 × 688，约 22.8 秒循环，包含十种表情、眨眼和开口。开启减少动态效果时首页显示静帧 |
+| 首页特写 | 三张 460 × 514 的角色特写，取自同一播放器，分别演示微笑眨眼、困倦慢眨和无奈说话。每张循环 8.1 秒，开启减少动态效果时首页显示静帧 |
+| 完整录屏 | 展开首页下方的录屏即可观看。1036 × 688，约 22.8 秒循环，包含十种表情、眨眼和开口 |
 | 范围 | 该案例保留原工程的手工校准。展示不代表新技能已在陌生环境或 VTube Studio 真人面捕下通过测试。公开文件不包含原始 PSD、模型、SDK 或权重 |
 
 [环境与命令](../skills/expression/README.md) · [准备脸部素材](../skills/expression/references/artwork.md) · [面部绑定](../skills/expression/references/live2d.md) · [验收清单](../skills/expression/references/acceptance.md)

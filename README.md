@@ -23,7 +23,7 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills -a codex
 
 - [**`$live2d`**](#live2d)　让角色眨眼、转头、抬手，导出 VTube Studio 模型。
 - [**`$flashcard`**](#flashcard)　把立绘或照片做成能倾斜、翻面的全息闪卡。
-- [**`$expression`**](#expression)　给同一角色做表情差分，局部改嘴型，按需绑定眨眼与说话。[安装本分支版本](skills/expression/README.md#在-codex-里开始)
+- [**`$expression`**](#expression)　给同一角色做表情差分，局部改嘴型，按需绑定眨眼与说话。
 
 <details>
 <summary>只安装一个技能</summary>
@@ -118,32 +118,47 @@ $flashcard 把这张立绘做成双面闪卡。
 
 ## Expression
 
-上传一张立绘或分层 PSD，保留原画，导出同一角色的透明表情 PNG 和分层 PSD。还可以让她眨眼、说话、切换表情。
-
 <p align="center">
-  <a href="https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp">
-      <img src="assets/expression/silver.webp" width="760" alt="银发少女从困倦切换到无奈，缓慢眨眼、张口说话，再依次展示微笑、闭眼和单眼眨眼。点击打开十种表情的交互演示。">
-    </picture>
-  </a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-blink"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/smile-still.webp">
+    <img src="assets/expression/smile.webp" width="30%" alt="银发少女微笑着连眨两次眼睛，点击试玩微笑。">
+  </picture></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#A-blink"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/sleepy-still.webp">
+    <img src="assets/expression/sleepy.webp" width="30%" alt="她困倦地垂下眼皮，嘴唇轻合，点击试玩困倦。">
+  </picture></a>
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#S-talk"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/resigned-still.webp">
+    <img src="assets/expression/resigned.webp" width="30%" alt="她无奈地开口说话，嘴角恢复到原位，点击试玩无奈。">
+  </picture></a>
 </p>
 
+用一张立绘或分层 PSD 制作表情差分，保留原画和姿势。点图分别试玩微笑、困倦和无奈。
+
+~~~text
+$expression 给这个角色制作六种表情。
+我想要微笑、眨眼、开心、惊讶、困倦和无奈。
+困倦时眼皮低垂，嘴唇轻合。
+保留原画，导出透明 PNG 和分层 PSD。
+~~~
+
 <p align="center">
-  <a href="https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html"><strong>▶ 试玩十种表情</strong></a>　·　<a href="assets/expression/Silver.html">下载离线版</a>　·　<a href="docs/expression.md">制作教程</a>　·　<a href="skills/expression/">源码</a>
+  <a href="docs/expression.md">制作教程</a> · <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/">试玩十种表情</a> · <a href="assets/expression/Silver.html">离线网页</a> · <a href="skills/expression/">源码</a>
 </p>
 
-点图打开交互版，按 <kbd>A</kbd> 看困倦，按 <kbd>S</kbd> 看无奈，再点「眨眼测试」或「说话测试」。在线版通过 raw.githack.com 加载，首次可能需要确认。离线版在 GitHub 点 **Download raw file**，用浏览器打开即可。
+<details>
+<summary>在本页观看十种表情的完整录屏</summary>
 
-附图后只需在第一句调用技能，之后可以接着说。
+点 [眨眼](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#A-blink)、[说话](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#S-talk) 或 [自动演示](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-auto) 直接进入对应动作。按 <kbd>9</kbd> 复位。
 
-> $expression 给这个角色制作六种表情，保留原画，导出透明 PNG 和分层 PSD。
+<p align="center">
+  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-auto"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp">
+    <img src="assets/expression/silver.webp" width="670" alt="银发角色的十种表情切换录屏。点击进入自动演示。">
+  </picture></a>
+</p>
 
-> 再增加困倦和无奈两个表情。
-
-> 困倦的嘴巴有点奇怪，给我几个版本看看。
-
-> 我喜欢 A，做成可以眨眼、说话、切换表情的 Live2D。
+</details>
 
 ---
 

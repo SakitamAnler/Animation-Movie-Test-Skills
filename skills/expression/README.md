@@ -2,7 +2,7 @@
 
 给同一张立绘制作能切换的表情。可从单张立绘、现有分层 PSD、透明部件或上次的导出目录继续。先交付静态差分，需要时再做面部 Live2D。
 
-[十种表情交互演示](https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html) · [对话与银发案例](https://github.com/xiaobuhua/Animation-Movie-Test-Skills/blob/feat/expression/docs/expression.md) · [技能指令](SKILL.md)
+[十种表情交互演示](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/) · [对话与银发案例](https://github.com/xiaobuhua/Animation-Movie-Test-Skills/blob/feat/expression/docs/expression.md) · [技能指令](SKILL.md)
 
 ## 在 Codex 里开始
 
