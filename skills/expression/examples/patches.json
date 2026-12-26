@@ -1,0 +1,11 @@
+{
+  "name": "Actor",
+  "angle": 0,
+  "blink": {
+    "eye_left": {"file": "closed-left.png", "x": 826, "y": 414},
+    "eye_right": {"file": "closed-right.png", "x": 598, "y": 416}
+  },
+  "speak": {
+    "mouth": {"file": "open.png", "x": 758, "y": 581}
+  }
+}

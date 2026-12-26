@@ -1,0 +1,46 @@
+{
+  "psd": "actor.psd",
+  "size": [
+    1600,
+    2200
+  ],
+  "crop": [
+    480,
+    150,
+    640,
+    640
+  ],
+  "base": "Base",
+  "poses": {
+    "neutral": {
+      "label": "微笑",
+      "parts": {
+        "brow_left": "BrowL",
+        "brow_right": "BrowR",
+        "eye_left": "EyeL",
+        "eye_right": "EyeR",
+        "mouth": "Lip"
+      }
+    },
+    "blink": {
+      "label": "闭眼",
+      "parts": {
+        "brow_left": "BrowL",
+        "brow_right": "BrowR",
+        "eye_left": "BlinkL",
+        "eye_right": "BlinkR",
+        "mouth": "Lip"
+      }
+    },
+    "speak": {
+      "label": "开口",
+      "parts": {
+        "brow_left": "BrowL",
+        "brow_right": "BrowR",
+        "eye_left": "EyeL",
+        "eye_right": "EyeR",
+        "mouth": "Speak"
+      }
+    }
+  }
+}

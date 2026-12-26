@@ -1,0 +1,6 @@
+{
+  "name": "Actor",
+  "angle": 0,
+  "blink": "blink",
+  "speak": "speak"
+}

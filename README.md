@@ -23,6 +23,7 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills -a codex
 
 - [**`$live2d`**](#live2d)　让角色眨眼、转头、抬手，导出 VTube Studio 模型。
 - [**`$flashcard`**](#flashcard)　把立绘或照片做成能倾斜、翻面的全息闪卡。
+- [**`$expression`**](#expression)　给同一角色做表情差分，局部改嘴型，按需绑定眨眼与说话。[安装本分支版本](skills/expression/README.md#在-codex-里开始)
 
 <details>
 <summary>只安装一个技能</summary>
@@ -39,6 +40,16 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a codex
 ~~~
 
+**立绘表情差分（本分支）**
+
+上游安装命令只包含已合并的技能。单独安装本分支的 `expression`，请在目标项目目录运行一次。
+
+~~~sh
+git clone --depth 1 --branch feat/expression --filter=blob:none --sparse https://github.com/xiaobuhua/Animation-Movie-Test-Skills.git expression-src
+git -C expression-src sparse-checkout set skills/expression
+npx skills add ./expression-src --skill expression -a codex
+~~~
+
 </details>
 
 <details>
@@ -48,6 +59,7 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a cod
 
 - **Live2D**　建模或导出视频时，从 [Live2D 官网下载 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/) 并解压。只拆图层可以跳过 SDK。从立绘或 PSD 建模还需要 THA4 源码和权重。已有 ComfyUI 时，可先[检查能否复用 Python 和 PyTorch](docs/install.md#复用-comfyui-和补齐-tha4)。
 - **全息闪卡**　需要 [holo-card-3d 渲染器](skills/flashcard/README.md#运行环境) 和支持 WebGL 2 的浏览器。已有渲染器可以直接复用。
+- **表情差分**　[静态制作](skills/expression/README.md#运行环境)需要 VN 组装器及对齐的脸部素材或已有图层。只在导出面部模型时另备 EasyVtuberLive2D 和官方 Web Core。
 
 </details>
 
@@ -103,6 +115,35 @@ $flashcard 把这张立绘做成双面闪卡。
 </p>
 
 </details>
+
+## Expression
+
+上传一张立绘或分层 PSD，保留原画，导出同一角色的透明表情 PNG 和分层 PSD。还可以让她眨眼、说话、切换表情。
+
+<p align="center">
+  <a href="https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp">
+      <img src="assets/expression/silver.webp" width="760" alt="银发少女从困倦切换到无奈，缓慢眨眼、张口说话，再依次展示微笑、闭眼和单眼眨眼。点击打开十种表情的交互演示。">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githack.com/xiaobuhua/Animation-Movie-Test-Skills/c349a3822efcf42f6dcc426f678d74f6505dfe67/assets/expression/Silver.html"><strong>▶ 试玩十种表情</strong></a>　·　<a href="assets/expression/Silver.html">下载离线版</a>　·　<a href="docs/expression.md">制作教程</a>　·　<a href="skills/expression/">源码</a>
+</p>
+
+点图打开交互版，按 <kbd>A</kbd> 看困倦，按 <kbd>S</kbd> 看无奈，再点「眨眼测试」或「说话测试」。在线版通过 raw.githack.com 加载，首次可能需要确认。离线版在 GitHub 点 **Download raw file**，用浏览器打开即可。
+
+附图后只需在第一句调用技能，之后可以接着说。
+
+> $expression 给这个角色制作六种表情，保留原画，导出透明 PNG 和分层 PSD。
+
+> 再增加困倦和无奈两个表情。
+
+> 困倦的嘴巴有点奇怪，给我几个版本看看。
+
+> 我喜欢 A，做成可以眨眼、说话、切换表情的 Live2D。
 
 ---
 
