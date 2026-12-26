@@ -89,13 +89,13 @@ and a video of the loop.
 ## Flashcard
 
 <p align="center">
-  <picture>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/flashcard/?lang=en"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
-    <img src="assets/flashcard/kurusu-layers.webp" width="670" alt="The finished Kurusu card tilts on the left as light catches its gold rim. On the right, the background, character and frame come together and separate again.">
-  </picture>
+    <img src="assets/flashcard/kurusu-layers.webp" width="670" alt="Try Kurusu’s card. The finished card tilts on the left. On the right, five art layers and a foil sheet come together and flip to reveal a hydrangea crest.">
+  </picture></a>
 </p>
 
-Describe where the light should fall and what to put on the back. By default, you get an interactive offline page, a transparent animated WebP and a GIF with a background.
+Turn an illustration into a double-sided card with an offline viewer, a transparent WebP and a GIF with a background. Click the preview to try it, then drag sideways to flip the card or choose **Layers** to explore the artwork.
 
 ~~~text
 $flashcard Make a foil card.
@@ -108,7 +108,7 @@ and a transparent WebP loop.
 ~~~
 
 <p align="center">
-  <a href="docs/flashcard.md">Guide</a> · <a href="skills/flashcard/README.md#试做星环">Try Aureole</a> · <a href="assets/flashcard/crimson-crown-turn.webp">Flip</a> · <a href="skills/flashcard/">Source</a>
+  <a href="docs/flashcard.md">Guide</a> · <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/flashcard/?lang=en">Try it</a> · <a href="skills/flashcard/README.md#试做星环">Try Aureole</a> · <a href="assets/flashcard/crimson-crown-turn.webp">Flip</a> · <a href="skills/flashcard/">Source</a>
 </p>
 
 ## Expression

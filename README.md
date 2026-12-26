@@ -88,13 +88,13 @@ $live2d 用这张立绘做五秒待机循环。
 ## Flashcard
 
 <p align="center">
-  <picture>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/flashcard/"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
-    <img src="assets/flashcard/kurusu-layers.webp" width="670" alt="来栖闪卡。左侧成卡倾斜，光线扫过金边。右侧的背景、人物和卡框依次合拢再展开。">
-  </picture>
+    <img src="assets/flashcard/kurusu-layers.webp" width="670" alt="点击试玩来栖闪卡。左侧成卡随光倾斜，右侧五层原画和菱格光膜合拢，翻出绣球花卡背。">
+  </picture></a>
 </p>
 
-选一张图，指定反光的位置和卡背图案。默认导出可离线试玩的网页、透明 WebP 和带背景的 GIF。
+用一张立绘制作双面闪卡，导出离线网页、透明 WebP 和带背景的 GIF。点图试玩，横拖翻面，点「拆解」逐层查看。
 
 ~~~text
 $flashcard 把这张立绘做成双面闪卡。
@@ -104,7 +104,7 @@ $flashcard 把这张立绘做成双面闪卡。
 ~~~
 
 <p align="center">
-  <a href="docs/flashcard.md">制作教程</a> · <a href="skills/flashcard/README.md#试做星环">试做星环</a> · <a href="assets/flashcard/crimson-crown-turn.webp">翻面演示</a> · <a href="skills/flashcard/">源码</a>
+  <a href="docs/flashcard.md">制作教程</a> · <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/flashcard/">在线试玩</a> · <a href="skills/flashcard/README.md#试做星环">试做星环</a> · <a href="assets/flashcard/crimson-crown-turn.webp">翻面演示</a> · <a href="skills/flashcard/">源码</a>
 </p>
 
 ## Expression
