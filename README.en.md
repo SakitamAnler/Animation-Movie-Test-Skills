@@ -90,8 +90,8 @@ and a video of the loop.
 
 <p align="center">
   <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/flashcard/?lang=en"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
-    <img src="assets/flashcard/kurusu-layers.webp" width="670" alt="Try Kurusu’s card. The finished card tilts on the left. On the right, five art layers and a foil sheet come together and flip to reveal a hydrangea crest.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-five-layers-still.webp">
+    <img src="assets/flashcard/kurusu-five-layers.webp" width="670" alt="Try Kurusu’s card. The finished card tilts on the left. On the right, five art layers and a foil sheet come together and flip to reveal a hydrangea crest.">
   </picture></a>
 </p>
 

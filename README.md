@@ -89,8 +89,8 @@ $live2d 用这张立绘做五秒待机循环。
 
 <p align="center">
   <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/flashcard/"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
-    <img src="assets/flashcard/kurusu-layers.webp" width="670" alt="点击试玩来栖闪卡。左侧成卡随光倾斜，右侧五层原画和菱格光膜合拢，翻出绣球花卡背。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-five-layers-still.webp">
+    <img src="assets/flashcard/kurusu-five-layers.webp" width="670" alt="点击试玩来栖闪卡。左侧成卡随光倾斜，右侧五层原画和菱格光膜合拢，翻出绣球花卡背。">
   </picture></a>
 </p>
 
