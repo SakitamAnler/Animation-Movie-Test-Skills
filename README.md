@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="https://raw.githubusercontent.com/SakitamAnler/Animation-Movie-Test-Skills/refs/heads/main/assets/summer.mp4">下载有声演示</a>　·　<a href="README.en.md" lang="en">English</a>
+</p>
+
 <h1 align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/summer-still.webp">
@@ -5,83 +9,101 @@
   </picture>
 </h1>
 
-<p align="center">
-  <strong>Codex 动画技能</strong> · <a href="#技能目录">技能目录</a> · <a href="#快速安装">安装</a> · <a href="README.en.md" lang="en">English</a>
-  <br>
-  <sub>《指尖的夏天》 · <a href="https://raw.githubusercontent.com/SakitamAnler/Animation-Movie-Test-Skills/refs/heads/main/assets/summer.mp4">下载有声版</a> · 28 秒 · 60 fps · 9.4 MB</sub>
-</p>
-
-## 技能目录
-
-| 技能与演示 | 准备素材 | 成品 | 入口 |
-| --- | --- | --- | --- |
-| [`$live2d`](#live2d) | 立绘、分层 PSD 或模型 ZIP | VTube Studio 模型与演示视频 | [教程](docs/live2d.md) · [源码](skills/live2d/) |
-| [`$flashcard`](#flashcard) | 立绘或照片 | 交互全息卡、透明 WebP 与 GIF | [教程](docs/flashcard.md) · [源码](skills/flashcard/) |
+<a name="技能目录"></a>
 
 ## 快速安装
 
-**全息闪卡**　在目标项目目录运行。首次使用时请 Codex [检查渲染环境](skills/flashcard/README.md#运行环境)。
+装好 Git 和 [Node.js 22.20+](https://github.com/vercel-labs/skills#quick-start) 后，在项目目录打开终端，运行以下命令。
 
 ~~~sh
-npx skills add xiaobuhua/Animation-Movie-Test-Skills --skill flashcard -a codex
+npx skills add SakitamAnler/Animation-Movie-Test-Skills -a codex
 ~~~
 
-**Live2D**　在目标项目目录运行。
+在同一项目新开 Codex 会话，附上素材，输入技能名和你的要求。
+
+- [**`$live2d`**](#live2d)　让角色眨眼、转头、抬手，导出 VTube Studio 模型。
+- [**`$flashcard`**](#flashcard)　把立绘或照片做成能倾斜、翻面的全息闪卡。
+
+<details>
+<summary>只安装一个技能</summary>
+
+**Live2D 角色动画**
 
 ~~~sh
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
 ~~~
 
-在项目目录运行，需要 Git 和 [Node.js 22.20+](https://github.com/vercel-labs/skills#quick-start)。在同一项目新开 Codex 会话，输入 `$live2d` 检查环境。
+**全息闪卡**
 
-[不用终端安装](docs/install.md#让-codex-安装) · [配置制作工具](docs/install.md#安装到当前项目) · [更新旧版](docs/install.md#更新与排查)
+~~~sh
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a codex
+~~~
+
+</details>
+
+<details>
+<summary>第一次使用要准备什么？</summary>
+
+上面的命令只安装技能。制作时需要 Python 3.10 或更高版本。把已有工具的路径发给 Codex，让它先检查还缺什么。
+
+- **Live2D**　建模或导出视频时，从 [Live2D 官网下载 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/) 并解压。只拆图层可以跳过 SDK。从立绘或 PSD 建模还需要 THA4 源码和权重。已有 ComfyUI 时，可先[检查能否复用 Python 和 PyTorch](docs/install.md#复用-comfyui-和补齐-tha4)。
+- **全息闪卡**　需要 [holo-card-3d 渲染器](skills/flashcard/README.md#运行环境) 和支持 WebGL 2 的浏览器。已有渲染器可以直接复用。
+
+</details>
 
 <a name="动作演示"></a>
 
-## live2d
-
-用立绘或分层 PSD 制作 VTube Studio 模型和演示视频。已有模型 ZIP 可以直接回放待机。
+## Live2D
 
 <p align="center">
-  <a href="docs/silver-r2.md"><img src="assets/live2d/silver-r2.webp" width="670" alt="Silver R2 的五秒待机。左侧是完整构图，右上是指尖离开脸颊和眨眼，右下是另一只手转腕展指。"></a>
-  <br>
-  <sub><strong>Silver R2</strong> · 五秒待机 · <a href="docs/silver-r2.md">逐帧解读</a> · <a href="assets/live2d/silver-r2.gif">原版 GIF</a></sub>
+  <a href="docs/silver-r2.md"><img src="assets/live2d/silver-r2.webp" width="670" alt="来栖眨眼微笑，食指离开脸颊，另一只手轻轻张开。右侧同步放大两个手势。"></a>
 </p>
 
-看右上角的指尖离开脸颊，再看右下角的手指张开。三个画面取自同一段 Cubism Core 离线回放。
-
-附上自己的完整模型包，试试这条指令。
+附上立绘或分层 PSD，描述角色的动作。手边已有模型包，也可以直接[回放待机动作](docs/live2d.md#从现有模型开始)。
 
 ~~~text
-$live2d 用原来的待机做一段循环演示。
-检查指尖离开脸颊时有没有带动刘海，
-再看另一只手能不能自然张开。
-给我角色包和用它回放的视频。
+$live2d 用这张立绘做五秒待机循环。
+让她眨眼微笑，食指轻轻离开脸颊。
+另一只手慢慢张开，最后回到原位。
+检查手指有没有扯动刘海和衣领。
+导出 VTube Studio 角色包和视频。
 ~~~
-
-[技能主页](skills/live2d/) · [首次使用](skills/live2d/references/start.md) · [依赖清单](skills/live2d/references/dependencies.md) · [动作示例](skills/live2d/examples/full-scene.json) · [返回目录](#技能目录)
-
-## flashcard
-
-给一张立绘或照片，得到能拖动的离线全息闪卡、透明 WebP 和带背景的 GIF。
 
 <p align="center">
-  <a href="assets/flashcard/crimson-crown.webp"><img src="assets/flashcard/crimson-crown.webp" width="45%" alt="绯冠正面左右倾斜，流光扫过金冠和红披风。"></a>
-  <a href="assets/flashcard/crimson-crown-turn.webp"><img src="assets/flashcard/crimson-crown-turn.webp" width="45%" alt="卡片旋转一周，侧边闪过金光，背面是彩窗、王冠和红宝石纹章。"></a>
-  <br>
-  <sub><strong>绯冠</strong> · 左侧为正面流光 · 右侧为 360° 翻面 · <a href="assets/flashcard/crimson-crown.html">离线交互版 HTML</a></sub>
+  <a href="docs/live2d.md">制作教程</a> · <a href="docs/silver-r2.md">手势拆解</a> · <a href="docs/install.md">环境配置</a> · <a href="skills/live2d/">源码</a>
 </p>
 
-点上方的「离线交互版 HTML」，选择 **Download raw file**，再用浏览器打开下载的文件。横拖旋转，按 **F** 翻面，双击复位。
+## Flashcard
+
+<p align="center">
+  <a href="skills/flashcard/README.md#试做星环"><img src="assets/flashcard/orbit.webp" width="38%" alt="星环卡片随角度倾斜，彩光沿着行星环移动。"></a>
+  <a href="assets/flashcard/crimson-crown.html"><img src="assets/flashcard/crimson-crown.webp" width="38%" alt="绯冠卡片随角度倾斜，光线扫过王冠和彩窗。"></a>
+</p>
+
+选一张图，指定反光的位置和卡背图案。默认导出可离线试玩的网页、透明 WebP 和带背景的 GIF。
 
 ~~~text
-$flashcard 参考这张立绘，画一张彩窗背景的半身闪卡。
-保留金发、紫瞳和红披风，卡背用王冠和红宝石。
-给我能翻面的网页和一份透明动图。
+$flashcard 把这张立绘做成双面闪卡。
+保留原画，让光扫过王冠，别遮住眼睛。
+卡背画一枚红宝石纹章。
+给我能翻面的离线网页和透明动图。
 ~~~
 
-[技能与安装](skills/flashcard/) · [第一次做卡](docs/flashcard.md) · [绯冠制作记录](docs/flashcard.md#演示记录) · [返回目录](#技能目录)
+<p align="center">
+  <a href="docs/flashcard.md">制作教程</a> · <a href="skills/flashcard/README.md#试做星环">试做星环</a> · <a href="assets/flashcard/crimson-crown-turn.webp">翻面演示</a> · <a href="skills/flashcard/">源码</a>
+</p>
+
+<details>
+<summary>在浏览器里试玩「绯冠」</summary>
+
+打开[绯冠交互版](assets/flashcard/crimson-crown.html)，点 **Download raw file**。用浏览器打开下载的 HTML，拖动卡面调整角度，按 <kbd>F</kbd> 翻面，双击复位。
+
+<p align="center">
+  <img src="assets/flashcard/crimson-crown-turn.webp" width="280" alt="绯冠旋转一周，露出卡背的金色王冠与红宝石。">
+</p>
+
+</details>
 
 ---
 
-[添加新技能](CONTRIBUTING.md) · [分阶段制作手册](skills/live2d/references/runbook.md) · [返回安装](#快速安装)
+[贡献技能](CONTRIBUTING.md) · [返回安装](#快速安装)

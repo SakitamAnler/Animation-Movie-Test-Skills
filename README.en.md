@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="https://raw.githubusercontent.com/SakitamAnler/Animation-Movie-Test-Skills/refs/heads/main/assets/summer.mp4">Download film with sound</a>　·　<a href="README.md" lang="zh-CN">简体中文</a>
+</p>
+
 <h1 align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/summer-still.webp">
@@ -5,86 +9,105 @@
   </picture>
 </h1>
 
-<p align="center">
-  <strong>Codex Animation</strong> · <a href="#skill-directory">Skills</a> · <a href="#quick-start">Install</a> · <a href="README.md" lang="zh-CN">中文</a>
-  <br>
-  <sub><a href="https://raw.githubusercontent.com/SakitamAnler/Animation-Movie-Test-Skills/refs/heads/main/assets/summer.mp4" title="Summer at Your Fingertips">Download film with sound</a> · 28 s · 60 fps · 9.4 MB</sub>
-</p>
-
-## Skill directory
-
-| Skill and demo | Input | Output | Links |
-| --- | --- | --- | --- |
-| [`$live2d`](#live2d) | Illustration, layered PSD or model ZIP | VTube Studio model and demo video | [Guide](docs/live2d.md) · [Source](skills/live2d/) |
-| [`$flashcard`](#flashcard) | Illustration or photo | Interactive holo card, transparent WebP and GIF | [Guide](docs/flashcard.md) · [Source](skills/flashcard/) |
+<a name="skill-directory"></a>
 
 ## Quick start
 
-**Holo cards** · Run this in your target project. In a new session, ask Codex to [check the renderer](skills/flashcard/README.md#运行环境).
+Run this command in your project folder with Git and [Node.js 22.20+](https://github.com/vercel-labs/skills#quick-start).
 
 ~~~sh
-npx skills add xiaobuhua/Animation-Movie-Test-Skills --skill flashcard -a codex
+npx skills add SakitamAnler/Animation-Movie-Test-Skills -a codex
 ~~~
 
-**Live2D** · Run this in your target project.
+Start a new Codex session in the same project, attach your artwork and choose a skill.
+
+- [**`$live2d`**](#live2d)　Animate a character for VTube Studio with blinks, head turns and hand gestures.
+- [**`$flashcard`**](#flashcard)　Turn an illustration or photo into a holographic card you can tilt and flip.
+
+<details>
+<summary>Install just one skill</summary>
+
+**Live2D animation**
 
 ~~~sh
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
 ~~~
 
-Run the command in your project with Git and [Node.js 22.20+](https://github.com/vercel-labs/skills#quick-start). Start a new Codex session in the same project. The command installs the skill. Ask Codex to check which tools your task still needs.
+**Holographic cards**
 
-~~~text
-$live2d Check my setup for a video
-using an existing model. Reuse
-local tools where possible.
+~~~sh
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a codex
 ~~~
 
-## live2d
+</details>
 
-Build a VTube Studio model and a demo video from a character illustration or a layered PSD. If you have a model ZIP, start with its idle animation.
+<details>
+<summary>What else do I need?</summary>
+
+The command installs the skills only. Both use Python 3.10 or later. Give Codex the paths to your existing tools so it can check what’s missing.
+
+- **Live2D**　For rigging or video rendering, [download Cubism SDK for Web](https://www.live2d.com/en/sdk/download/web/), unzip it and tell Codex where to find it. You can skip the SDK for layer separation. Building a model from artwork or a PSD also requires the THA4 source and weights. If you use ComfyUI, [check whether you can reuse its Python and PyTorch environment](docs/install.md#复用-comfyui-和补齐-tha4).
+- **Flashcard**　You’ll need [holo-card-3d](skills/flashcard/README.md#运行环境) and a browser with WebGL 2 support. Codex can reuse an existing renderer.
+
+</details>
+
+## Live2D
 
 <p align="center">
-  <a href="docs/silver-r2.md"><img src="assets/live2d/silver-r2.webp" width="670" alt="Silver R2 in a five-second loop. The close-ups show a finger lifting away from the cheek and the other hand opening."></a>
-  <br>
-  <sub><strong>Silver R2</strong> · 5 s loop · <a href="docs/silver-r2.md">Frame notes</a> · <a href="assets/live2d/silver-r2.gif">GIF</a></sub>
+  <a href="docs/silver-r2.md"><img src="assets/live2d/silver-r2.webp" width="670" alt="Kurusu blinks and smiles. Two close-ups show her index finger lifting from her cheek and her other hand opening."></a>
 </p>
 
-Watch the fingertip lift in the upper right, then the other hand open below it. All three views come from the same offline Cubism Core playback of an existing model.
-
-Attach your full model ZIP and try this prompt.
+Start with an illustration or a layered PSD and describe the movement. Already have a model ZIP? [Render its idle animation](docs/live2d.md#从现有模型开始).
 
 ~~~text
-$live2d Loop the current idle.
-Check that the bangs stay put
-when the finger leaves the cheek.
-Check the other hand as it opens.
-Send the VTube Studio ZIP and
-a video rendered from that ZIP.
+$live2d Make a 5-second loop.
+Have her blink and smile.
+Lift her finger off her cheek
+without tugging on her bangs.
+Open her other hand, then
+return to the starting pose.
+Export a VTube Studio model ZIP
+and a video of the loop.
 ~~~
-
-[Skill](skills/live2d/) · [First session](skills/live2d/references/start.md) · [Dependencies](skills/live2d/references/dependencies.md) · [Motion example](skills/live2d/examples/full-scene.json) · [Back to directory](#skill-directory)
-
-## flashcard
-
-Turn an illustration or photo into an offline interactive holographic card, a transparent animated WebP and a GIF with a backdrop.
 
 <p align="center">
-  <a href="assets/flashcard/crimson-crown.webp"><img src="assets/flashcard/crimson-crown.webp" width="45%" alt="Light sweeps across the crown and scarlet cloak as the portrait tilts."></a>
-  <a href="assets/flashcard/crimson-crown-turn.webp"><img src="assets/flashcard/crimson-crown-turn.webp" width="45%" alt="The card turns through 360 degrees to reveal a ruby, a crown and a stained-glass rose on the reverse."></a>
-  <br>
-  <sub><strong>The Crimson Crown</strong> · Foil highlights on the left · 360° turn on the right · <a href="assets/flashcard/crimson-crown.html">Interactive HTML</a></sub>
+  <a href="docs/live2d.md">Guide</a> · <a href="docs/silver-r2.md">Gestures</a> · <a href="docs/install.md">Setup</a> · <a href="skills/live2d/">Source</a>
 </p>
 
+## Flashcard
+
+<p align="center">
+  <a href="skills/flashcard/README.md#试做星环"><img src="assets/flashcard/orbit.webp" width="38%" alt="The Aureole card tilts as light travels around the planet’s rings."></a>
+  <a href="assets/flashcard/crimson-crown.html"><img src="assets/flashcard/crimson-crown.webp" width="38%" alt="Light moves across the crown and stained glass on the Crimson Crown card."></a>
+</p>
+
+Describe where the light should fall and what to put on the back. By default, you get an interactive offline page, a transparent animated WebP and a GIF with a background.
+
 ~~~text
-$flashcard Use this character as a reference for a waist-up portrait against stained glass.
-Put the crown and ruby on the back. Include the interactive card and a transparent animation.
+$flashcard Make a foil card.
+Keep the artwork on the front.
+Let light sweep over the crown
+without covering her eyes.
+Put a ruby crest on the back.
+Export an offline HTML card
+and a transparent WebP loop.
 ~~~
 
-Open the [interactive HTML file](assets/flashcard/crimson-crown.html), select **Download raw file** and open the downloaded file in a browser. Drag to rotate, press **F** to flip and double-click to reset.
+<p align="center">
+  <a href="docs/flashcard.md">Guide</a> · <a href="skills/flashcard/README.md#试做星环">Try Aureole</a> · <a href="assets/flashcard/crimson-crown-turn.webp">Flip</a> · <a href="skills/flashcard/">Source</a>
+</p>
 
-[Module](skills/flashcard/) · [Walkthrough in Chinese](docs/flashcard.md) · [Renderer](https://github.com/deepslit/holo-card-3d) · [Back to directory](#skill-directory)
+<details>
+<summary>Try Crimson Crown in your browser</summary>
+
+Open the [interactive card file](assets/flashcard/crimson-crown.html) and click **Download raw file**. Open the downloaded HTML in your browser. Drag to tilt, press <kbd>F</kbd> to flip and double-click to reset.
+
+<p align="center">
+  <img src="assets/flashcard/crimson-crown-turn.webp" width="280" alt="A full turn reveals the gold crown and ruby on the back of the card.">
+</p>
+
+</details>
 
 ---
 
-[Contributing](CONTRIBUTING.md) · [Production guide](skills/live2d/references/runbook.md) · [Quick start](#quick-start)
+[Contribute a skill](CONTRIBUTING.md) · [Back to setup](#quick-start)
