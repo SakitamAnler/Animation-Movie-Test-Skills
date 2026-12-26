@@ -88,33 +88,14 @@ $live2d 用这张立绘做五秒待机循环。
 ## Flashcard
 
 <p align="center">
-  <a href="skills/flashcard/README.md#试做星环"><img src="assets/flashcard/orbit.webp" width="38%" alt="星环卡片随角度倾斜，彩光沿着行星环移动。"></a>
-  <a href="assets/flashcard/crimson-crown.html"><img src="assets/flashcard/crimson-crown.webp" width="38%" alt="绯冠卡片随角度倾斜，光线扫过王冠和彩窗。"></a>
+  <a href="docs/flashcard.md">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
+      <img src="assets/flashcard/kurusu-layers.webp" width="100%" alt="来栖闪卡。左侧成卡倾斜，光线扫过金边。右侧的背景、人物和卡框依次合拢再展开。">
+    </picture><br>
+    制作教程
+  </a>
 </p>
-
-选一张图，指定反光的位置和卡背图案。默认导出可离线试玩的网页、透明 WebP 和带背景的 GIF。
-
-~~~text
-$flashcard 把这张立绘做成双面闪卡。
-保留原画，让光扫过王冠，别遮住眼睛。
-卡背画一枚红宝石纹章。
-给我能翻面的离线网页和透明动图。
-~~~
-
-<p align="center">
-  <a href="docs/flashcard.md">制作教程</a> · <a href="skills/flashcard/README.md#试做星环">试做星环</a> · <a href="assets/flashcard/crimson-crown-turn.webp">翻面演示</a> · <a href="skills/flashcard/">源码</a>
-</p>
-
-<details>
-<summary>在浏览器里试玩「绯冠」</summary>
-
-打开[绯冠交互版](assets/flashcard/crimson-crown.html)，点 **Download raw file**。用浏览器打开下载的 HTML，拖动卡面调整角度，按 <kbd>F</kbd> 翻面，双击复位。
-
-<p align="center">
-  <img src="assets/flashcard/crimson-crown-turn.webp" width="280" alt="绯冠旋转一周，露出卡背的金色王冠与红宝石。">
-</p>
-
-</details>
 
 ## Expression
 

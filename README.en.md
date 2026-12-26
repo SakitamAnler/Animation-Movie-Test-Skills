@@ -89,36 +89,14 @@ and a video of the loop.
 ## Flashcard
 
 <p align="center">
-  <a href="skills/flashcard/README.md#试做星环"><img src="assets/flashcard/orbit.webp" width="38%" alt="The Aureole card tilts as light travels around the planet’s rings."></a>
-  <a href="assets/flashcard/crimson-crown.html"><img src="assets/flashcard/crimson-crown.webp" width="38%" alt="Light moves across the crown and stained glass on the Crimson Crown card."></a>
+  <a href="docs/flashcard.md">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/flashcard/kurusu-layers-still.webp">
+      <img src="assets/flashcard/kurusu-layers.webp" width="100%" alt="The finished Kurusu card tilts on the left as light catches its gold rim. On the right, the background, character and frame come together and separate again.">
+    </picture><br>
+    Guide
+  </a>
 </p>
-
-Describe where the light should fall and what to put on the back. By default, you get an interactive offline page, a transparent animated WebP and a GIF with a background.
-
-~~~text
-$flashcard Make a foil card.
-Keep the artwork on the front.
-Let light sweep over the crown
-without covering her eyes.
-Put a ruby crest on the back.
-Export an offline HTML card
-and a transparent WebP loop.
-~~~
-
-<p align="center">
-  <a href="docs/flashcard.md">Guide</a> · <a href="skills/flashcard/README.md#试做星环">Try Aureole</a> · <a href="assets/flashcard/crimson-crown-turn.webp">Flip</a> · <a href="skills/flashcard/">Source</a>
-</p>
-
-<details>
-<summary>Try Crimson Crown in your browser</summary>
-
-Open the [interactive card file](assets/flashcard/crimson-crown.html) and click **Download raw file**. Open the downloaded HTML in your browser. Drag to tilt, press <kbd>F</kbd> to flip and double-click to reset.
-
-<p align="center">
-  <img src="assets/flashcard/crimson-crown-turn.webp" width="280" alt="A full turn reveals the gold crown and ruby on the back of the card.">
-</p>
-
-</details>
 
 ## Expression
 
