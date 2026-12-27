@@ -40,14 +40,10 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a codex
 ~~~
 
-**Character expressions (this branch)**
-
-The upstream command includes merged skills only. Run these commands once in the target project to install `expression` from this branch.
+**Character expressions**
 
 ~~~sh
-git clone --depth 1 --branch feat/expression --filter=blob:none --sparse https://github.com/xiaobuhua/Animation-Movie-Test-Skills.git expression-src
-git -C expression-src sparse-checkout set skills/expression
-npx skills add ./expression-src --skill expression -a codex
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill expression -a codex
 ~~~
 
 </details>

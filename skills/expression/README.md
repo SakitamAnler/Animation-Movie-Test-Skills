@@ -6,12 +6,10 @@
 
 ## 在 Codex 里开始
 
-本分支单独安装，需 Git 和 Node.js 22.20+。在目标项目运行，已有本分支副本时直接用它的路径执行最后一行。
+安装 Git 和 Node.js 22.20+ 后，在目标项目目录运行以下命令。已安装整个合集时可跳过这一步。
 
 ~~~sh
-git clone --depth 1 --branch feat/expression --filter=blob:none --sparse https://github.com/xiaobuhua/Animation-Movie-Test-Skills.git expression-src
-git -C expression-src sparse-checkout set skills/expression
-npx skills add ./expression-src --skill expression -a codex
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill expression -a codex
 ~~~
 
 新开同一项目的会话，附图输入 `$expression 给这个角色制作六种表情，保留原画，导出透明 PNG 和分层 PSD。` 也可以只说 `$expression 检查环境，我只要 PNG 和 PSD。`

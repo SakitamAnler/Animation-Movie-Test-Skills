@@ -40,14 +40,10 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill live2d -a codex
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a codex
 ~~~
 
-**立绘表情差分（本分支）**
-
-上游安装命令只包含已合并的技能。单独安装本分支的 `expression`，请在目标项目目录运行一次。
+**立绘表情差分**
 
 ~~~sh
-git clone --depth 1 --branch feat/expression --filter=blob:none --sparse https://github.com/xiaobuhua/Animation-Movie-Test-Skills.git expression-src
-git -C expression-src sparse-checkout set skills/expression
-npx skills add ./expression-src --skill expression -a codex
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill expression -a codex
 ~~~
 
 </details>
