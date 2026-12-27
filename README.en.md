@@ -114,12 +114,12 @@ and a transparent WebP loop.
 ## Expression
 
 <p align="center">
-  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/smile-still.webp"><img src="assets/expression/smile.webp" width="30%" alt="Silver smiles and blinks twice. Open the smile preset."></picture></a>
-  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#A-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/sleepy-still.webp"><img src="assets/expression/sleepy.webp" width="30%" alt="Her eyelids slowly fall and her lips stay closed. Open the sleepy preset."></picture></a>
-  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#S-talk"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/resigned-still.webp"><img src="assets/expression/resigned.webp" width="30%" alt="She speaks with a wry expression, then returns to rest. Open the resigned preset."></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en#1-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/smile-still.webp"><img src="assets/expression/smile.webp" width="30%" alt="Kurusu smiles and blinks twice. Open the smile preset."></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en#A-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/sleepy-still.webp"><img src="assets/expression/sleepy.webp" width="30%" alt="Her eyelids slowly fall and her lips stay closed. Open the sleepy preset."></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en#S-talk"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/resigned-still.webp"><img src="assets/expression/resigned.webp" width="30%" alt="She speaks with a wry expression, then returns to rest. Open the resigned preset."></picture></a>
 </p>
 
-Turn one illustration into transparent PNGs and a layered PSD. Click a portrait to try Smile, Sleepy or Resigned.
+Turn one illustration into transparent PNGs and a layered PSD. Click a portrait to adjust Kurusu’s eyes and mouth independently.
 
 ~~~text
 $expression Make six
@@ -133,16 +133,16 @@ and a layered PSD.
 ~~~
 
 <p align="center">
-  <a href="docs/expression.md">Guide</a> · <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en">Try it</a> · <a href="assets/expression/Silver.html">Offline</a> · <a href="skills/expression/">Source</a>
+  <a href="docs/expression.md">Guide</a> · <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en">Try it</a> · <a href="assets/expression/Silver.html">Offline</a> · <a href="skills/expression/">Source</a>
 </p>
 
 <details>
 <summary>Watch all ten expressions here</summary>
 
-Open the player to [blink](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#A-blink), [talk](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#S-talk) or [play all ten](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-auto). Press <kbd>9</kbd> to reset.
+Try [a sleepy wink with parted lips](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en#A-0-100-50), [blink](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en#A-blink), [talk](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en#S-talk) or [play all ten](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en#1-auto). Press <kbd>9</kbd> to reset.
 
 <p align="center">
-  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/?lang=en#1-auto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp"><img src="assets/expression/silver.webp" width="670" alt="A recording of all ten expressions. Click to open the automatic demo."></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/?lang=en#1-auto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp?v=kurusu-r03"><img src="assets/expression/silver.webp?v=kurusu-r03" width="670" alt="Kurusu cycles through ten presets, winks on either side and mixes facial features. Click to open the automatic demo."></picture></a>
 </p>
 
 </details>

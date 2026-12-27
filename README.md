@@ -110,12 +110,12 @@ $flashcard 把这张立绘做成双面闪卡。
 ## Expression
 
 <p align="center">
-  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/smile-still.webp"><img src="assets/expression/smile.webp" width="30%" alt="银发少女微笑着连眨两次眼睛，点击试玩微笑。"></picture></a>
-  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#A-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/sleepy-still.webp"><img src="assets/expression/sleepy.webp" width="30%" alt="她困倦地垂下眼皮，嘴唇轻合，点击试玩困倦。"></picture></a>
-  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#S-talk"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/resigned-still.webp"><img src="assets/expression/resigned.webp" width="30%" alt="她无奈地开口说话，嘴角恢复到原位，点击试玩无奈。"></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/#1-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/smile-still.webp"><img src="assets/expression/smile.webp" width="30%" alt="来栖微笑着连眨两次眼睛，点击试玩微笑。"></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/#A-blink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/sleepy-still.webp"><img src="assets/expression/sleepy.webp" width="30%" alt="她困倦地垂下眼皮，嘴唇轻合，点击试玩困倦。"></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/#S-talk"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/resigned-still.webp"><img src="assets/expression/resigned.webp" width="30%" alt="她无奈地开口说话，嘴角恢复到原位，点击试玩无奈。"></picture></a>
 </p>
 
-用一张立绘做出多种表情。点图试玩微笑、困倦和无奈。
+用一张立绘做出多种表情。点图试试来栖的微笑、困倦和无奈，左右眼和嘴型都能单独调。
 
 ~~~text
 $expression 做六种表情。
@@ -125,16 +125,16 @@ $expression 做六种表情。
 ~~~
 
 <p align="center">
-  <a href="docs/expression.md">制作教程</a> · <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/">在线试玩</a> · <a href="assets/expression/Silver.html">离线版</a> · <a href="skills/expression/">源码</a>
+  <a href="docs/expression.md">制作教程</a> · <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/">在线试玩</a> · <a href="assets/expression/Silver.html">离线版</a> · <a href="skills/expression/">源码</a>
 </p>
 
 <details>
 <summary>在本页观看十种表情的完整录屏</summary>
 
-点 [眨眼](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#A-blink)、[说话](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#S-talk) 或 [自动演示](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-auto) 直接进入对应动作。按 <kbd>9</kbd> 复位。
+试试[闭左眼、微张嘴](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/#A-0-100-50)，或点 [眨眼](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/#A-blink)、[说话](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/#S-talk) 或 [自动演示](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/#1-auto) 直接进入对应动作。按 <kbd>9</kbd> 复位。
 
 <p align="center">
-  <a href="https://xiaobuhua.github.io/Animation-Movie-Test-Skills/#1-auto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp"><img src="assets/expression/silver.webp" width="670" alt="银发角色的十种表情切换录屏。点击进入自动演示。"></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/#1-auto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/expression/silver-still.webp?v=kurusu-r03"><img src="assets/expression/silver.webp?v=kurusu-r03" width="670" alt="来栖切换十种预设，分别闭左眼和右眼，再组合眉形、眼神与唇形。点击进入自动演示。"></picture></a>
 </p>
 
 </details>

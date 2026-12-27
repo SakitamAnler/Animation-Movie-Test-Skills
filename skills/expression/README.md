@@ -2,7 +2,7 @@
 
 给同一张立绘制作能切换的表情。可从单张立绘、现有分层 PSD、透明部件或上次的导出目录继续。先交付静态差分，需要时再做面部 Live2D。
 
-[十种表情交互演示](https://xiaobuhua.github.io/Animation-Movie-Test-Skills/) · [对话与银发案例](https://github.com/xiaobuhua/Animation-Movie-Test-Skills/blob/feat/expression/docs/expression.md) · [技能指令](SKILL.md)
+[来栖表情演示](https://sakitamanler.github.io/Animation-Movie-Test-Skills/expression/) · [教程与组合示例](https://github.com/SakitamAnler/Animation-Movie-Test-Skills/blob/main/docs/expression.md) · [技能指令](SKILL.md)
 
 ## 在 Codex 里开始
 
@@ -20,7 +20,7 @@ npx skills add ./expression-src --skill expression -a codex
 
 | 目标 | 所需条件 | 可以跳过 |
 | --- | --- | --- |
-| 看银发展示 | 浏览器。下载 HTML 后可断网播放 | 开发环境、SDK、模型 |
+| 试玩来栖表情 | 浏览器。下载 HTML 后可断网播放 | 开发环境、SDK、模型 |
 | 检查和安装 | Python 3.10+，推荐 3.11。自动获取工具需要 Git、Node.js 和 npm | 不需要上传立绘 |
 | 组装 PNG 和 PSD | [VN Sprite Expression Workflow](https://github.com/TongjiAI4E/VN_Sprite_Expression_Workflow/tree/8364bb7be003d1ba9eb0b5a29393790baa5bde13)，Node.js 20.9+，锁文件中的 sharp 0.35.4、ag-psd 31.0.2，[Python 依赖](requirements.txt) | Photoshop、Cubism、显卡模型 |
 | 从一张图开始 | 净脸、同角度表情候选，或能获准编辑图像的工具。需要透明输出时先分离角色 | 有可用分层时直接映射 |
