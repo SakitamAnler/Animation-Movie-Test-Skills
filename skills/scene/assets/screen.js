@@ -6,7 +6,8 @@
  const actor=p.layers.find(l=>l.effect==='actor')
  const loop=actor?.performance?.loop!==false
  const fps=actor?.performance?.fps||p.ambience?.fps||30
- const state={air:!!p.ambience,actor:!!actor&&!p.screenEmpty,depth:p.layers.some(l=>l.plane.some(x=>x!==0)||l.pins)}
+ const receives=!!(actor?.performance&&actor.lighting)
+ const state={air:!!p.ambience||receives,actor:!!actor&&!p.screenEmpty,depth:p.layers.some(l=>l.plane.some(x=>x!==0)||l.pins)}
  const shot=new S.Shot(p,album),seek=$('seek'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  let last=0,t=0,x=0,y=0,dx=0,dy=0,prev=0,auto=!reduced,ready=false,raf,hover
  const A=window.sceneApp={screen:true,shots:[p],getShot:async()=>shot,state,shot,duration,suspend(){
@@ -16,6 +17,8 @@
  const types=[...new Set((p.ambience?.passes||[]).map(e=>e.type))]
  const names={wind:['风','Wind'],water:['海面','Water'],light:['光斑','Light'],shade:['树影','Shade'],dust:['浮尘','Dust'],ripple:['涟漪','Ripples'],depth:['视差幅度','Parallax'],rain:['雨势','Rain'],splash:['雨点','Impacts']}
  names.cloud=['云影','Clouds']
+ names.lighting=['人物受光','Relight']
+ if(receives)types.push('lighting')
  const toggles=['actor','depth','air'],initial={...state},sliders=new Map()
  let zh=true,framing,split=0,splitRaf,gallery
  state.separate=false
@@ -26,7 +29,7 @@
  view.style.setProperty('--ratio',ratio)
  view.classList.toggle('portrait',ratio>1.4)
  $('actor').hidden=!state.actor
- $('air').hidden=!p.ambience;$('depth').hidden=!state.depth
+ $('air').hidden=!state.air;$('depth').hidden=!state.depth
  const coupled={...(types.includes('rain')?{splash:'rain'}:{}),...(types.includes('cloud')?{shade:'cloud'}:{})}
  for(const type of [...types.filter(t=>!coupled[t]),...(state.depth?['depth']:[])]){
    const label=document.createElement('label'),title=document.createElement('span')
@@ -126,7 +129,7 @@
  function center(){dx=0;dy=0}
  function sync(){
    for(const k of toggles)$(k).setAttribute('aria-pressed',String(state[k]))
-   for(const [type,{input}] of sliders)input.disabled=type==='depth'?!state.depth:!state.air
+   for(const [type,{input}] of sliders)input.disabled=type==='depth'?!state.depth:(!state.air||type==='lighting'&&!state.actor)
  }
  for(const k of toggles){
    const button=$(k)

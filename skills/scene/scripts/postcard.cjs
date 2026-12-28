@@ -6,7 +6,7 @@ const {dep}=require('./deps.cjs')
 const {parseArgs}=require('node:util')
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict')
 const sharp=dep('sharp')
-function init({focus,offset}){
+function init({focus,offset,cycles}){
  const A=window.sceneApp,S=window.Scenery
  if(!A?.sampleDeck)throw Error('请传使用 --showcase 导出的放映页')
  A.suspend()
@@ -14,7 +14,15 @@ function init({focus,offset}){
  if(aspect<1.3||aspect>2.42)throw Error('双栏动图使用 1.30 到 2.42 的横画幅')
  const {sin,cos,PI,min,max,abs,round}=Math
  const tau=PI*2,clamp=S.clamp,lerp=(a,b,k)=>a+(b-a)*k
- const ramp=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*t*(10+t*(6*t-15))}
+ // Extend the presentation independently. Rain, lips and blinks always play
+ // in real time. Each move accelerates gently and has a longer landing.
+ const ramp=(a,b,x)=>{
+   const t=clamp((x-a)/(b-a)),r=.26,f=.39,area=1-r*.5-f*.6
+   if(t<r){const u=t/r;return r*(u**3-.5*u**4)/area}
+   if(t<=1-f)return (t-r*.5)/area
+   const v=(1-t)/f
+   return 1-f*v**4*(1-.6*v)/area
+ }
  const board=(w=W*D,h=H*D)=>S.board(Math.round(w),Math.round(h))
  const bg=board(),out=board(),shot=board(900,900/aspect)
  bg.scale(D,D);out.scale(D,D)
@@ -131,7 +139,7 @@ function init({focus,offset}){
  const reflect=board()
  window.duet=function(f){
    f=f%1
-   const k=f*tau,t=(f+offset)%1*A.duration
+   const k=f*tau,t=(f*cycles+offset)%1*A.duration
    const yaw=-.28*sin(k+.84),rx=.09*cos(k*2),angle=.054*sin(k-.64)
    const pos=-.8*sin(k+.84),vert=.24*sin(2*k)
    A.renderAt(shot,t,{x:pos,y:vert})
@@ -144,8 +152,8 @@ function init({focus,offset}){
    draw('full',shot.canvas,at,uu,vv,leftW,leftH,0,.6+sin(k),span,clamp(focus,span/2,1-span/2))
    // The pose is shared from left to right. The plate folds, then turns to
    // show the companion sky. Every layer is sampled at this exact same time.
-   const opened=1-ramp(.108,.408,f)+ramp(.684,.982,f)
-   const turn=ramp(.409,.532,f)-ramp(.573,.711,f)
+   const opened=1-ramp(.094,.289,f)+ramp(.753,.952,f)
+   const turn=ramp(.338,.464,f)-ramp(.551,.685,f)
    const pitch=.04-.024*cos(k*2),roll=.021*sin(k*2)+.085*opened
    const rot=lerp(-.08,1.221,opened)+PI*turn
    const [u,v,l]=pose(rot,pitch,roll)
@@ -179,18 +187,20 @@ function init({focus,offset}){
    out.drawImage(reflect.canvas,0,0,W,H);out.drawImage(surface,0,0,W,H)
    return out.canvas.toDataURL('image/png').split(',')[1]
  }
- return {duration:A.duration,n}
+ return {duration:A.duration*cycles,n}
 }
 
 async function run(){
  const {values:q,positionals:args}=parseArgs({allowPositionals:true,options:{
   width:{type:'string',default:'960'},fps:{type:'string',default:'16'},quality:{type:'string',default:'76'},
-  focus:{type:'string',default:'.5'},offset:{type:'string',default:'0'},proof:{type:'boolean'},help:{type:'boolean',short:'h'}}})
+  focus:{type:'string',default:'.5'},offset:{type:'string',default:'0'},cycles:{type:'string',default:'1'},proof:{type:'boolean'},help:{type:'boolean',short:'h'}}})
  if(q.help||args.length!==2){
-  console.log('node postcard.cjs 展台.html 新目录 [--width 960 --fps 16 --quality 76 --focus 0.5 --offset 0 --proof]')
+  console.log('node postcard.cjs 展台.html 新目录 [--width 960 --fps 16 --quality 76 --focus 0.5 --offset 0 --cycles 2 --proof]')
   process.exit(q.help?0:2)
  }
  const [file,dir]=args
+ const cycles=Number(q.cycles)
+ assert(Number.isInteger(cycles)&&cycles>=1&&cycles<=4,'--cycles 需要 1 到 4 个完整表演循环')
  const w=Number(q.width),h=Math.round(w*.4),fps=Number(q.fps),quality=Number(q.quality),focus=Number(q.focus),offset=Number(q.offset)
  assert(Number.isInteger(w)&&w>=400&&w<=1440&&Number.isInteger(fps)&&fps>=6&&fps<=30,'宽度 400 到 1440，帧率 6 到 30')
  assert(Number.isInteger(quality)&&quality>=40&&quality<=100&&focus>=0&&focus<=1&&offset>=0&&offset<1,'质量 40 到 100，焦点和起始相位使用 0 到 1 的比例')
@@ -199,12 +209,12 @@ async function run(){
  const frames=[]
  let total,ms
  await stage(file,async page=>{
-   const {duration,n}=await page.evaluate(init,{focus,offset})
+   const {duration,n}=await page.evaluate(init,{focus,offset,cycles})
    total=Math.round(fps*duration);ms=Math.round(duration*1000)
    assert(q.proof||(total>=2&&total*w*h*4<=420*1024*1024),'请降低帧率或画幅，动图原始帧预算 420 MiB')
    console.log(n+' 组，'+duration+' 秒，'+total+' 帧')
    fs.mkdirSync(dir,{recursive:true})
-   const picks=q.proof?[0,.2,.286,.4,.463,.55,.68,.812,.96,1]:Array.from({length:total},(_,i)=>i/total)
+   const picks=q.proof?[0,.2,.289,.385,.463,.52,.624,.703,.812,.96,1]:Array.from({length:total},(_,i)=>i/total)
    for(const [i,f] of picks.entries()){
      const input=Buffer.from(await page.evaluate(f=>window.duet(f),f),'base64')
      const cut=sharp(input).resize(w,h,{fit:'fill'}).removeAlpha()

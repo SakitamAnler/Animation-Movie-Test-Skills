@@ -13,7 +13,7 @@
 | 来栖与海风 | 已选人物版本和独立空镜 | 环境交给 `live`。人物先取 `expression` 的已选笔触，再由 `live2d` 绑定或读取对应的真实表演 |
 | 只改天气 | 现有透明人物回放、时间和站位 | 只重写环境计划并重新预览，保持角色文件哈希。仅在画面确实缺少可见内容时补图 |
 
-收到合并图先寻找没有人物的背景和对应的角色源文件。没有净底时，把仍包含人物的区域保留静止。不要把一整张合影送进流动、调色、灯光或人物变形工具。需要人物独立移动时先取得可靠净底。人物、发梢、衣服、道具或附着物不属于环境。角色前可有独立遮挡，身体颜色和表情保持原样。
+收到合并图先寻找没有人物的背景和对应的角色源文件。没有净底时，把仍包含人物的区域保留静止。不要把一整张合影送进流动、调色、灯光或人物变形工具。需要人物独立移动时先取得可靠净底。人物、发梢、衣服、道具或附着物不属于环境。角色前可有独立遮挡。表演文件保留原色和原动作，画面需要受光时由 `scene` 在人物内部单独合成。先按[人物受光与遮挡](lighting.md)标注前后关系与光源。
 
 ## 运行首个镜头
 
@@ -29,13 +29,13 @@ python scripts/scene.py preview examples/bend --ambience examples/bend/breeze.li
 
 ### 做一张能翻面的场景卡
 
-[来栖与阵雨](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/)把一幅 16∶9 场景做成横卡。翻面可见同机位的清晨，展开时能单独看六组底片。随包练习用清晨的五组空镜，背面放未经拆分的原画。第一次练习不需要人物模型。
+[来栖与阵雨](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/)把一幅 16∶9 场景做成横卡。翻面可见同机位的清晨，展开时能单独看七组底片。随包练习用清晨的五组空镜，背面放未经拆分的原画。第一次练习不需要人物模型。
 
 ~~~sh
 python scripts/scene.py preview examples/bend --screen --empty --ambience examples/bend/breeze.live.json --showcase examples/bend/showcase.json --out review/card.html
 node scripts/screen-check.cjs review/card.html review/card-test.json
 node scripts/postcard.cjs review/card.html review/angles --proof
-node scripts/postcard.cjs review/card.html review/cover --focus 0.5 --width 910 --fps 20
+node scripts/postcard.cjs review/card.html review/cover --focus 0.5 --width 870 --fps 20 --cycles 2
 ~~~
 
 1. 从[展台清单](../examples/bend/showcase.json)复制一份。把同构图、同比例的 PNG、JPG 或 WebP 放在它旁边。`back` 使用相对路径，`backLabel`、`backEn` 和可选的 `backTime` 用于背面标题和时间。没有另一帧时可用原画对照。没有背面需求时省略 `--showcase`，保留普通放映页。
@@ -43,6 +43,12 @@ node scripts/postcard.cjs review/card.html review/cover --focus 0.5 --width 910 
 3. 打开卡面，拖动或巡航，按 F 翻面，双击回正，按 L 拆解。拆解会暂停在同一个时间点。点组名查看透明底片，拖动间距看合拢的边缘。点「入景」单独看最终画面。手机竖屏保留完整横卡，入景后可点眼睛隐藏界面。
 4. 检查报告里的 `showcase.reassembled`。脚本使用偏离中心的相机，把各组透明图重新合成，再与同一时刻的完整画面对照。8 位透明度舍入会带来小量差异。重新合成通过仍需逐张检查移开前景后露出的底面。
 5. 前两条命令导出网页并验收。动图命令需 Node、Sharp、Playwright、浏览器和 WebGL 2，输出目录要使用新名字。用 `--proof` 先看十个时点的构图。`--focus` 取左侧近景的横向中心，`--offset` 取循环起始相位，范围从 0 到不足 1。右侧始终显示整幅。原场景宽高比支持 1.30 到 2.42。将 `loop.webp` 和 `still.webp` 放进 README 的同一个可点击图片链接，后者给偏好减少动态效果的读者。用 `render.cjs --mode loop` 可直接导出无界面的完整场景。
+
+### 检查转动的节奏
+
+先拖动再松手，观察物体是否接住松手时的方向和速度。快速按两次 F，转动应从当前角度平滑反向。缓入、匀速和减速段之间保持速度连续。从正面按 F 转半圈用约 1.09 秒，在 90° 处换面。打开系统的减少动态效果选项再试，确认可以直接到达两面。实速至少看一次合拢、转面、读清背面和回位。参考 Apple 的 [Designing Fluid Interfaces](https://developer.apple.com/videos/play/wwdc2018/803/) 和 [Animate with springs](https://developer.apple.com/videos/play/wwdc2023/10158/)。这里的速度和停顿按场景卡的画幅与阅读时间设置。
+
+导出时 `--cycles` 可取 1 至 4 的整数。以本例 8 秒回放为例，`--cycles 2` 将拆层和翻面分布在 16 秒内，天气和表演完整循环两次。只调输出帧率会改变采样密度。避免把眨眼、对白、雨丝整体放慢来迁就转场。首页示例使用 `--focus 0.594 --offset 0.93 --width 870 --fps 20 --quality 72 --cycles 2`。
 
 ### 阵雨示例
 
@@ -105,7 +111,7 @@ node scripts/render.cjs review/wind.html review/wind.mp4 --mode loop --width 128
 1. 在 [expression](https://github.com/SakitamAnler/Animation-Movie-Test-Skills/tree/main/skills/expression) 中核对立绘、脸部坐标、选定表情、左右眼开闭、嘴角与开口端点。保留净脸、PSD、表情选择和源版本。已有完整表情模型可直接接手。
 2. 交给 [live2d](https://github.com/SakitamAnler/Animation-Movie-Test-Skills/tree/main/skills/live2d) 先做 `doctor --target video` 和模型回读。只有静态表情时先完成真实绑定。需要手、身体、物理发摆时另核实这些部件是否在同一模型内。两个同名角色的不同模型不能用叠脸或套用参数冒充绑定。面部模型按面部演出交付。缺少 Web Core 时引导本人从 [Cubism SDK for Web 官网](https://www.live2d.com/zh-CHS/sdk/download/web/) 获取。
 3. 读取模型自己的动作，按同一段 `shot.py` 的 `samples.json`、`scene.json`、`report.json` 输出透明回放。环境工具不接收模型、手势、口型或服装。已有合格的表演只做一次透明导出。后续反复使用 `actor.json` 即可。
-4. 场景人物使用 `effect:"actor"`、刚性位移和同宽高比的 `rig.rect` 或原位 `rect`。这一层在 PSD 中是站位图。在放映页用真实表演替代它，按原始时间和画幅绘制，保留前景遮挡。人物独立通过审核后才能进入合成。当前页面一次接一个人物。
+4. 场景人物使用 `effect:"actor"`、刚性位移和同宽高比的 `rig.rect` 或原位 `rect`。这一层在 PSD 中是站位图。在放映页用真实表演替代它，按原始时间和画幅绘制，保留前景遮挡。人物独立通过审核后才能进入合成。当前页面一次接一个人物。检查 `actor` 在画层列表中的位置，把雨、檐、树枝等相对顺序写进 `occlusion`。有角色受光时保留 `rig.tone` 与 `rig.rimFade`，或在 `lighting` 单独指定。
 
 ### 复用一次经过验收的表演
 
@@ -139,4 +145,4 @@ node scripts/render.cjs review/shot.html review/shot.mp4 --mode loop --width 192
 }
 ~~~
 
-`protected` 在同一时刻比较环境开关前后，默认允许差为零。`environment` 隐藏人物后比较不同时刻，`performance` 关闭环境后比较不同时刻。动作被遮住或静态图冒充回放会导致变化检查失败。报告中明确分辨率与抽测范围。再按原速看开头、动作峰值与回位，确认人物和环境各有节奏。
+`protected` 在同一时刻比较关掉人物受光的环境画面与关掉环境的画面，默认允许差为零。受光开启时的颜色变化另由 `receiver` 测量，详见[验收方法](lighting.md#如何验收)。`environment` 隐藏人物后比较不同时刻，`performance` 关闭环境后比较不同时刻。动作被遮住或静态图冒充回放会导致变化检查失败。报告中明确分辨率与抽测范围。再按原速看开头、动作峰值与回位，确认人物和环境各有节奏。

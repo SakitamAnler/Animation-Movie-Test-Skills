@@ -39,20 +39,67 @@
  const front=album.shots[0]
  const state3=A.gallery={u:1,selection:-1,orbit:!reduced,full:false,yaw:reduced?0:-9,pitch:reduced?0:3,back:false}
  let aim=state3.yaw,tip=state3.pitch,drag=null,phase=-.82,overX=0,overY=0,latest='',anim=0
+ let vx=0,vy=0,turn=null
+ // Exact critical damping. Drag tracks the pointer directly. When released
+ // the spring inherits the velocity measured over the last 85 milliseconds.
+ const damp=(x,v,goal,dt,rate)=>{
+   const d=x-goal,h=v+rate*d,k=Math.exp(-rate*dt)
+   return [goal+(d+h*dt)*k,(v-rate*h*dt)*k]
+ }
+ // Integrated velocity with a short acceleration and a longer braking tail.
+ const sweep=(t,r=.25,f=.43)=>{
+   if(t<=0||t>=1)return clamp(t)
+   const area=1-r*.5-f*.6
+   if(t<r){const u=t/r;return r*(u**3-.5*u**4)/area}
+   if(t<1-f)return (t-r*.5)/area
+   const v=(1-t)/f
+   return 1-f*v**4*(1-.6*v)/area
+ }
+ function turnTo(goal){
+   const delta=goal-state3.yaw
+   aim=goal
+   if(reduced||Math.abs(delta)<.05){state3.yaw=goal;state3.pitch=tip;vx=vy=0;turn=null;return}
+   if(Math.abs(delta)<38){turn=null;return}
+   const duration=.49+.60*Math.min(1,Math.abs(delta)/180)
+   turn={start:state3.yaw,delta,duration,t:0,speed:clamp(vx,-260,260)}
+ }
  const managed=()=>!state3.full&&!state.separate
+ // Keep the tilted near corners inside the viewport without changing the
+ // pointer mapping or relaying out the canvas at each intermediate angle.
+ let frameW=0,frameH=0
+ function fit(y,pitch){
+   if(!frameW||!frameH)return 1
+   const a=Math.abs(Math.sin(y)),b=Math.abs(Math.cos(y))
+   const c=Math.abs(Math.sin(pitch)),d=Math.abs(Math.cos(pitch))
+   const depth=innerWidth<=600&&innerHeight>=innerWidth?920:Math.max(innerWidth*1.15,1200)
+   const near=(frameW*a*d+frameH*c)/(2*depth)
+   const vertical=(frameH*d+frameW*a*c)/(innerHeight*.939)+near
+   const horizontal=frameW*b/(innerWidth*.975)+near
+   const k=Math.max(vertical,horizontal)
+   return 1/(1+Math.max(0,k-1))
+ }
+ new ResizeObserver(entries=>{
+   const r=entries[0].contentRect
+   frameW=r.width;frameH=r.height;latest='';pose()
+ }).observe(box)
  function orbit(on){
    state3.orbit=on;mark('orbit',on)
-   if(on)phase=Math.asin(clamp((state3.yaw-Math.round(state3.yaw/180)*180)/12,-1,1))
+   if(on){
+     turn=null;aim=state3.yaw
+     phase=Math.asin(clamp((state3.yaw-Math.round(state3.yaw/180)*180)/12,-1,1))
+   }
  }
  function reset(){
    drag=null;orbit(false)
-   aim=Math.round(state3.yaw/360)*360;tip=0;overX=overY=0
-   if(reduced)state3.pitch=0,state3.yaw=aim
+   tip=0;overX=overY=0
+   turnTo(Math.round(state3.yaw/360)*360)
    point(0,0);pose()
  }
  function flip(){
-   orbit(false);tip=0;aim=(Math.round(aim/180)+1)*180
-   if(reduced)state3.yaw=aim
+   orbit(false);tip=0
+   // Pressing Flip a second time reverses the same path, even mid-turn.
+   const face=Math.round(aim/180)
+   turnTo((face+(face%2?-1:1))*180)
    pose()
  }
  function enter(){
@@ -72,7 +119,8 @@
    const p=x.toFixed(2)+','+y.toFixed(2)
    if(latest===p)return
    latest=p
-   box.style.setProperty('--turn','rotateX('+x.toFixed(3)+'deg) rotateY('+y.toFixed(3)+'deg)')
+   const z=fit(rad,x*Math.PI/180).toFixed(5)
+   box.style.setProperty('--turn','scale3d('+z+','+z+','+z+') rotateX('+x.toFixed(3)+'deg) rotateY('+y.toFixed(3)+'deg)')
    box.style.setProperty('--shine',Math.round(50+93*Math.sin(rad))+'%')
    $('floor').style.setProperty('--length',.2+.8*Math.abs(sign))
    box.classList.toggle('flipped',now)
@@ -83,8 +131,21 @@
      phase+=dt*.56
      aim=Math.round(aim/180)*180+12*Math.sin(phase);tip=4.5*Math.sin(phase*2+.7)
    }
-   const k=reduced||drag?1:1-Math.exp(-dt*10.5)
-   state3.yaw+=(aim-state3.yaw)*k;state3.pitch+=(tip-state3.pitch)*k
+   if(!drag){
+     if(reduced&&!state3.orbit){
+       state3.yaw=aim;state3.pitch=tip;vx=vy=0
+     }else{
+       if(turn){
+         const p=turn,old=state3.yaw
+         p.t=Math.min(1,p.t+dt/p.duration)
+         const t=p.t
+         state3.yaw=p.start+p.delta*sweep(t)+p.speed*p.duration*t*(1-t)**5
+         if(dt>0)vx=(state3.yaw-old)/dt
+         if(t===1){turn=null;state3.yaw=aim;vx=0}
+       }else [state3.yaw,vx]=damp(state3.yaw,vx,aim,dt,state3.orbit?11:9)
+       ;[state3.pitch,vy]=damp(state3.pitch,vy,tip,dt,11)
+     }
+   }
    const a=Math.sin(state3.yaw*Math.PI/180)
    point(clamp(-a*2.5+overX,-1,1),clamp(state3.pitch*.108+overY,-1,1))
    pose()
@@ -92,7 +153,8 @@
  function touch(e){
    if(!managed()||e.button!==0||!e.isPrimary)return
    const {yaw,pitch}=state3
-   drag={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId,active:false}
+   if(drag)return
+   drag={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId,active:false,trail:[[e.timeStamp,yaw,pitch]]}
    box.setPointerCapture(e.pointerId)
  }
  function move(e){
@@ -100,10 +162,13 @@
    if(drag&&drag.id===e.pointerId){
      const dx=e.clientX-drag.x,dy=e.clientY-drag.y
      if(!drag.active&&Math.abs(dx)+Math.abs(dy)<4)return
-     drag.active=true;orbit(false)
+     drag.active=true;orbit(false);turn=null
      aim=drag.yaw+dx*235/Math.min(980,box.clientWidth)
      tip=clamp(drag.pitch-dy*67/box.clientHeight,-50,50)
      state3.yaw=aim;state3.pitch=tip;overX=overY=0;pose()
+     const log=drag.trail
+     log.push([e.timeStamp,aim,tip])
+     while(log.length>2&&e.timeStamp-log[0][0]>85)log.shift()
    }else{
      const r=box.getBoundingClientRect()
      overX=clamp((r.left+r.width/2-e.clientX)/r.width*1.35,-.7,.7)
@@ -113,9 +178,13 @@
  function release(e){
    if(!drag||e.pointerId!==drag.id)return
    if(drag.active){
-     const d=aim-180*Math.round(aim/180)
-     if(Math.abs(d)>35)aim+=Math.sign(d)*32-d
-     tip=clamp(tip,-20,20)
+     const start=drag.trail[0],dt=e.timeStamp-start[0]
+     const coast=e.type==='pointerup'&&dt>=5&&e.timeStamp-drag.trail.at(-1)[0]<79&&!reduced
+     vx=coast?clamp((aim-start[1])*1000/dt,-340,340):0
+     vy=coast?clamp((tip-start[2])*1000/dt,-90,90):0
+     const destination=aim+vx*.14,base=180*Math.round(destination/180)
+     aim=base+clamp(destination-base,-30,30)
+     tip=clamp(tip+vy*.1,-20,20)
      if(reduced){state3.yaw=aim;state3.pitch=tip;pose()}
    }else if(!view.classList.contains('clean'))adjust(false)
    else $('bringBack').click()
@@ -270,9 +339,9 @@
      const start=performance.now()
      if(!reduced){
        const step=now=>{
-        state3.u=.5-.5*Math.cos(Math.PI*clamp((now-start)/960))
+        state3.u=sweep((now-start)/1280,.19,.56)
         draw()
-        if(now-start<960)anim=requestAnimationFrame(step)
+        if(now-start<1280)anim=requestAnimationFrame(step)
        }
        anim=requestAnimationFrame(step)
      }
@@ -324,6 +393,7 @@
    if(e.key==='Home'){reset();return true}
    if(!e.key.startsWith('Arrow'))return false
    e.preventDefault();orbit(false)
+   if(turn){aim=state3.yaw;turn=null}
    aim+=({ArrowLeft:-10,ArrowRight:10}[e.key]||0)
    tip=clamp(tip+({ArrowUp:-5,ArrowDown:5}[e.key]||0),-50,50)
    return true

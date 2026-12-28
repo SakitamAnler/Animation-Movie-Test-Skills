@@ -127,7 +127,7 @@ window.Scenery = (()=>{
   }))
   if(base)canvas.drawImage(base,0,0)
   let prev
-  return t=>{
+  const frame=t=>{
    const n=info.frames.length,k=Math.max(0,Math.floor(t*info.fps+.00001))
    const key=info.frames[info.loop?k%n:Math.min(n-1,k)]
    if(prev!==key){
@@ -136,8 +136,10 @@ window.Scenery = (()=>{
     canvas.drawImage(frames.get(key),x,y)
     prev=key
    }
+   frame.key=key
    return canvas.canvas
   }
+  return frame
  }
  class Shot{
   constructor(p,pack){this.p=p;this.pack=pack;this.art=new Map();this.rigs=new Map()}
@@ -145,7 +147,14 @@ window.Scenery = (()=>{
    await Promise.all(this.p.layers.map(async l=>{
     if(l.asset){const im=await decode(this.pack.images[l.asset]);this.art.set(l.id,im)}
     if(l.rig)this.rigs.set(l.id,await rigData(this.pack,l.rig))
-    if(l.performance)this.rigs.set(l.id,await replay(this.pack,l.performance))
+    if(l.performance){
+      const frame=await replay(this.pack,l.performance)
+      if(l.lighting){
+        const mask=l.lighting.mask?await decode(this.pack.images[l.lighting.mask]):null
+        frame.light=window.SceneReceiver(this.p,l,mask)
+      }
+      this.rigs.set(l.id,frame)
+    }
    }))
    if(this.p.comparison)this.reference=await decode(this.pack.images[this.p.comparison])
    if(this.p.ambience)this.ambient=window.SceneAmbience(this.p,this.art)
@@ -201,7 +210,12 @@ window.Scenery = (()=>{
     if(!l.pins)c.transform(1+sx*du/W,sy*du/W,sx*dv/H,1+sy*dv/H,sx*d,sy*d)
     const motion=fx&&!solo&&!this.ambient&&(env||l.effect==='actor')?1-z:0
     if(l.effect==='actor'&&l.performance&&(!solo||!m)){
-      m=this.rigs.get(l.id)(opt.freezeActor?0:t);[ox,oy,sw,sh]=l.performance.dest
+      const pose=this.rigs.get(l.id)
+      m=pose(opt.freezeActor?0:t);[ox,oy,sw,sh]=l.performance.dest
+      const amount=clamp(opt.materialMix?.lighting??1)
+      if(pose.light&&fx&&!solo&&opt.environment!==false&&amount){
+        m=pose.light(m,t,amount,opt.materialMix,pose.key)
+      }
     }else if(l.effect==='actor'&&this.rigs.has(l.id)&&!solo){
       m=this.rigs.get(l.id)(fx?t:0,fx?talk:0);[ox,oy,sw,sh]=l.rig.rect
       if(motion)c.translate(.0011*W*motion*Math.sin(2*a),.00155*H*motion*Math.sin(4*a))

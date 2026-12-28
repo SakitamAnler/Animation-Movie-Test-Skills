@@ -145,7 +145,22 @@ def parse(file):
             if 'tone' in a['rig']:
                 tone=a['rig']['tone']
                 need(isinstance(tone,list) and len(tone) in (2,3) and type(tone[1]) in (float,int) and
-                     0<=tone[1]<=1 and all(re.fullmatch("#[A-Fa-f0-9]{6}",t) for t in tone[::2]), f"{k} 人物光色无效")
+                     0<=tone[1]<=1 and all(isinstance(t,str) and re.fullmatch("#[A-Fa-f0-9]{6}",t) for t in tone[::2]), f"{k} 人物光色无效")
+        if 'occlusion' in a:
+            rel=a['occlusion']
+            need(a.get('effect')=='actor' and isinstance(rel,dict) and set(rel)<= {'behind','front'},
+                 f'{k} 遮挡关系请在人物上写 behind 和 front')
+            for side in ('behind','front'):
+                others=rel.get(side,[])
+                need(isinstance(others,list) and all(valid_id(t) for t in others) and len(set(others))==len(others),
+                     f'{k} 的 {side} 要写不重复的图层 id')
+                side_ids=[obj.get('id') for obj in (layers[:i] if side=='behind' else layers[i+1:]) if isinstance(obj,dict)]
+                need(all(t in side_ids for t in others),f"{k} 遮挡次序错误，请将 {', '.join(t for t in others if t not in side_ids)} 放在人物{'后方' if side=='behind' else '前方'}")
+        if 'lighting' in a:
+            need(a.get('effect')=='actor',f'{k} 受光参数属于独立人物层')
+            receiver(a)
+            if a['lighting'] and 'mask' in a['lighting']:
+                child(p.parent,a['lighting']['mask'])
         if a.get('effect')=='ripples':
             need('water' in a, f"{k} 涟漪区域需要 water")
         if 'water' in a:
@@ -301,6 +316,49 @@ def validate_story(book,shots):
     return book
 
 
+def receiver(layer):
+    """Carry light calibration across a rig replacement, never the old face."""
+    spec=layer.get('lighting',{})
+    if spec is False:
+        return None
+    allowed={'tone','direction','rimFade','rimStrength','bounce','driver','protect','mask'}
+    need(isinstance(spec,dict) and not set(spec)-allowed,'人物受光配置包含未知字段')
+    def strength(n):
+        return type(n) in (int,float) and 0<=n<=1
+    def color(s):
+        return isinstance(s,str) and re.fullmatch('#[0-9a-fA-F]{6}',s)
+    rig=layer.get('rig',{})
+    pars={**{k:rig[k] for k in ('tone','rimFade') if k in rig},**spec}
+    if not spec and not pars.get('tone'):
+        return None
+    tone=pars.get('tone')
+    need(isinstance(tone,list) and len(tone) in (2,3) and color(tone[0]) and strength(tone[1])
+         and (len(tone)==2 or color(tone[2])),'人物受光需要色值、强度和可选的轮廓光色')
+    if 'bounce' in pars:
+        b=pars['bounce']
+        need(isinstance(b,list) and len(b)==2 and color(b[0]) and strength(b[1]),'反射光需要颜色和强度')
+    if 'direction' in pars:
+        xy=pars['direction']
+        vector(xy,2,'来光方向需要横纵两个数')
+        need(0<sum(a*a for a in xy)<=4,'来光方向不能为零，建议写单位向量')
+    if 'rimFade' in pars:
+        s=pars['rimFade']
+        vector(s,2,'轮廓光范围需要上下位置')
+        need(0<=s[0]<s[1]<=1,'轮廓光渐隐范围越界')
+    need(strength(pars.get('rimStrength',0)),'轮廓强度请写 0 到 1')
+    if 'driver' in pars:
+        d=pars['driver']
+        need(isinstance(d,dict) and set(d)<={'target','type','strength','delay'} and valid_id(d.get('target'))
+             and d.get('type') in ('shade','cloud','light') and strength(d.get('strength')) and strength(d.get('delay',0)),
+             '受光只能取一条光斑、云或投影曲线，写明目标、强度和可选的周期延迟')
+    zones=pars.get('protect',[])
+    need(isinstance(zones,list) and len(zones)<=8,'最多 8 个柔边保护区域')
+    for zone in zones:
+        vector(zone,5,'保护区域要写中心、半径及减弱程度')
+        need(all(strength(x) for x in zone) and min(zone[2:4])>0,'保护区域请用人物画布的 0 到 1 坐标')
+    return pars
+
+
 def performance(path, layers, image_id):
     a=read(path)
     need(isinstance(a,dict) and a.get('format')=='scene-actor/1','请使用 actor_replay.py 的回放清单')
@@ -326,6 +384,9 @@ def performance(path, layers, image_id):
         return cache[name]
     frames=[ident(f) for f in a['frames']]
     need(len(set(frames))>1,'人物回放没有变化')
+    lighting=receiver(actor)
+    if lighting:
+        actor['lighting']=lighting
     actor.pop('rig',None)
     actor['performance']=dict(canvas=a['canvas'],dest=rect,rect=a['rect'],frames=frames,
            base=ident(a['base']) if a.get('base') else None,fps=a['fps'],loop=a['loop'])
@@ -400,6 +461,20 @@ def preview(files,output,title='场景预览',optimized=False,notes=None,master=
             d['ambience']=spec
         if actor:
             performance(actor,d['layers'],image_id)
+            for layer in d['layers']:
+                cfg=layer.get('lighting')
+                if not cfg or 'performance' not in layer:
+                    continue
+                if 'mask' in cfg:
+                    mask=child(p.parent,cfg['mask'])
+                    need(mask.suffix.lower()=='.png' and list(header(mask)[:2])==layer['performance']['canvas'],
+                         '受光蒙版须与人物回放原画布等大，使用 PNG，禁止缩放')
+                    cfg['mask']=image_id(mask)
+                if 'driver' in cfg:
+                    driver=cfg['driver']
+                    matching=[e for e in d.get('ambience',{}).get('passes',[])
+                              if (e['target'],e['type'])==(driver['target'],driver['type'])]
+                    need(len(matching)==1,'找不到唯一的受光来源，请核对环境轨道或去掉 driver')
         if screen:
             d['screenEmpty']=bool(empty)
             performer=next((l.get('performance') for l in d['layers'] if l.get('performance')),None)
@@ -471,7 +546,7 @@ def preview(files,output,title='场景预览',optimized=False,notes=None,master=
     if story:
         album['story']=validate_story(read(story),album['shots'])
     name='screen' if screen else 'inspect' if inspect else 'reader' if story else 'stage'
-    engine=(asset('ambient.js')+'\n' if ambience else '')+asset('stage.js')
+    engine=(asset('ambient.js')+'\n' if ambience else '')+(asset('receiver.js')+'\n' if actor else '')+asset('stage.js')
     style=asset(name+'.css')
     if showcase:
         album['showcase']=showcase_info(showcase,album['shots'][0],image_id)

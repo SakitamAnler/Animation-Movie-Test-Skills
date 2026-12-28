@@ -38,6 +38,8 @@ python scripts/scene.py preview examples/bend --ambience examples/bend/breeze.li
 
 需要改风、水、光等运动时，复用本地 [live](https://github.com/vibe-motion/live) 和能导入 NumPy、OpenCV 的 Python。人物先用 [expression](https://github.com/SakitamAnler/Animation-Movie-Test-Skills/tree/main/skills/expression) 确认眉眼与嘴型，再用 [live2d](https://github.com/SakitamAnler/Animation-Movie-Test-Skills/tree/main/skills/live2d) 回读实际模型。环境和表演分别输出，项目以站位、遮挡与时间对齐。详见 [可复用的操作步骤](references/live.md)。
 
+来栖站在檐下时，雨落在身后，近草挡住衣摆，云影会改变银发和衣料的亮度。先暂停，拖动「调节」里的「人物受光」，再关闭前景看遮挡。要把这种效果用到自己的场景，请看 [角色蒙版、前后关系和逐帧核验](references/lighting.md)。
+
 ## 在 Codex 使用
 
 解压独立包后，可在技能目录运行 `python install.py --user` 安装到当前用户的 Codex 技能目录。已有同名版本会保留，先确认备份再更新。已通过技能安装器装好时无需重复复制。新建会话输入 `$scene`。若列表未刷新，完全退出并重启 Codex。

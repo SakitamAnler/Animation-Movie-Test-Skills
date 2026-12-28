@@ -148,11 +148,11 @@ $expression 做六种表情。
 <p align="center">
   <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/scene/rain-still.webp">
-    <img src="assets/scene/rain.webp" width="670" alt="来栖与阵雨。左边是屋檐下的来栖，右边六组图层依次合拢，翻面看清晨。点击拖动场景、调节云影与雨势。">
+    <img src="assets/scene/rain.webp" width="670" alt="来栖与阵雨。左边是屋檐下的来栖，右边七组图层依次合拢，翻面看清晨。点击拖动场景、调节云影与雨势。">
   </picture></a>
 </p>
 
-点图拖动弯道，翻面看同一处的清晨。点「拆解」看六组图层，点「入景」看雨落在石板路上。
+点图拖动弯道，翻面看同一处的清晨。点「拆解」看七组图层，在「调节」里拖动「人物受光」，看云影掠过来栖的银发。
 
 ~~~text
 $scene 给这张临海的弯道下一场阵雨。

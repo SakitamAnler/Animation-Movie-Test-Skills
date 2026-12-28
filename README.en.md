@@ -156,11 +156,11 @@ Try [a sleepy wink with parted lips](https://sakitamanler.github.io/Animation-Mo
 <p align="center">
   <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/scene/rain-still.webp">
-    <img src="assets/scene/rain.webp" width="670" alt="Kurusu shelters from a shower on the left. Six groups of painted layers assemble on the right, then flip to morning. Click to try the scene.">
+    <img src="assets/scene/rain.webp" width="670" alt="Kurusu shelters from a shower on the left. Seven groups of painted layers assemble on the right, then flip to morning. Click to try the scene.">
   </picture></a>
 </p>
 
-Drag the card, then flip it to see the same bend in the morning. Choose **Layers** to separate the six groups or **Enter** to watch the rain hit the road.
+Drag the card, then flip it to see the same bend in the morning. Choose **Layers** to separate the seven groups. Move the **Relight** slider to see how cloud shadows fall across Kurusu’s silver hair.
 
 ~~~text
 $scene Bring a passing shower to this bend above the sea.
