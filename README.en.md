@@ -5,7 +5,7 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/summer-still.webp">
-    <img src="assets/summer.webp" width="100%" alt="Animation Movie Test Skills · Summer at Your Fingertips. Kurusu’s hands and hair separate into layers and reassemble. She blinks and smiles before two holographic cards appear.">
+    <img src="assets/summer.webp" width="100%" alt="Animation Movie Test Skills · Summer at Your Fingertips. Kurusu winks and speaks. Her hand and hair layers reassemble into a Live2D performance. A holographic card opens onto the coastal bend and flips from morning sunshine to rain.">
   </picture>
 </h1>
 

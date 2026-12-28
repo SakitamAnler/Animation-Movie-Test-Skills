@@ -5,7 +5,7 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/summer-still.webp">
-    <img src="assets/summer.webp" width="100%" alt="Animation Movie Test Skills · 指尖的夏天。来栖的双手和发片逐层展开，合拢后她眨眼微笑，画面切换到两张全息闪卡。">
+    <img src="assets/summer.webp" width="100%" alt="Animation Movie Test Skills · 指尖的夏天。来栖依次眨眼、开口，双手和发片展开再合拢。Live2D 表演转成全息闪卡，卡面展开为海边弯道，翻面下起阵雨。">
   </picture>
 </h1>
 
