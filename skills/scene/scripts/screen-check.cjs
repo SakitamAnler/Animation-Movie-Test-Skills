@@ -45,6 +45,7 @@ async function run(){
      if(zone.test==='protected')stats=diff(c,d,zone.rect)
      else if(zone.test==='environment')stats=diff(a,sky,zone.rect)
      else if(zone.test==='performance')stats=diff(c,people,zone.rect)
+     else if(zone.test==='track')continue
      else throw Error('未知区域类型 '+zone.test)
      zone.peak=Math.max(zone.peak,stats.peak);zone.changed=Math.max(zone.changed,stats.changed)
     }
@@ -54,7 +55,21 @@ async function run(){
     for(let i=3;i<pic.length;i+=4)minimum=Math.min(minimum,pic[i])
    }
    const seam=diff(frame(0),frame(P.duration)),repeat=diff(frame(0,env),sky)
+   if(air){
+    const first=P.ambience.passes[0]
+    frame(.33*P.duration,{only:new Set([first.target])})
+    if(diff(frame(0,env),sky).peak)errors.push('单独查看图层后残留了上一帧内容')
+   }
    const gain=Object.fromEntries((P.ambience?.passes||[]).map(q=>[q.type,0]))
+   for(const zone of areas.filter(z=>z.test==='track')){
+    if(!Object.hasOwn(gain,zone.track))throw Error('没有此轨道 '+zone.track)
+    const only={...env,gain:{...gain,[zone.track]:1}}
+    const start=frame(0,only)
+    for(const k of keys){
+     const stats=diff(frame(k*P.duration,only),start,zone.rect)
+     zone.peak=Math.max(zone.peak,stats.peak);zone.changed=Math.max(zone.changed,stats.changed)
+    }
+   }
    const zero=diff(frame(0,{gain}),people)
    if(zero.peak)errors.push('把环境调到零后未恢复原画')
    if((!hasActor||subject.performance.loop)&&seam.peak>0)errors.push('首尾不同')
@@ -63,14 +78,43 @@ async function run(){
    if(air&&!envDelta)errors.push('环境开着，取样未见环境变化')
    if(hasActor&&!actorDelta)errors.push('人物回放在采样时刻没有变化')
    for(const z of areas)if(z.test==='protected'?z.peak>(z.tolerance||0):z.changed<(z.minimum||1))errors.push('复核 '+z.name)
-   return {id:P.id,size:[W,H],phase:keys,minimum,envDelta,actorDelta,fixedDelta,seam,repeat,zero,areas,errors}
+   let showcase
+   if(A.sampleDeck){
+     const t=.37*P.duration, at={x:.51,y:-.38},src=frame(t,at)
+     const cards=A.sampleDeck(t,W,at)
+     const test=Scenery.board(W,H)
+     for(const cell of cards)test.drawImage(cell,0,0)
+     const delta=diff(src,test.getImageData(0,0,W,H).data)
+     // Stacking premultiplied 8-bit plates can introduce rounding error.
+     if(delta.peak>cards.length+1||delta.mean>.55)errors.push('分组重合与原镜头不符')
+     showcase={groups:cards.length,reassembled:delta}
+   }
+   return {id:P.id,size:[W,H],phase:keys,minimum,envDelta,actorDelta,fixedDelta,seam,repeat,zero,areas,showcase,errors}
   },spec)
-  for(const id of ['actor','air','depth']){
+  for(const id of ['actor','air','depth','separate']){
    const btn=p.locator('#'+id)
    if(!await btn.isVisible())continue
    const was=await btn.getAttribute('aria-pressed')
    await btn.click();assert.notEqual(await btn.getAttribute('aria-pressed'),was)
    await btn.click();assert.equal(await btn.getAttribute('aria-pressed'),was)
+  }
+  if(report.showcase){
+   const click=id=>p.locator('#'+id).click()
+   await click('separate')
+   await p.locator('#spread').fill('42')
+   assert.equal(await p.evaluate(()=>sceneApp.gallery.u),.42)
+   const items=p.locator('#picks button')
+   assert.equal(await items.count(),report.showcase.groups+2)
+   for(let n=1;n<await items.count();n++){
+     await items.nth(n).click()
+     assert.equal(await p.evaluate(()=>sceneApp.gallery.selection),n-1)
+   }
+   await p.keyboard.press('Escape')
+   assert.equal(await p.evaluate(()=>sceneApp.gallery.selection),-1)
+   await p.keyboard.press('Escape')
+   assert(await p.locator('#table').isHidden())
+   await click('enter');assert(await p.evaluate(()=>sceneApp.gallery.full))
+   await p.keyboard.press('Escape');assert(!await p.evaluate(()=>sceneApp.gallery.full))
   }
   await p.locator('#lang').click()
   assert.equal(await p.locator('html').getAttribute('lang'),'en')

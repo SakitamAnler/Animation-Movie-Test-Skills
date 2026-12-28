@@ -154,15 +154,18 @@ Try [a sleepy wink with parted lips](https://sakitamanler.github.io/Animation-Mo
 ## Scene
 
 <p align="center">
-  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/scene/platform-still.webp"><img src="assets/scene/platform.webp" width="670" alt="Kurusu blinks as the reeds sway and evening light shimmers on the sea. Click to toggle the actor, environmental motion and parallax."></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/scene/rain-still.webp">
+    <img src="assets/scene/rain.webp" width="670" alt="Kurusu shelters from a shower on the left. Six groups of painted layers assemble on the right, then flip to morning. Click to try the scene.">
+  </picture></a>
 </p>
 
-Click to visit the seaside platform. Turn off parallax to watch the reeds, then hide Kurusu to follow the tracks to the station. One painted background can serve both the game and the film.
+Drag the card, then flip it to see the same bend in the morning. Choose **Layers** to separate the six groups or **Enter** to watch the rain hit the road.
 
 ~~~text
-$scene Animate this seaside station.
-Let the wind reach the reeds first, then the water. Keep the rails connected to the station as I pan.
-Export a background loop and let me switch my existing character performance on and off.
+$scene Bring a passing shower to this bend above the sea.
+Let the clouds drift across the bay, stir the leaves and draw rings in the puddles.
+Keep Kurusu’s performance intact. Make a reversible scene card with layer controls and a loop.
 ~~~
 
 <p align="center">

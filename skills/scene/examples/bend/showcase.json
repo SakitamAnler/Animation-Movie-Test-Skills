@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "back": "reference.png",
+  "backLabel": "弯道原画",
+  "backEn": "Original artwork",
+  "backTime": "07:42",
+  "sheets": [
+    {
+      "label": "海天",
+      "en": "Horizon",
+      "layers": [
+        "sky",
+        "cloud",
+        "range",
+        "sea",
+        "reflection",
+        "island"
+      ]
+    },
+    {
+      "label": "港镇",
+      "en": "Harbour",
+      "layers": [
+        "foam",
+        "town",
+        "cape",
+        "beacon"
+      ]
+    },
+    {
+      "label": "绣球",
+      "en": "Flowers",
+      "layers": [
+        "hedge",
+        "leaves",
+        "cluster"
+      ]
+    },
+    {
+      "label": "弯道",
+      "en": "Bend",
+      "layers": [
+        "asphalt",
+        "distant-rail",
+        "rail",
+        "post"
+      ]
+    },
+    {
+      "label": "檐下",
+      "en": "Eaves",
+      "layers": [
+        "stone",
+        "violet",
+        "house",
+        "shade",
+        "close"
+      ]
+    }
+  ]
+}

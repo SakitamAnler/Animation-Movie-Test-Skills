@@ -331,8 +331,34 @@ def performance(path, layers, image_id):
            base=ident(a['base']) if a.get('base') else None,fps=a['fps'],loop=a['loop'])
 
 
+def showcase_info(file, shot, image_id):
+    """A gallery is a reversible view of one shot. It never rewrites the layer stack."""
+    cfg=read(file)
+    need(isinstance(cfg,dict) and cfg.get('schema')==1,'展台需要 schema 1')
+    sheets=cfg.get('sheets')
+    need(isinstance(sheets,list) and 2<=len(sheets)<=8,'展台需要 2 到 8 组连续底片')
+    groups=[]
+    def label(s):
+        need(isinstance(s,str) and 1<=len(s.strip())<=32,'展台名称需要 1 到 32 个字符')
+        return s.strip()
+    for group in sheets:
+        need(isinstance(group,dict) and isinstance(group.get('layers'),list) and group['layers'],'展台分组不能为空')
+        title=label(group.get('label'))
+        groups.append(dict(label=title,en=label(group.get('en',title)),layers=group['layers']))
+    need([i for g in groups for i in g['layers']]==[l['id'] for l in shot['layers']],
+         '展台必须按原有顺序覆盖每层一次。请检查漏层、重叠和前后关系')
+    back=child(Path(file).resolve().parent,cfg.get('back'))
+    need(back.suffix.lower() in ('.webp','.png','.jpg'),'背面请用 PNG、WebP 或 JPG')
+    if back.suffix.lower()=='.png':
+        w,h,_=header(back)
+        need(abs(w/h/(shot['canvas'][0]/shot['canvas'][1])-1)<.005,'背面比例须与正面相同')
+    title=label(cfg.get('backLabel','背面'))
+    return dict(sheets=groups,back=image_id(back),backLabel=title,backEn=label(cfg.get('backEn','Reverse')),
+                backTime=label(cfg['backTime']) if 'backTime' in cfg else '')
+
+
 def preview(files,output,title='场景预览',optimized=False,notes=None,master=False,story=None,full_textures=False,inspect=False,
-            ambience=None,actor=None,screen=False,empty=False):
+            ambience=None,actor=None,screen=False,empty=False,showcase=None):
     album={'title':title, 'shots':[], 'rigs':{}, 'images':{}, 'studies':[]}
     def image_id(f):
         k=hashlib.sha256(f.read_bytes()).hexdigest()[:24]
@@ -340,11 +366,12 @@ def preview(files,output,title='场景预览',optimized=False,notes=None,master=
             album['images'][k]=inline_image(f)
         return k
     need(story is None or (not notes and not master),"试读页与选稿和母版渲染分开导出")
-    need(not full_textures or (story and optimized),"高分辨率纹理用于 --story 与 --optimized")
+    need(not full_textures or ((story or screen) and optimized),"高分辨率纹理需要 --optimized 和 --story 或 --screen")
     need(not inspect or not (notes or story or master or full_textures),"逐层对照单独导出，可用 --optimized")
     need(not (ambience or actor or screen) or (len(files)==1 and not (inspect or notes or story)),
          '环境、表演与放映页使用一个独立镜头。拆层、试读和选稿分别导出')
     need(not empty or (screen and not actor),'空镜只用于独立放映页，无需载入表演')
+    need(not showcase or screen,'展台需要 --screen')
     keys=set()
     for file in files:
         p,d,warnings=parse(file)
@@ -406,7 +433,7 @@ def preview(files,output,title='场景预览',optimized=False,notes=None,master=
                 if master:
                     l['effectRect']=info['rect']
                 else:
-                    playback=story and not full_textures and 'read' in info
+                    playback=(story or screen) and not full_textures and 'read' in info
                     f=child(p.parent/'web',info['read' if playback else 'file'])
                     expected=info.get('readHash' if playback else 'previewHash')
                     need(expected and expected==hashlib.sha256(f.read_bytes()).hexdigest(), f"{l['id']} 网页图层缓存过期，请重跑打包")
@@ -445,7 +472,12 @@ def preview(files,output,title='场景预览',optimized=False,notes=None,master=
         album['story']=validate_story(read(story),album['shots'])
     name='screen' if screen else 'inspect' if inspect else 'reader' if story else 'stage'
     engine=(asset('ambient.js')+'\n' if ambience else '')+asset('stage.js')
-    html=asset(name+'.html').replace('/*STYLE*/',asset(name+'.css')).replace('/*ENGINE*/',engine).replace('/*UI*/',asset('screen.js' if screen else 'inspect.js' if inspect else 'reader.js' if story else 'ui.js')).replace('<!--ALBUM-->',script_json(album))
+    style=asset(name+'.css')
+    if showcase:
+        album['showcase']=showcase_info(showcase,album['shots'][0],image_id)
+        style+='\n'+asset('showcase.css')
+        engine+='\n'+asset('showcase.js')
+    html=asset(name+'.html').replace('/*STYLE*/',style).replace('/*ENGINE*/',engine).replace('/*UI*/',asset('screen.js' if screen else 'inspect.js' if inspect else 'reader.js' if story else 'ui.js')).replace('<!--ALBUM-->',script_json(album))
     return atomic_text(output,html)
 
 
@@ -575,6 +607,7 @@ def cli():
     view.add_argument('--ambience',type=Path,help='已编译的环境轨道')
     view.add_argument('--live2d',type=Path,help='独立人物的透明表演清单')
     view.add_argument('--screen',action='store_true',help='单镜头放映页，环境和人物可单独开关')
+    view.add_argument('--showcase',type=Path,help='给 --screen 加旋转、翻面和分层展台，传入展台 JSON')
     view.add_argument('--empty',action='store_true',help='只导出环境，不载入人物表演')
     format_mode=view.add_mutually_exclusive_group()
     format_mode.add_argument('--optimized',action='store_true')
@@ -650,7 +683,7 @@ process.stdout.write(JSON.stringify(require(script).compact(read(proj),read(plan
     if a.mode=='preview':
         need(a.out.suffix.lower()=='.html','预览输出须为 .html')
         print(preview(a.projects,a.out,a.title,a.optimized,a.studies,a.master,a.story,a.full_textures,a.inspect,
-                      a.ambience,a.live2d,a.screen,a.empty))
+                      a.ambience,a.live2d,a.screen,a.empty,a.showcase))
         return
     for f in a.projects:
         src,proj,messages=parse(f)

@@ -25,6 +25,54 @@ python scripts/scene.py preview examples/bend --ambience examples/bend/breeze.li
 
 打开页面，关闭「视差」后观察近叶、绣球和海面。关闭「环境动效」确认相机和环境可以分开控制。点「调节」可按材质把强度从原计划的 100% 降到 0，调低视差幅度，或按空格暂停后拖动进度查看转折。复位还原开关、视角、强度和起始位置。右上眼睛可隐藏界面，点画面或按 Esc 恢复。网页内嵌素材，可离线打开。
 
+点右上「拆解」或按 L，观察画层的前后关系。再次点按或按 Esc 回到同一镜头。多层结构只用来讲解，实际放映使用合拢后的画面。`pack` 后用 `--screen --optimized` 会优先读较轻的网页纹理，角色仍按所给的回放分辨率展示。需要原尺寸 WebP 时再加 `--full-textures`，制作母版使用 `--master`。
+
+### 做一张能翻面的场景卡
+
+[来栖与阵雨](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/)把一幅 16∶9 场景做成横卡。翻面可见同机位的清晨，展开时能单独看六组底片。随包练习用清晨的五组空镜，背面放未经拆分的原画。第一次练习不需要人物模型。
+
+~~~sh
+python scripts/scene.py preview examples/bend --screen --empty --ambience examples/bend/breeze.live.json --showcase examples/bend/showcase.json --out review/card.html
+node scripts/screen-check.cjs review/card.html review/card-test.json
+node scripts/postcard.cjs review/card.html review/angles --proof
+node scripts/postcard.cjs review/card.html review/cover --focus 0.5 --width 910 --fps 20
+~~~
+
+1. 从[展台清单](../examples/bend/showcase.json)复制一份。把同构图、同比例的 PNG、JPG 或 WebP 放在它旁边。`back` 使用相对路径，`backLabel`、`backEn` 和可选的 `backTime` 用于背面标题和时间。没有另一帧时可用原画对照。没有背面需求时省略 `--showcase`，保留普通放映页。
+2. 在 `sheets` 中把画层从后到前分成 2 至 8 组。每组填 `label`、可选的 `en` 和连续的 `layers`。顺次读出的 ID 要与当前导出的图层逐个相同。有角色时将 `--empty` 换成 `--live2d review/actor/actor.json`，并按遮挡位置加入角色 ID。前后雨帘分属不同组也可以由同一个滑杆控制。
+3. 打开卡面，拖动或巡航，按 F 翻面，双击回正，按 L 拆解。拆解会暂停在同一个时间点。点组名查看透明底片，拖动间距看合拢的边缘。点「入景」单独看最终画面。手机竖屏保留完整横卡，入景后可点眼睛隐藏界面。
+4. 检查报告里的 `showcase.reassembled`。脚本使用偏离中心的相机，把各组透明图重新合成，再与同一时刻的完整画面对照。8 位透明度舍入会带来小量差异。重新合成通过仍需逐张检查移开前景后露出的底面。
+5. 前两条命令导出网页并验收。动图命令需 Node、Sharp、Playwright、浏览器和 WebGL 2，输出目录要使用新名字。用 `--proof` 先看十个时点的构图。`--focus` 取左侧近景的横向中心，`--offset` 取循环起始相位，范围从 0 到不足 1。右侧始终显示整幅。原场景宽高比支持 1.30 到 2.42。将 `loop.webp` 和 `still.webp` 放进 README 的同一个可点击图片链接，后者给偏好减少动态效果的读者。用 `render.cjs --mode loop` 可直接导出无界面的完整场景。
+
+### 阵雨示例
+
+先看[来栖与阵雨](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/)，再把雨势降低到零。远雨留在港镇和坡道之间，近处的雨在屋檐外，角色站在檐下。把近雨放在角色层下方，即使来栖抬手，雨丝也不会划过她的手。环境里最亮的水圈留在路面有积水的位置。
+
+在自己的场景为雨帘画覆盖整张原画的透明层。四边接续，底色完全透明。远雨用 `effect: drizzle`，近雨用 `effect: shower`，积水层用 `effect: ripples` 并附着在路面。以下四项可按实际画布放入环境计划的 `passes`。示例画幅 4096 × 2304，周期 8 秒，30 fps。把目标名换成自己的图层 ID。
+
+~~~json
+[
+  {"target":"drops","type":"rain","rect":[0,0,4096,2304],"cycles":5,"power":0.74},
+  {"target":"rain","type":"rain","rect":[0,0,4096,2304],"cycles":10,"power":[[0,0.65],[0.38,0.98],[0.78,0.51],[1,0.65]]},
+  {"target":"pools","type":"splash","rect":[1735,1598,1048,695],"cycles":11,"power":0.75},
+  {"target":"sea","type":"water","rect":[0,498,3790,750],"cycles":2,"power":0.38,"amplitude":7}
+]
+~~~
+
+同一张雨帘只用一条 `rain` 轨道。调整周期数控制下落速度，调整力度控制雨势。雨点的亮环只改变积水层已有像素的受光，不能改路面轮廓。页面把两层雨帘和积水上的雨点交给同一个「雨势」滑杆。用空镜观察远雨、近雨的速度差，再开人物对比同一帧的脸、头发和手。关雨不会把阴云或湿路变成晴天。
+
+把天际线留在远山层，只让独立的 `effect: cloud` 云片漂移。用两次错相采样接续飘动，云影稍晚掠过水面。海面层可以同时接 `water` 和 `shade`，让亮纹和遮光按不同速度变化。檐下悬着的枝条用 `anchor: top` 固定上缘，向上生长的叶片默认固定下缘。给角色留出干净的站位，风的区域避开电线、护栏与屋檐。下例延续上面的阵雨画布。
+
+~~~json
+[
+  {"target":"cloud","type":"cloud","rect":[0,0,4096,478],"cycles":1,"phase":-0.58,"amplitude":84,"power":0.84},
+  {"target":"sea","type":"shade","rect":[367,501,3542,641],"cycles":1,"phase":-1.13,"power":[[0,0.28],[0.43,0.59],[0.73,0.18],[1,0.28]]},
+  {"target":"shade","type":"wind","anchor":"top","rect":[0,0,1224,661],"cycles":2,"amplitude":38,"power":0.54}
+]
+~~~
+
+有云层时，放映页将云片与 `shade` 的力度合到「云影」下。一个场景中还有独立树影时，先确认它是否也适合跟着云影变化。多种运动同时出现时，用单轨取样确认观众确实看得见它们。在验收配置的 `areas` 增加 `{"name":"海上积云","test":"track","track":"cloud","rect":[447,30,243,65]}`，这里的坐标对应 1280 × 720 的阵雨画面。该项把其他类型的力度归零，在所有指定时刻比较同一小块天空。另加 `shade` 看云影，`wind` 看枝端，`splash` 看积水。切勿用整屏下雨前后的差异来证明叶片真的动了。
+
 ### 调整动作
 
 [风吹过弯道](../examples/bend/breeze.json) 是可编辑的输入。改时长、范围或力度后重新编译。使用经过确认的 [live](https://github.com/vibe-motion/live) 技能目录，其中包含 `scripts/motion.py`。该段使用它的 `track` 按帧采样。可复用能导入 NumPy 和 OpenCV 的 Python，如本机已有的 live 或 ComfyUI 解释器。没有安装时仍可先用上面的成品样例。既有工具目录可通过 `--live-root` 明确指定，或使用 `LIVE_SKILL_ROOT`。不要执行素材包附带的 Python 脚本。
@@ -44,7 +92,8 @@ node scripts/render.cjs review/wind.html review/wind.mp4 --mode loop --width 128
 | `duration`、`fps` | 秒数和帧率。乘积须为整数 |
 | `passes[].target` | 环境层 id。角色和其附属层会被拒绝。没有绑定的道具仍须人工核实归属 |
 | `rect` | [左，上，宽，高] 原画像素。观察一个完整周期，确认边界、影子和细线都安全 |
-| `type` | `water` 做透视压缩的水波高光，`wind` 固定下缘吹动上端，`ripple` 做同心水纹，`light` 用局部受光，`shade` 做遮光，`dust` 做零星浮尘 |
+| `type` | `cloud` 云片漂移，`water` 水波高光，`wind` 风吹枝叶，`ripple` 同心水纹，`light` 局部受光，`shade` 遮光，`dust` 浮尘，`rain` 雨丝，`splash` 积水亮圈 |
+| `anchor` | 仅 `wind` 可用。默认 `bottom` 固定下缘，悬垂枝叶用 `top` 固定上缘 |
 | `cycles`、`phase` | 每段的整数周期数与起始相位，后者用弧度。错开因果，避免全画面同频摆动 |
 | `amplitude`、`color` | 局部位移基准，使用原画像素。可选六位十六进制光色。受光类不移动纹理 |
 | `power` | 0 到 1 的常数，或按归一化时间升序排列的 [时间，值] 列表，首尾力度相同 |

@@ -26,8 +26,53 @@ class Ambient(unittest.TestCase):
 
     def test_static_camera_with_six_local_controls(self):
         for kind in ambient.EFFECTS:
+            if kind in ('rain','splash','cloud'):
+                continue
             self.layer['type']=kind
             self.assertEqual(ambient.validate(self.plan,self.shot),60)
+
+    def test_rain_only_on_dedicated_full_plates(self):
+        self.layer.update(type='rain',rect=[0,0,640,360],amplitude=0)
+        with self.assertRaisesRegex(ValueError,'雨丝'):
+            ambient.validate(self.plan,self.shot)
+        for role in ('drizzle','shower'):
+            self.shot['layers'][0]['effect']=role
+            self.assertEqual(ambient.validate(self.plan,self.shot),60)
+        for bad in ({'rect':[1,1,600,338]},{'amplitude':1},{'color':'#334455'}):
+            plan=copy.deepcopy(self.plan)
+            plan['passes'][0].update(bad)
+            with self.assertRaisesRegex(ValueError,'雨丝'):
+                ambient.validate(plan,self.shot)
+        self.plan['passes'].append(dict(self.layer))
+        with self.assertRaisesRegex(ValueError,'一条'):
+            ambient.validate(self.plan,self.shot)
+
+    def test_rain_impacts_only_illuminate_water(self):
+        self.layer.update(type='splash',amplitude=0)
+        with self.assertRaisesRegex(ValueError,'积水'):
+            ambient.validate(self.plan,self.shot)
+        self.shot['layers'][0]['effect']='ripples'
+        self.assertEqual(ambient.validate(self.plan,self.shot),60)
+        self.layer['amplitude']=1
+        with self.assertRaisesRegex(ValueError,'积水'):
+            ambient.validate(self.plan,self.shot)
+
+    def test_cloud_has_a_separate_layer_and_a_fixed_horizon(self):
+        self.layer.update(type='cloud')
+        with self.assertRaisesRegex(ValueError,'cloud'):
+            ambient.validate(self.plan,self.shot)
+        self.shot['layers'][0]['effect']='cloud'
+        self.assertEqual(ambient.validate(self.plan,self.shot),60)
+        self.shot['layers'][0]['motionGroup']='cliff'
+        with self.assertRaisesRegex(ValueError,'连续结构'):
+            ambient.validate(self.plan,self.shot)
+
+    def test_foliage_can_hang_from_above(self):
+        self.layer.update(anchor='top')
+        with self.assertRaisesRegex(ValueError,'固定端'):
+            ambient.validate(self.plan,self.shot)
+        self.layer.update(type='wind')
+        self.assertEqual(ambient.validate(self.plan,self.shot),60)
 
     def test_actor_and_related_masks_protected(self):
         for layer in ('girl','hand','glove'):
@@ -72,6 +117,32 @@ class Ambient(unittest.TestCase):
             spec['passes'][0]['power'].pop()
             with self.assertRaisesRegex(ValueError,'不完整'):
                 ambient.validate(spec,p,True)
+
+    def test_showcase_requires_a_real_ordered_partition(self):
+        bend=ROOT/'examples/bend'
+        cfg=scene.read(bend/'showcase.json')
+        _,shot,_=scene.parse(bend)
+        self.assertEqual(len(scene.showcase_info(bend/'showcase.json',shot,lambda f:'id')['sheets']),5)
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp)/'showcase.json'
+            out=Path(tmp)/'out.html'
+            scene.preview([bend],out,screen=True,empty=True,showcase=bend/'showcase.json')
+            doc=out.read_text('utf-8')
+            self.assertIn('window.installShowcase',doc)
+            self.assertNotIn(str(bend),doc)
+            with self.assertRaisesRegex(ValueError,'--screen'):
+                scene.preview([bend],out,showcase=bend/'showcase.json')
+            layers=cfg['sheets'][0]['layers']
+            for invalid in [layers[::-1],layers[:-1],layers+layers[:1],['unknown']]:
+                bad=copy.deepcopy(cfg)
+                bad['sheets'][0]['layers']=invalid
+                f.write_text(json.dumps(bad),'utf-8')
+                with self.assertRaisesRegex(ValueError,'原有顺序'):
+                    scene.showcase_info(f,shot,str)
+            for filename in ['../art.png','z:/a.png','./showcase.json']:
+                f.write_text(json.dumps(dict(cfg,back=filename)),'utf-8')
+                with self.assertRaises(ValueError):
+                    scene.showcase_info(f,shot,str)
 
     def test_empty_export_omits_actor_assets(self):
         bend=ROOT/'examples/bend'

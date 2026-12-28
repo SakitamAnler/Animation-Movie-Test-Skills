@@ -146,19 +146,22 @@ $expression 做六种表情。
 ## Scene
 
 <p align="center">
-  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/scene/platform-still.webp"><img src="assets/scene/platform.webp" width="670" alt="末班车之前，来栖眨眼，站台边的芦苇和海面随风而动。点击分别开关人物、环境和视差。"></picture></a>
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/scene/rain-still.webp">
+    <img src="assets/scene/rain.webp" width="670" alt="来栖与阵雨。左边是屋檐下的来栖，右边六组图层依次合拢，翻面看清晨。点击拖动场景、调节云影与雨势。">
+  </picture></a>
 </p>
 
-点图去海边站台。先关掉视差，看风掠过芦苇，再隐藏来栖，看看弯轨怎样一路接到站房。给一张背景就能开始，游戏与短片共用同一套素材。
+点图拖动弯道，翻面看同一处的清晨。点「拆解」看六组图层，点「入景」看雨落在石板路上。
 
 ~~~text
-$scene 让这张海边站台的画动起来。
-风先吹过芦苇，再吹皱海面。左右移动时，轨道始终接到远处的站房。
-给我一段循环空镜，再放进已有的角色表演，能单独开关。
+$scene 给这张临海的弯道下一场阵雨。
+云慢慢移过海面，风吹动檐下的叶子，积水里泛起一圈圈涟漪。
+保留来栖原有的表演。给我能翻面、拆层的场景卡和一段循环短片。
 ~~~
 
 <p align="center">
-  <a href="docs/scene.md">制作教程</a> · <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/">在线试镜</a> · <a href="skills/scene/">源码</a>
+  <a href="docs/scene.md">制作教程</a> · <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/">在线试玩</a> · <a href="skills/scene/">源码</a>
 </p>
 
 ---

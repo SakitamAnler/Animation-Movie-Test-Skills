@@ -175,7 +175,7 @@ window.Scenery = (()=>{
    }
    c.scale(mag,mag)
    const soloList=Array.isArray(solo)?solo:[solo]
-   const visible=p.layers.filter(l=>solo?soloList.includes(l.id):enable(l,p,vis))
+   const visible=p.layers.filter(l=>(!opt.only||opt.only.has(l.id))&&(solo?soloList.includes(l.id):enable(l,p,vis)))
    const groups=Array.from(new Set(visible.map(l=>l.group)))
    for(let i=0;i<visible.length;i++){
     const l=visible[i];let m=this.art.get(l.id)
@@ -183,6 +183,7 @@ window.Scenery = (()=>{
     c.save()
     let intensity=solo?(alpha[l.id]??1):opacity(l,p,alpha)
     const env=fx&&!solo&&opt.environment!==false&&l.effect!=='actor'
+    if(!env&&!solo&&this.ambient?.rain.has(l.id)){c.restore();continue}
     if(env&&!this.ambient&&l.effect==='signal')intensity*=1-(1-z)*.76*(1-Math.pow(Math.max(0,Math.cos(a*3)),6))
     const grp=groups.indexOf(l.group),dep=.70*(grp/Math.max(1,groups.length-1)-.5)+.30*(i/Math.max(1,visible.length-1)-.5)
     if(z>0){

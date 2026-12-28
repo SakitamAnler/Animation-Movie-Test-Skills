@@ -2,9 +2,21 @@
 
 # 同一幅画，风怎么吹，镜头怎么走
 
+## 来栖与阵雨
+
+[打开互动场景卡](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/)　·　[用随包样例做一张](../skills/scene/references/live.md#做一张能翻面的场景卡)
+
+拖动卡面，来栖和远处的小镇会产生视差。按 **F** 或点「翻面」，用灯塔和弯道对照 07:42 的清晨与 13:51 的阵雨。双击回正。「入景」会把镜头切到正面，直接移动指针就能改变视点。
+
+1. 点「拆解」或按 **L**。把间距从零拖到最右，海天、港镇、绣球、弯道、檐下和来栖会分开。点图层或下方名称看单组，点「全部」再合拢。
+2. 点「调节」，先把雨势降到零，看云和水面明暗的先后。再恢复雨势，观察前后两道雨帘和积水里的亮圈。想看纯环境可以关掉「来栖」。
+3. 关「环境动效」，来栖仍会眨眼。晴雨是两幅同机位原画。前后对照用翻面，雨量滑杆只管下落的雨丝和溅起的水圈。
+
+这张卡展示 27 层原画的六个组合。做自己的场景时，只把移动后会露出的内容和需要独立运动的区域分开。想看具体做法，见[云、雨和水面的组合](../skills/scene/references/live.md#阵雨示例)。
+
 ## 末班车之前
 
-[打开站台试镜](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/)　·　[在线查看弯道拆层](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/bend/)　·　[逐层找遮挡](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/inspect/)
+[打开站台试镜](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/platform/)　·　[在线查看弯道拆层](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/bend/)　·　[逐层找遮挡](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/inspect/)
 
 在站台，试着把三个按钮分别关掉。
 

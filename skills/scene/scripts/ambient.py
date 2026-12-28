@@ -12,7 +12,7 @@ def require(cond, message):
         raise ValueError(message)
 
 
-EFFECTS=('water','wind','light','shade','ripple','dust')
+EFFECTS=('water','wind','light','shade','ripple','dust','rain','splash','cloud')
 
 
 def finite(n):
@@ -55,16 +55,32 @@ def validate(spec, shot, baked=False):
         require(not layer.get('pins'),f'{k} 的分段透视锚点须保留，请另选受光面')
         require(k not in actors,
                 f'{k} 是人物或其附属物，环境轨道不能修改它')
-        require(set(p)<={'target','type','cycles','phase','power','amplitude','rect','color'},f'{k} 出现未支持的环境字段')
+        require(set(p)<={'target','type','cycles','phase','power','amplitude','rect','color','anchor'},f'{k} 出现未支持的环境字段')
         kind=p.get('type')
         require(kind in EFFECTS,f'{k} 局部动效类型无效')
+        if 'anchor' in p:
+            require(kind=='wind' and p['anchor'] in ('top','bottom'),f'{k} 风的固定端只能用 top 或 bottom')
         rect=p.get('rect')
         require(isinstance(rect,list) and len(rect)==4 and all(finite(n) for n in rect),f'{k} 需原画中的局部矩形')
         x,y,a,b=rect
         require(x>=0 and y>=0 and a>=4 and b>=4 and x+a<=w and y+b<=h,f'{k} 局部范围超出原画')
         u,v,m,n=layer.get('rect',[0,0,w,h])
         require(x<u+m and x+a>u and y<v+n and y+b>v,f'{k} 没有与目标图层相交')
-        if kind in ('water','wind','ripple'):
+        if kind=='rain':
+            require(layer.get('effect') in ('drizzle','shower') and rect==[0,0,w,h] and
+                    [u,v,m,n]==rect and k not in rigid and not layer.get('motionGroup') and
+                    not layer.get('contacts'),f'{k} 雨丝需要覆盖原画的独立透明 drizzle 或 shower 层')
+            require(sum(e.get('target')==k for e in controls if isinstance(e,dict))==1,
+                    f'{k} 雨丝层只接受一条雨势轨道')
+            require(not p.get('amplitude') and not p.get('phase') and 'color' not in p,
+                    f'{k} 雨丝的颜色和方向来自原画和景深，请用 cycles 和 power 控制')
+        if kind=='splash':
+            require(layer.get('effect')=='ripples' and not p.get('amplitude'),
+                    f'{k} 雨点只在独立 ripples 积水层上受光，保持位移为零')
+        if kind=='cloud':
+            require(layer.get('effect')=='cloud' and sum(e.get('target')==k and e.get('type')=='cloud' for e in controls if isinstance(e,dict))==1,
+                    f'{k} 云的漂移只用于单独 cloud 层，每层一条漂移轨道')
+        if kind in ('water','wind','ripple','cloud'):
             require(not (layer.get('pins') or layer.get('motionGroup') or layer.get('contacts') or k in rigid),f'{k} 是连续结构，禁止形变')
             for r in shot.get('protectedRegions',[]):
                 l,t,rw,rh=r['rect']

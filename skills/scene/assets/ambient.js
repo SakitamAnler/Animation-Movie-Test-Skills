@@ -33,6 +33,8 @@ window.SceneAmbience = (p, art) => {
    vec2 offset=vec2(0.);
    vec3 light=vec3(0.);
    float dark=0.;
+   vec2 driftA=vec2(0.),driftB=vec2(0.);
+   float blendCloud=0.;
    for(int i=0;i<8;i++){
      if(i>=count)break;
      vec2 q=(pt-area[i].xy)/area[i].zw;
@@ -52,10 +54,10 @@ window.SceneAmbience = (p, art) => {
        offset+=amp*u*vec2(.68*a+.32*b,.17*b+.06*c);
        float ridge=pow(max(0.,.59*a+.41*b),5.)*smoothstep(.16,.91,c);
        light+=tone[i]*(.42*ridge*u);
-     }else if(kind==1){
+     }else if(kind==1||kind==8){
        // Wind reaches the free tips last. Keep roots and crop sides attached.
-       float tip=1.-y;
-       float m=tip*tip*power*smoothstep(0.,.09,lip.x)*smoothstep(0.,.065,y);
+       float tip=kind==8?y:1.-y;
+       float m=tip*tip*power*smoothstep(0.,.09,lip.x)*smoothstep(0.,.065,1.-tip);
        float f=sin(t+1.25*tip-4.5*x)+.3*sin(2.*t-7.2*x+3.*tip)+.17*sin(3.*t-31.*x+3.8*y);
        float dx=amp*m*(.7+.47*f);
        offset+=vec2(dx,-.08*abs(dx)*tip);
@@ -70,6 +72,33 @@ window.SceneAmbience = (p, art) => {
        float m=feather*smoothstep(0.,.04,radius)*power*exp(-5.*radius);
        offset+=amp*m*vec2(.6,1.)*sin(ph)*r/max(.001,radius);
        light+=tone[i]*m*max(0.,cos(ph))*.27;
+     }else if(kind==7){
+       // Two overlapping advection phases. Each texture wraps only when its
+       // contribution is zero. The skyline stays pinned to the lower edge.
+       float phase=fract(t/6.28318530718);
+       float rise=1.-smoothstep(.55,.97,y);
+       vec2 flow=vec2(1.-.37*y+.10*sin(9.*x+t),.068*sin(9.*x+.57*y+sin(t)));
+       flow*=amp*power*rise*smoothstep(0.,.052,lip.x);
+       offset+=flow*(.49*sin(t+1.45*y)+.1*sin(7.*x+2.*t));
+       driftA=.65*flow*(phase-.5);
+       driftB=.65*flow*(fract(phase+.5)-.5);
+       blendCloud=.5+.5*cos(t);
+     }else if(kind==6){
+       // Multiple elliptic rain impacts, confined to the lit water alpha.
+       vec2 cells=vec2(7.,10.);
+       vec2 cell=floor(q*cells);
+       float seed=hash21(cell+vec2(4.73,8.12));
+       float life=fract(t/6.28318530718+seed);
+       float jitter=hash21(cell+vec2(5.49,13.71));
+       vec2 pos=vec2(.5+.24*(jitter-.5),.5+.36*(seed-.5));
+       vec2 delta=(fract(q*cells)-pos)*area[i].zw/cells;
+       delta.y*=mix(6.,4.,y);
+       float size=mix(.17,.35,y)*(.73+.27*jitter);
+       float r=length(delta)/(area[i].z/cells.x*size);
+       float wave=abs(r-mix(.03,1.,life));
+       float ring=1.-smoothstep(.02,.097,wave);
+       float trail=1.-smoothstep(.01,.075,abs(r-life+.18));
+       light+=power*tone[i]*feather*(ring+.36*trail)*pow(sin(3.14159265*life),2.)*.87;
      }else{
        vec2 cell=vec2(19.,10.)*q;
        float id=hash21(floor(cell));
@@ -79,18 +108,25 @@ window.SceneAmbience = (p, art) => {
        light+=power*feather*shine*tone[i]*.72*(1.-smoothstep(.008,.06,v));
      }
    }
-   vec4 c=texture(plate,uv+offset/box.zw);
+   vec4 c=texture(plate,uv+(offset+driftA)/box.zw);
+   if(blendCloud>0.)c=mix(c,texture(plate,uv+(offset+driftB)/box.zw),blendCloud);
    frag=vec4(clamp(c.rgb*(1.-dark)+(c.a-c.rgb)*light,0.,c.a),c.a);
  }`)
  gl.linkProgram(program)
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
  const loc=n=>gl.getUniformLocation(program,n), U=Object.fromEntries(['box','area','tone','data','count'].map(n=>[n,loc(n)]))
- const kinds=['water','wind','light','shade','ripple','dust']
+ const kinds=['water','wind','light','shade','ripple','dust','splash','cloud']
+ const rain=new Map()
  let w=1,h=1
  for(const l of p.layers){
   const entries=waves.passes.filter(q=>q.target===l.id)
   if(!entries.length)continue
   if(entries.length>8||l.effect==='actor'||l.rig||l.performance||l.pins)throw Error('环境作用面不适用 '+l.id)
+   if(entries[0].type==='rain'){
+     if(entries.length!==1||!['drizzle','shower'].includes(l.effect))throw Error('请提供单独的透明雨丝层')
+     rain.set(l.id,{e:entries[0],near:l.effect==='shower',m:art.get(l.id)})
+     continue
+   }
   const img=art.get(l.id), tw=img.naturalWidth, th=img.naturalHeight
   w=Math.max(w,tw);h=Math.max(h,th)
   const tex=gl.createTexture()
@@ -107,17 +143,32 @@ window.SceneAmbience = (p, art) => {
  surface.width=w;surface.height=h;gl.useProgram(program)
  const targets=new WeakSet()
  function paint(c,id,t,rect,intensity,mix={}){
+   const tau=((t/waves.duration)%1+1)%1
+   const sheet=rain.get(id)
+   if(sheet){
+     const {e,near,m}=sheet,n=e.power.length,u=tau*n,k=Math.floor(u)%n,f=u-Math.floor(u)
+     const power=e.power[k]*(1-f)+e.power[(k+1)%n]*f
+     const gain=power*intensity*(mix.rain??1)
+     if(gain<=0)return true
+     const [x,y,w,h]=rect,dx=-w*((tau*(near?2:1))%1),dy=h*((tau*e.cycles)%1)
+     c.save();c.globalAlpha*=gain;c.beginPath();c.rect(x,y,w,h);c.clip()
+     for(const a of [dx,dx+w])for(const b of [dy-h,dy])c.drawImage(m,x+a,y+b,w,h)
+     c.restore()
+     return true
+   }
    const item=list.get(id)
-   if(!item||!intensity||item.entries?.every(e=>mix[e.type]===0))return false
+   if(!item||!intensity||item.entries.every(e=>mix[e.type]===0))return false
    if(gl.isContextLost())throw Error('动效渲染器已暂停，请关闭其他渲染窗口后重新打开')
    const {tex,tw,th,entries,area,tone,values}=item
-   const tau=((t/waves.duration)%1+1)%1
    for(const [i,e] of entries.entries()){
      const n=e.power.length,u=tau*n,k=Math.floor(u)%n,f=u-Math.floor(u)
      const power=e.power[k]*(1-f)+e.power[(k+1)%n]*f
-     values.set([kinds.indexOf(e.type),power*intensity*(mix[e.type]??1),(e.phase||0)+Math.PI*2*tau*e.cycles,e.amplitude||0],4*i)
+     values.set([e.anchor==='top'?8:kinds.indexOf(e.type),power*intensity*(mix[e.type]??1),(e.phase||0)+Math.PI*2*tau*e.cycles,e.amplitude||0],4*i)
    }
    gl.bindTexture(gl.TEXTURE_2D,tex);gl.viewport(0,h-th,tw,th)
+   // Image smoothing can sample one texel beyond a sub-rectangle. Leave
+   // transparent padding, even when the previous draw used a larger plate.
+   gl.clear(gl.COLOR_BUFFER_BIT)
    gl.uniform4fv(U.box,rect);gl.uniform1i(U.count,entries.length)
    gl.uniform4fv(U.area,area);gl.uniform3fv(U.tone,tone);gl.uniform4fv(U.data,values)
    gl.drawArrays(gl.TRIANGLES,0,3)
@@ -126,6 +177,7 @@ window.SceneAmbience = (p, art) => {
  }
  // Settle the target's canvas backend before the first plate. In Chromium
  // the first GPU copy can change how earlier layers are resampled mid-frame.
+ paint.rain=rain
  paint.prepare=c=>{
    if(targets.has(c))return
    c.drawImage(surface,0,0,1,1,0,0,1,1)

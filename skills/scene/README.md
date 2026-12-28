@@ -28,7 +28,9 @@ python scripts/scene.py preview examples/bend --out review/index.html --title �
 
 ## 只让环境动起来
 
-仓库附有编译好的六秒风动。它能离线运行，播放需要支持 WebGL 2 的浏览器。移动指针观察景深，关掉视差看枝叶，把环境也关掉就能核对原画。
+仓库附有编译好的六秒风动。它能离线运行，播放需要支持 WebGL 2 的浏览器。移动指针观察景深，关掉视差看云层飘过、海面暗下来，再看枝叶如何从固定端摆动。关闭环境就能核对原画。
+
+想把成品放上首页，可以[打开来栖与阵雨](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/)翻面看同一地点的清晨。用[横卡教程](references/live.md#做一张能翻面的场景卡)把弯道做成独立网页和双栏动图，左侧播放成品，右侧展开透明图层。展台分组仅影响演示，保留 PSD 的原始分组与游戏景深。
 
 ~~~sh
 python scripts/scene.py preview examples/bend --ambience examples/bend/breeze.live.json --screen --empty --out review/wind.html
