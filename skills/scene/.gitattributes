@@ -1,0 +1,6 @@
+# Keep compiled motion bound to the same project.json in a standalone archive.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.mp4 binary
