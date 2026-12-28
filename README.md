@@ -24,6 +24,7 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills -a codex
 - [**`$live2d`**](#live2d)　让角色眨眼、转头、抬手，导出 VTube Studio 模型。
 - [**`$flashcard`**](#flashcard)　把立绘或照片做成能倾斜、翻面的全息闪卡。
 - [**`$expression`**](#expression)　给同一角色做表情差分，局部改嘴型，按需绑定眨眼与说话。
+- [**`$scene`**](#scene)　让背景有风、有水光，移动视角时保持道路、建筑与人物的空间关系。
 
 <details>
 <summary>只安装一个技能</summary>
@@ -46,6 +47,12 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a cod
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill expression -a codex
 ~~~
 
+**视差场景**
+
+~~~sh
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill scene -a codex
+~~~
+
 </details>
 
 <details>
@@ -56,6 +63,7 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill expression -a co
 - **Live2D**　建模或导出视频时，从 [Live2D 官网下载 Cubism SDK for Web](https://www.live2d.com/zh-CHS/sdk/download/web/) 并解压。只拆图层可以跳过 SDK。从立绘或 PSD 建模还需要 THA4 源码和权重。已有 ComfyUI 时，可先[检查能否复用 Python 和 PyTorch](docs/install.md#复用-comfyui-和补齐-tha4)。
 - **全息闪卡**　需要 [holo-card-3d 渲染器](skills/flashcard/README.md#运行环境) 和支持 WebGL 2 的浏览器。已有渲染器可以直接复用。
 - **表情差分**　[静态制作](skills/expression/README.md#运行环境)需要 VN 组装器及对齐的脸部素材或已有图层。只在导出面部模型时另备 EasyVtuberLive2D 和官方 Web Core。
+- **视差场景**　[在线试镜](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/)需要 WebGL 2。画新背景可用本地 ComfyUI。基础分层不需要人物工具。自定义风、水、光影可复用 [live](https://github.com/vibe-motion/live)。见[环境与人物的接入步骤](skills/scene/references/live.md)。
 
 </details>
 
@@ -134,6 +142,24 @@ $expression 做六种表情。
 </p>
 
 </details>
+
+## Scene
+
+<p align="center">
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/scene/platform-still.webp"><img src="assets/scene/platform.webp" width="670" alt="末班车之前，来栖眨眼，站台边的芦苇和海面随风而动。点击分别开关人物、环境和视差。"></picture></a>
+</p>
+
+点图去海边站台。先关掉视差，看风掠过芦苇，再隐藏来栖，看看弯轨怎样一路接到站房。给一张背景就能开始，游戏与短片共用同一套素材。
+
+~~~text
+$scene 让这张海边站台的画动起来。
+风先吹过芦苇，再吹皱海面。左右移动时，轨道始终接到远处的站房。
+给我一段循环空镜，再放进已有的角色表演，能单独开关。
+~~~
+
+<p align="center">
+  <a href="docs/scene.md">制作教程</a> · <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/">在线试镜</a> · <a href="skills/scene/">源码</a>
+</p>
 
 ---
 

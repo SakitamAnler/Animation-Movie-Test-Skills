@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>视差试配 · LetsGal 导入说明</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <h1><svg viewBox="0 0 44 40" aria-hidden="true"><circle cx="29" cy="12" r="7"/><path d="M3 20Q12 14 22 20T41 20M3 27Q12 21 22 27T41 27M3 34Q12 28 22 34T41 34"/></svg>视差试配</h1>
+ <a href="#help">LetsGal 导入说明 ↓</a>
+</header>
+<main>
+ <div id="shots" role="group" aria-label="切换场景"></div>
+ <div class="columns">
+  <section>
+   <div class="mat" id="viewer" tabindex="0" aria-label="按住拖动或用方向键移动，空格回中"><div id="stack"></div><p id="loading" role="status">正在打开底片</p></div>
+   <div class="bar">
+    <button id="sweep" aria-pressed="false">巡看四角</button>
+    <button id="center">回到中心</button>
+    <button id="all">还原本景</button>
+    <select id="source" aria-label="底片尺寸"></select>
+   </div>
+   <div class="tune">
+    <div class="line"><label for="amp">视差幅度</label><input id="amp" type="range" min="0" max="8" step="0.1"><output for="amp"></output></div>
+    <div class="line"><label for="distance">图层距离</label><input id="distance" type="range" min="0.1" max="1.5" step="0.001"><output for="distance"></output></div>
+    <p id="link"></p>
+    <div class="save"><p id="memory"></p><button id="download">保存试配方案 ↓</button></div>
+   </div>
+   <small class="aside">这里按相对距离估算平移，拖动可停在任意位置。视差幅度、缓动和防露边效果还需在 Studio 中确认。</small>
+  </section>
+  <aside>
+   <div class="cap"><b>前景在上</b><span id="count"></span></div>
+   <div id="rows"></div>
+   <div class="foot"><span>点击名称选中图层</span><button id="solo" aria-pressed="false">单看选中层</button></div>
+  </aside>
+ </div>
+ <div id="help">
+  <h2>带到 LetsGal Studio</h2>
+  <div class="tips">
+   <article><b>01　先选一套尺寸</b><p>先用较小的尺寸试配。选中一个场景，将同一目录里的无损 WebP 交给 Studio 导入。按 01、02、03 的编号从底向前叠在同一个场景，人物单独放置。</p><a id="files">查看底片目录 ↗</a></article>
+   <article><b>02　校准前后距离</b><p>距离越小，移动越多。拖动滑杆时，接在一起的结构会同步移动。试着隐藏一层，检查背后露出的画面。保存只记录分组、距离和幅度。</p><a id="plan">原始分组 layout.json ↗</a></article>
+   <article><b>03　用剧情块测试</b><p>当前鼠标视差幅度为 <strong id="liveAmp"></strong>%。零幅度可关闭鼠标视差。其他镜头先试自动缩放、离开回中和 35 的边缘缓动。调整距离后可下载新方案。</p><a id="manifest">原始参数 manifest.json ↗</a></article>
+  </div>
+  <details><summary>查看由后向前的具体顺序与素材</summary><div id="manifestList"></div></details>
+  <details><summary>导入前还需要确认什么？</summary><p>试配页离线运行。请连同相邻的底片目录一起移动。网页里的层间联动需要在游戏中另行设置，树叶、光斑和雨滴在这些静态底片上不会自行播放。试配方案可作为 <code>scene.py planes</code> 的新分组文件，不能直接写入游戏。</p><p>使用 MCP 时先读取状态和快速指南，再在 Studio 中选择合适的权限。项目打开时不要在磁盘上改工程。素材位置、图层顺序、参数与人物落位以获准导入后的实际预览为准。</p></details>
+ </div>
+</main>
+<script id="data" type="application/json"><!--MEDIA--></script>
+<script>/*APP*/</script>
+</body>
+</html>

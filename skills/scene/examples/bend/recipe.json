@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "canvas": [
+    1280,
+    720
+  ],
+  "safe": 0.928,
+  "duration": 18,
+  "id": "bend",
+  "title": "绣球花弯道",
+  "caption": "初夏，沿坡道走向海边。",
+  "time": "07:42",
+  "sceneNo": "01",
+  "joins": [
+    {"id":"jetty","name":"灯塔与堤岸","layers":["town","cape","beacon"],"points":[[632,308],[648,308]]},
+    {"id":"wall","name":"石墙与民居","layers":["stone","house"],"points":[[1076,432],[1164,498],[1244,554]]},
+    {"id":"rail-end","name":"弯道末端护栏","layers":["asphalt","distant-rail"],"points":[[795,456],[861,457]]}
+  ],
+  "focus": [
+    0.51,
+    0.4
+  ],
+  "peel": [
+    "house",
+    "violet",
+    "post",
+    "distant-rail",
+    "rail",
+    "shade",
+    "close"
+  ],
+  "track": "coast",
+  "probes": [
+    {
+      "id": "rails",
+      "hide": [
+        "rail",
+        "distant-rail"
+      ],
+      "keep": [
+        "post",
+        "asphalt"
+      ]
+    },
+    {
+      "id": "road",
+      "hide": [
+        "asphalt"
+      ],
+      "absent": [
+        "rail",
+        "distant-rail",
+        "post"
+      ],
+      "keep": [
+        "hedge"
+      ]
+    },
+    {
+      "id": "garden",
+      "hide": [
+        "violet"
+      ],
+      "keep": [
+        "house",
+        "stone"
+      ]
+    },
+    {
+      "id": "sea",
+      "hide": [
+        "sea"
+      ],
+      "absent": [
+        "island",
+        "reflection",
+        "foam"
+      ],
+      "keep": [
+        "range",
+        "town"
+      ]
+    },
+    {
+      "id": "town",
+      "hide": [
+        "town"
+      ],
+      "absent": [
+        "cape",
+        "beacon",
+        "foam"
+      ],
+      "keep": [
+        "sea",
+        "island"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "name": "晴空底色",
+      "group": "海天",
+      "plane": [
+        0.3125
+      ],
+      "source": "layers/sky.png",
+      "at": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "海上积云",
+      "group": "海天",
+      "plane": [
+        0.9375
+      ],
+      "effect": "cloud",
+      "source": "layers/cloud.png",
+      "at": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "range",
+      "name": "远山脊线",
+      "group": "海天",
+      "plane": [
+        1.25
+      ],
+      "source": "layers/range.png",
+      "at": [
+        0,
+        123
+      ]
+    },
+    {
+      "id": "sea",
+      "name": "海面与日光",
+      "group": "海天",
+      "plane": [
+        1.6875
+      ],
+      "effect": "water",
+      "water": [
+        0.46,
+        0.21,
+        0.29,
+        0.24
+      ],
+      "source": "layers/sea.png",
+      "at": [
+        0,
+        143
+      ]
+    },
+    {
+      "id": "reflection",
+      "motionReason": "倒影贴住岛脚，只在水面轻微波动",
+      "name": "岛影",
+      "group": "海天",
+      "plane": [
+        1.875
+      ],
+      "effect": "reflection",
+      "parent": "island",
+      "source": "layers/reflection.png",
+      "at": [
+        407,
+        162
+      ]
+    },
+    {
+      "id": "island",
+      "motionReason": "离岛遮住远海，移动时露出的是完整海面",
+      "name": "离岛",
+      "group": "海天",
+      "plane": [
+        1.875
+      ],
+      "parent": "sea",
+      "source": "layers/island.png",
+      "at": [
+        394,
+        117
+      ]
+    },
+    {
+      "id": "foam",
+      "motionGroup": "harbour",
+      "name": "近岸浪花",
+      "group": "港镇",
+      "plane": [
+        2.8125
+      ],
+      "parent": "town",
+      "requires": [
+        "sea"
+      ],
+      "source": "layers/foam.png",
+      "at": [
+        81,
+        226
+      ]
+    },
+    {
+      "id": "town",
+      "motionGroup": "harbour",
+      "name": "沙滩与屋群",
+      "group": "港镇",
+      "plane": [
+        2.8125
+      ],
+      "source": "layers/town.png",
+      "at": [
+        0,
+        201
+      ]
+    },
+    {
+      "id": "cape",
+      "motionGroup": "harbour",
+      "name": "岬角堤岸",
+      "group": "港镇",
+      "plane": [
+        2.8125
+      ],
+      "parent": "town",
+      "source": "layers/cape.png",
+      "at": [
+        506,
+        295
+      ]
+    },
+    {
+      "id": "beacon",
+      "motionGroup": "harbour",
+      "name": "白灯塔",
+      "group": "港镇",
+      "plane": [
+        2.8125
+      ],
+      "parent": "cape",
+      "source": "layers/beacon.png",
+      "at": [
+        626,
+        252
+      ]
+    },
+    {
+      "id": "hedge",
+      "name": "临海树丛",
+      "group": "坡上绿植",
+      "plane": [
+        4.375
+      ],
+      "source": "layers/hedge.png",
+      "at": [
+        0,
+        293
+      ]
+    },
+    {
+      "id": "leaves",
+      "name": "路旁嫩叶",
+      "group": "坡上绿植",
+      "plane": [
+        15,
+        -15.9375,
+        0
+      ],
+      "effect": "leaves",
+      "source": "layers/leaves.png",
+      "at": [
+        0,
+        345
+      ]
+    },
+    {
+      "id": "cluster",
+      "name": "栏下绣球",
+      "group": "坡上绿植",
+      "plane": [
+        16.875
+      ],
+      "source": "layers/cluster.png",
+      "at": [
+        19,
+        497
+      ]
+    },
+    {
+      "id": "asphalt",
+      "name": "坡道与路缘",
+      "group": "弯道",
+      "plane": [
+        -15.625,
+        0,
+        32.5
+      ],
+      "source": "layers/asphalt.png",
+      "at": [
+        177,
+        450
+      ]
+    },
+    {
+      "id": "distant-rail",
+      "follow": true,
+      "name": "转角护栏",
+      "group": "沿街设施",
+      "plane": [
+        5
+      ],
+      "parent": "asphalt",
+      "source": "layers/distant-rail.png",
+      "at": [
+        788,
+        434
+      ]
+    },
+    {
+      "id": "rail",
+      "name": "白漆护栏",
+      "group": "沿街设施",
+      "plane": [
+        8.4375
+      ],
+      "parent": "asphalt",
+      "pins": [
+        [
+          0,
+          19.07563
+        ],
+        [
+          69,
+          18.51125
+        ],
+        [
+          333,
+          12.55875
+        ],
+        [
+          451,
+          8.29875
+        ],
+        [
+          491,
+          7.33938
+        ],
+        [
+          528,
+          6.57781
+        ],
+        [
+          570,
+          6.01344
+        ],
+        [
+          609,
+          5.675
+        ],
+        [
+          650,
+          5.33625
+        ],
+        [
+          689,
+          5.13875
+        ],
+        [
+          725,
+          5.05438
+        ],
+        [
+          755,
+          4.99781
+        ],
+        [
+          1280,
+          4.99781
+        ]
+      ],
+      "contacts": [
+        [
+          333,
+          624
+        ],
+        [
+          451,
+          530
+        ],
+        [
+          491,
+          509
+        ],
+        [
+          528,
+          492
+        ],
+        [
+          570,
+          479
+        ],
+        [
+          609,
+          472
+        ],
+        [
+          650,
+          464
+        ],
+        [
+          689,
+          460
+        ],
+        [
+          725,
+          458
+        ],
+        [
+          755,
+          457
+        ]
+      ],
+      "source": "layers/rail.png",
+      "at": [
+        0,
+        424
+      ]
+    },
+    {
+      "id": "post",
+      "name": "电杆与投影",
+      "group": "沿街设施",
+      "plane": [
+        12.3125
+      ],
+      "parent": "asphalt",
+      "contacts": [
+        [
+          391,
+          619
+        ]
+      ],
+      "source": "layers/post.png",
+      "at": [
+        312,
+        0
+      ]
+    },
+    {
+      "id": "stone",
+      "motionGroup": "retaining-wall",
+      "name": "挡土石墙与侧沟",
+      "group": "石墙与民居",
+      "plane": [
+        -21.5625,
+        40.625,
+        0
+      ],
+      "source": "layers/stone.png",
+      "at": [
+        834,
+        312
+      ]
+    },
+    {
+      "id": "violet",
+      "motionReason": "花穗随风轻摆，植株根部跟随墙体",
+      "name": "墙头垂落的绣球",
+      "group": "石墙与民居",
+      "plane": [
+        -21.5625,
+        40.625,
+        0
+      ],
+      "effect": "bloom",
+      "parent": "stone",
+      "source": "layers/violet.png",
+      "at": [
+        840,
+        132
+      ]
+    },
+    {
+      "id": "house",
+      "motionGroup": "retaining-wall",
+      "name": "民居与瓦檐",
+      "group": "石墙与民居",
+      "plane": [
+        -21.5625,
+        40.625,
+        0
+      ],
+      "parent": "stone",
+      "source": "layers/house.png",
+      "at": [
+        1059,
+        0
+      ]
+    },
+    {
+      "id": "shade",
+      "name": "近枝 · 左上",
+      "group": "镜前枝叶",
+      "plane": [
+        27.5
+      ],
+      "effect": "branch",
+      "source": "layers/shade.png",
+      "at": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "close",
+      "name": "野草 · 右下",
+      "group": "镜前枝叶",
+      "plane": [
+        29.375
+      ],
+      "effect": "near",
+      "source": "layers/close.png",
+      "at": [
+        1006,
+        528
+      ]
+    }
+  ],
+  "reference": "reference.png"
+}

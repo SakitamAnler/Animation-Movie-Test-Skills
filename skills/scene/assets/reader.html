@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>场景试读</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+ <path id="arrow" d="M3 12H21M14 5L21 12L14 19"/>
+ <path id="prev" d="M11 5L4 12L11 19M4 12H15Q20 12 20 17V19"/>
+ <path id="eye" d="M1 12Q12 -2 23 12Q12 26 1 12ZM15.5 12a3.5 3.5 0 1 0 -7 0a3.5 3.5 0 1 0 7 0"/>
+ <path id="view" d="M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15"/>
+ <path id="starticon" d="M5 4L18 12L5 20Z M20 4V20"/>
+ <path id="homeicon" d="M2 11L12 3L22 11 M5 9V21H19V9 M10 21V14H14V21"/>
+ <path id="slice" d="M3 3H21V21H3ZM7 16L11 10L15 14L17 12L21 16M10 7h.1"/>
+</defs></svg>
+<main id="root" class="cover">
+ <div id="scene"><canvas id="image" tabindex="0" aria-label="场景，左右移动体验视差。单击推进，右键隐藏界面。"></canvas></div>
+ <div class="veil"></div>
+ <section id="titlePanel">
+  <div class="ornament" aria-hidden="true"><svg viewBox="0 0 144 38"><path d="M4 26 Q22 16 42 26T80 26T118 26M18 34 Q28 29 42 34 T68 34 M41 14q10 -9 20 1q8 -9 17 -5M85 6q7 -4 12 2q5 -5 11 -3"/><circle cx="116" cy="15" r="7"/></svg></div>
+  <h1 id="title"></h1>
+  <p id="kicker"></p>
+  <nav>
+   <button id="begin">开始阅读 <svg><use href="#arrow"/></svg></button>
+   <button id="explore"><svg><use href="#slice"/></svg>只看风景</button>
+  </nav>
+ </section>
+ <div id="tools">
+  <button id="home" title="回到标题" aria-label="回到标题"><svg><use href="#homeicon"/></svg></button>
+  <button id="history" title="上一句" aria-label="上一句"><svg><use href="#prev"/></svg></button>
+  <button id="auto" title="自动阅读，到选项暂停" aria-pressed="false"><svg><use href="#starticon"/></svg><span>自动</span></button>
+  <button id="clean" title="隐藏界面，单击画面还原" aria-label="隐藏界面"><svg><use href="#eye"/></svg></button>
+  <button id="full" title="全屏" aria-label="全屏"><svg><use href="#view"/></svg></button>
+ </div>
+ <section id="dialogue" aria-live="polite" hidden>
+  <div class="name"><b id="speaker"></b><span></span><small id="marker"></small></div>
+  <p id="line"></p>
+  <button id="advance" aria-label="继续"><i></i></button>
+ </section>
+ <div id="options" role="group" aria-label="选择下一段" hidden></div>
+ <section id="landscapes" hidden>
+  <div><strong id="place"></strong><span id="when"></span></div>
+  <nav><button id="back" aria-label="上一个场景"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+  <span id="step"></span>
+  <button id="next" aria-label="下一个场景"><svg><use href="#arrow"/></svg></button></nav>
+ </section>
+ <aside id="notice" role="status">正在打开场景…</aside>
+</main>
+<script id="data" type="application/json"><!--ALBUM--></script>
+<script>/*ENGINE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

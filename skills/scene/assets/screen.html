@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>场景演示</title><style>/*STYLE*/</style></head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h8m6 0h4M3 17h4m6 0h8"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="wave" viewBox="0 0 24 24"><path d="M2 8c6-6 14 6 20 0M2 13c6-6 14 6 20 0M2 18c6-6 14 6 20 0"/></symbol>
+ <symbol id="portrait" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+ <symbol id="solar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m7-1-2 3m5 6h-2m-1 7-2-2m-5 5v-2m-7-1 2-2m-5-5h2m1-7 2 2"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+</svg>
+<main id="view">
+ <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div id="box"><canvas id="image" tabindex="0" aria-label="移动指针调整视点，空格暂停"></canvas><div id="loading" role="status">正在打开画面…</div></div>
+ <header><div class="meta"><span id="tag"></span>SCENE</div><h1 id="title"></h1><time id="clock"></time></header>
+ <nav aria-label="工具">
+  <button id="adjust" aria-expanded="false" aria-controls="mix"><svg><use href="#tune"/></svg><span data-en="Adjust">调节</span></button>
+  <button id="lang">EN</button>
+  <button id="hide"><svg><use href="#eye"/></svg></button>
+ </nav>
+ <section id="mix" hidden aria-label="环境调节">
+  <div class="row"><strong data-en="Environment">环境调节</strong><button class="plain" id="close"><svg><use href="#cross"/></svg></button></div>
+  <div id="ranges"></div>
+  <div class="row split"><label for="seek" data-en="Position">播放位置</label><span id="elapsed"></span></div>
+  <input type="range" min="0" max="1000" step="1" value="0" id="seek">
+  <div class="row"><span id="hint" data-en="Move the pointer to look around">移动指针调整视点</span><button id="reset" class="plain"><svg><use href="#undo"/></svg><span data-en="Reset">复位</span></button></div>
+ </section>
+ <footer>
+  <button id="play"><svg class="fill" viewBox="0 0 24 24"><path id="mark" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg><span id="playLabel">暂停</span></button>
+  <button id="air" aria-pressed="true"><svg><use href="#wave"/></svg><span data-en="Ambience">环境动效</span></button>
+  <button id="actor" aria-pressed="true"><svg><use href="#portrait"/></svg><span id="actorName"></span></button>
+  <button id="depth" aria-pressed="true"><svg><use href="#layers"/></svg><span data-en="Parallax">视差</span></button>
+  <i></i>
+  <button id="full"><svg><use href="#expand"/></svg><span data-en="Full screen">全屏</span></button>
+  <button class="plain" id="theme"><svg><use href="#solar"/></svg></button>
+ </footer>
+ <button id="bringBack" hidden><svg><use href="#eye"/></svg></button>
+</main>
+<script type="application/json" id="data"><!--ALBUM--></script>
+<script>/*ENGINE*/</script><script>/*UI*/</script>
+</body></html>

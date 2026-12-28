@@ -1,0 +1,15 @@
+{
+  "scene": "bend",
+  "event": "风从近处掠过，栏下嫩叶先动，墙头绣球稍迟，海上留有微光。",
+  "duration": 6, "fps": 30,
+  "passes": [
+    {"target":"leaves","type":"wind","rect":[0,335,780,385],"cycles":2,"amplitude":18,
+      "power":[[0,0.15],[0.24,0.9],[0.52,0.25],[0.70,0.55],[1,0.15]]},
+    {"target":"violet","type":"wind","rect":[825,90,455,372],"cycles":2,"phase":-0.8,"amplitude":9,
+      "power":[[0,0.16],[0.33,0.76],[0.56,0.20],[0.81,0.39],[1,0.16]]},
+    {"target":"sea","type":"water","rect":[80,147,1060,156],"cycles":3,"amplitude":2.2,
+      "color":"#fcecca","power":[[0,0.22],[0.42,0.79],[0.74,0.45],[1,0.22]]},
+    {"target":"close","type":"wind","rect":[985,493,295,227],"cycles":2,"phase":0.48,"amplitude":15,
+      "power":[[0,0.21],[0.16,1],[0.48,0.37],[0.64,0.65],[1,0.21]]}
+  ]
+}

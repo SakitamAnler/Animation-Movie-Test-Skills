@@ -57,3 +57,9 @@ release/
 !assets/expression/sleepy-still.webp
 !assets/expression/resigned.webp
 !assets/expression/resigned-still.webp
+!skills/scene/examples/bend/layers/*.png
+!skills/scene/examples/bend/reference.png
+!assets/scene/bend.webp
+!assets/scene/bend-still.webp
+!assets/scene/platform.webp
+!assets/scene/platform-still.webp

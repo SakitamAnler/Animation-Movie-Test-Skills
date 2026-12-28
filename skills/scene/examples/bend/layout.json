@@ -1,0 +1,119 @@
+{
+  "scene": "bend",
+  "amplitude": 1.9,
+  "plates": [
+    {
+      "key": "haze",
+      "name": "天空与远山",
+      "distance": 1,
+      "layers": [
+        "sky",
+        "cloud",
+        "range"
+      ]
+    },
+    {
+      "key": "bay",
+      "name": "海面与远岛",
+      "distance": 0.966,
+      "layers": [
+        "sea",
+        "reflection",
+        "island"
+      ]
+    },
+    {
+      "key": "foam",
+      "name": "近岸浪花",
+      "distance": 0.935,
+      "layers": [
+        "foam"
+      ]
+    },
+    {
+      "key": "town",
+      "name": "岸线与屋群",
+      "distance": 0.935,
+      "layers": [
+        "town",
+        "cape",
+        "beacon"
+      ]
+    },
+    {
+      "key": "green",
+      "name": "临海树丛",
+      "distance": 0.856,
+      "layers": [
+        "hedge",
+        "leaves",
+        "cluster"
+      ]
+    },
+    {
+      "key": "road",
+      "name": "弯道与路缘",
+      "distance": 0.755,
+      "layers": [
+        "asphalt"
+      ]
+    },
+    {
+      "key": "rail",
+      "name": "两段白色栏杆",
+      "distance": 0.755,
+      "layers": [
+        "distant-rail",
+        "rail"
+      ]
+    },
+    {
+      "key": "post",
+      "name": "电杆与投影",
+      "distance": 0.755,
+      "layers": [
+        "post"
+      ]
+    },
+    {
+      "key": "stone",
+      "name": "路旁石墙",
+      "distance": 0.755,
+      "layers": [
+        "stone"
+      ]
+    },
+    {
+      "key": "flowers",
+      "name": "墙上绣球",
+      "distance": 0.755,
+      "layers": [
+        "violet"
+      ]
+    },
+    {
+      "key": "house",
+      "name": "民居与瓦檐",
+      "distance": 0.755,
+      "layers": [
+        "house"
+      ]
+    },
+    {
+      "key": "canopy",
+      "name": "镜前枝叶",
+      "distance": 0.575,
+      "layers": [
+        "shade"
+      ]
+    },
+    {
+      "key": "close",
+      "name": "近处草叶",
+      "distance": 0.556,
+      "layers": [
+        "close"
+      ]
+    }
+  ]
+}

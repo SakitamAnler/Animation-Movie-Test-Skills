@@ -1,0 +1,102 @@
+{
+  "cover": "bend",
+  "kicker": "沿着海风走",
+  "ending": "海就在前面",
+  "cues": [
+    {
+      "id": "start",
+      "scene": "bend",
+      "text": "第一班船还没出港，绣球花已经被太阳晒暖了。",
+      "seconds": 5,
+      "camera": [
+        -0.28,
+        0,
+        0
+      ],
+      "portrait": [
+        0.39,
+        0.535
+      ]
+    },
+    {
+      "id": "choose",
+      "scene": "bend",
+      "text": "在路口停一会儿吧。",
+      "camera": [
+        -0.24,
+        0.1,
+        0.018
+      ],
+      "optionsSide": "right",
+      "portrait": [
+        0.53,
+        0.506
+      ],
+      "choices": [
+        {
+          "text": "看看栏杆以外",
+          "goto": "coast"
+        },
+        {
+          "text": "找一找屋顶后的灯塔",
+          "goto": "light"
+        }
+      ]
+    },
+    {
+      "id": "coast",
+      "scene": "bend",
+      "hide": [
+        "rail",
+        "distant-rail",
+        "post"
+      ],
+      "text": "视线越过栏杆，白色的屋脊一直铺到海边。",
+      "camera": [
+        0.42,
+        0.18,
+        0.06
+      ],
+      "portrait": [
+        0.36,
+        0.456
+      ],
+      "next": "return"
+    },
+    {
+      "id": "light",
+      "scene": "bend",
+      "hide": [
+        "house",
+        "violet",
+        "shade"
+      ],
+      "text": "两排屋顶之间，灯塔小得像一枚白色图钉。",
+      "camera": [
+        -0.51,
+        -0.15,
+        0.12
+      ],
+      "portrait": [
+        0.516,
+        0.489
+      ],
+      "next": "return"
+    },
+    {
+      "id": "return",
+      "scene": "bend",
+      "text": "转过这个弯，就能听见码头上的人声了。",
+      "seconds": 4,
+      "camera": [
+        0.05,
+        0.03,
+        0
+      ],
+      "portrait": [
+        0.52,
+        0.49
+      ]
+    }
+  ]
+}

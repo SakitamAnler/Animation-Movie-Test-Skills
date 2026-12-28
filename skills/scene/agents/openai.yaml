@@ -1,0 +1,4 @@
+interface:
+  display_name: "scene"
+  short_description: "为视觉小说制作连贯视差与风、水、光影，让独立的角色表演融入场景"
+  default_prompt: "用 $scene 让这张背景有自然景深。先看完整镜头，保留连续的结构，把确实需要移动的物件分开，补好露出的底画。给我交互预览、视频和分组 PSD。"

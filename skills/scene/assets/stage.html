@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>场景预览</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 44 44" role="img" aria-label="海湾"><rect width="44" height="44" rx="13" fill="#174956"/><circle cx="29" cy="14" r="5" fill="#f3c885"/><path d="M5 25 Q14 17 21 23 T39 22 M6 31 Q15 24 21 29 T38 29" stroke="#f8f7ec" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><h1 id="albumName"></h1></div>
+  <nav aria-label="画册"><button id="shotsTab" aria-pressed="true">视差场景</button><button id="artTab" hidden>美术选稿</button></nav>
+  <button class="solid" id="film"><i data-icon="play"></i>连续放映</button>
+</header>
+<main id="workspace">
+  <section class="gallery" aria-label="镜头预览">
+    <div class="shotbar">
+      <span class="number" id="number"></span><h2 id="title"></h2>
+      <div class="switch" id="mode">
+       <button data-mode="shot" aria-pressed="true"><i data-icon="preview"></i>合成</button>
+       <button id="under" hidden aria-pressed="false" title="移开前景，检查原本被挡住的部分">看补全</button>
+       <button data-mode="split"><i data-icon="stack"></i>拆解</button>
+      </div>
+    </div>
+    <div class="frame" id="frame">
+     <canvas id="image" width="1920" height="1080" tabindex="0" aria-label="场景画面。移动鼠标或拖动画面改变视角，空格暂停，方向键切换场景。"></canvas>
+     <div id="wipe" hidden>
+      <span class="before">原画</span><span class="after">分层合成</span>
+      <div id="rule"><b aria-hidden="true">‹　›</b></div>
+      <input id="divide" type="range" min="0" max="1000" value="500" aria-label="左右拖动对照原画和分层合成">
+     </div>
+     <div class="loading" id="loading" role="status">正在展开图层…</div>
+     <button class="floating" id="soloTag" hidden></button>
+     <div class="screenButtons"><button class="icon dark" id="exitFilm" hidden title="结束放映" aria-label="结束放映"><i data-icon="close"></i></button><button class="icon dark" id="full" aria-label="切换全屏" title="全屏"><i data-icon="full"></i></button></div>
+    </div>
+    <div class="transport" aria-label="预览控制">
+      <button id="animate" class="icon primary" title="暂停镜头" aria-label="暂停镜头"></button>
+      <div class="progress"><input id="clock" type="range" min="0" max="18000" step="1" value="0" aria-label="镜头时间"><span class="stamp" id="elapsed">00:00</span></div>
+      <div class="controls">
+       <button id="person" aria-pressed="false"><i data-icon="person"></i><span>人物</span></button>
+       <button id="caption" aria-pressed="false"><i data-icon="text"></i><span>对白</span></button>
+       <button id="reset" class="icon" title="复位本镜头" aria-label="复位本镜头"><i data-icon="reset"></i></button>
+      </div>
+    </div>
+    <div class="timeline" id="timeline" aria-label="切换镜头"></div>
+    <p class="helper" id="help">移动指针或拖动画面查看视差。点击眼睛切换显隐，双击图层可单独查看。</p>
+  </section>
+  <aside id="inspector" aria-label="图层检查">
+    <div class="layerHeader"><h3>图层</h3><span id="count"></span><button id="expand" class="textButton">全部展开</button></div>
+    <div class="tree" id="tree"></div>
+    <button class="reference" id="compare" hidden aria-pressed="false" title="固定机位，拖动对照原画和分层合成">
+      <img id="proof" alt=""><span>原画对照</span><small>底图</small><i id="refEye" data-icon="off"></i>
+    </button>
+    <div class="edit" id="edit">
+      <div class="selection"><strong id="selected">选择图层</strong>
+        <button id="only" class="mini" aria-pressed="false" title="单独查看"><i data-icon="focus"></i>单看</button>
+        <button id="back" class="mini" title="切换检查底色" aria-label="切换检查底色"><b class="swatch"></b></button>
+      </div>
+      <label><span>不透明度</span><input id="opacity" aria-label="图层不透明度" type="range" min="0" max="100" value="100"><output id="opacityVal">100%</output></label>
+      <label><span>视差幅度</span><input id="depth" aria-label="图层视差幅度" type="range" min="0" max="100" value="100"><output id="depthVal">100%</output></label>
+    </div>
+  </aside>
+</main>
+<section id="studies" hidden>
+  <div class="studybar"><h2>美术选稿</h2><button class="mini" id="return">返回场景</button></div>
+  <div id="studyList"></div>
+</section>
+<dialog id="lightbox">
+ <button class="icon dark" id="dismiss" aria-label="关闭大图"><i data-icon="close"></i></button>
+ <img alt="" id="studyArt"><div class="detail"><strong id="studyTitle"></strong><p id="studyDesc"></p></div>
+</dialog>
+<div class="toast" role="status" id="toast" hidden></div>
+<script id="data" type="application/json"><!--ALBUM--></script>
+<script>/*ENGINE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

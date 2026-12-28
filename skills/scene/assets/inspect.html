@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>逐层对照</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#174956"/><circle cx="29" cy="14" r="5" fill="#f3c885"/><path d="M5 25 Q14 17 21 23 T39 22 M6 31 Q15 24 21 29 T38 29" stroke="#f8f7ec" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><h1></h1><b>逐层对照</b></div>
+<label for="places">当前场景 <select id="places"></select></label></header>
+<main hidden>
+ <article>
+  <div class="bar"><div><span id="where"></span><h2 id="headline"></h2></div>
+   <div class="buttons" role="group" aria-label="观察范围"><button id="all" aria-pressed="true">全景</button><button id="under">移开前层</button><button id="solo">单独看</button></div>
+  </div>
+  <div id="frame" class="grid">
+    <canvas id="after"></canvas><canvas id="before"></canvas>
+    <div id="targets" hidden></div>
+    <div id="pin" hidden></div>
+    <div id="divider" role="slider" tabindex="0" aria-label="开启与关闭分界" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>‹&ensp;›</span></div>
+    <span id="leftTag">开启</span><span id="rightTag">关闭</span>
+  </div>
+  <div class="tools"><div class="buttons" id="wipe"><button id="full">全开</button><button id="split">对半</button><button id="empty">关闭所选</button></div>
+  <button id="board">衬底 · 方格</button>
+  <div class="buttons" id="scale"><button data-zoom="1" aria-pressed="true">1×</button><button data-zoom="2">2×</button><button data-zoom="4">4×</button></div></div>
+  <div id="analysis">
+   <div class="buttons" id="channel" role="group" aria-label="查看画层与位移">
+    <button data-map="art" aria-pressed="true">画面</button><button data-map="regions">分区图</button><button data-map="motion">位移图</button>
+   </div>
+   <span id="gradient" hidden><small>0</small><i></i><small id="extent"></small></span>
+   <button id="points" aria-pressed="false">接触点</button>
+  </div>
+  <div id="anchor" hidden><span id="joint"></span><button id="nextPoint">下一个接点 →</button></div>
+  <p id="help">点画面查看这个位置的所有图层，拖动白线对照关层前后。放大后拖动画面平移。</p>
+  <section id="hit"><div class="bar"><strong>此处的遮挡顺序</strong><small id="pos"></small></div><nav id="order" aria-label="此处从前到后的图层"></nav></section>
+ </article>
+ <aside>
+  <div class="side"><h3>原位图层</h3><span id="total"></span><input id="search" type="search" aria-label="筛选图层" placeholder="搜索图层"></div>
+  <div id="list" role="group" aria-label="选择要对照的图层"></div>
+  <section id="info" aria-live="polite"></section>
+ </aside>
+</main>
+<p id="status" role="status">正在读取图层…</p>
+<script type="application/json" id="pack"><!--ALBUM--></script>
+<script>/*ENGINE*/</script><script>/*UI*/</script>
+</body></html>

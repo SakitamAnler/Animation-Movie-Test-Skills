@@ -24,6 +24,7 @@ Start a new Codex session in the same project, attach your artwork and choose a 
 - [**`$live2d`**](#live2d)　Animate a character for VTube Studio with blinks, head turns and hand gestures.
 - [**`$flashcard`**](#flashcard)　Turn an illustration or photo into a holographic card you can tilt and flip.
 - [**`$expression`**](#expression)　Make expression sets, refine a mouth and optionally rig blinks and speech.
+- [**`$scene`**](#scene)　Animate wind and reflections while keeping roads, buildings and characters in place as the camera moves.
 
 <details>
 <summary>Install just one skill</summary>
@@ -46,16 +47,23 @@ npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill flashcard -a cod
 npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill expression -a codex
 ~~~
 
+**Parallax scenery**
+
+~~~sh
+npx skills add SakitamAnler/Animation-Movie-Test-Skills --skill scene -a codex
+~~~
+
 </details>
 
 <details>
 <summary>What else do I need?</summary>
 
-The command installs the skills only. All three use Python 3.10 or later. Give Codex the paths to your existing tools so it can check what’s missing.
+The command installs the skills only. All four use Python 3.10 or later. Give Codex the paths to your existing tools so it can check what’s missing.
 
 - **Live2D**　For rigging or video rendering, [download Cubism SDK for Web](https://www.live2d.com/en/sdk/download/web/), unzip it and tell Codex where to find it. You can skip the SDK for layer separation. Building a model from artwork or a PSD also requires the THA4 source and weights. If you use ComfyUI, [check whether you can reuse its Python and PyTorch environment](docs/install.md#复用-comfyui-和补齐-tha4).
 - **Flashcard**　You’ll need [holo-card-3d](skills/flashcard/README.md#运行环境) and a browser with WebGL 2 support. Codex can reuse an existing renderer.
 - **Expression**　[Static exports](skills/expression/README.md#运行环境) use the VN tools and aligned artwork or existing layers. Only the optional face model requires EasyVtuberLive2D and official Web Core.
+- **Scene**　The [interactive shot](https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/) needs WebGL 2. You can use ComfyUI for new art and [live](https://github.com/vibe-motion/live) to edit environmental motion. Background work has no character dependencies. See [how to combine the two passes](skills/scene/references/live.md).
 
 </details>
 
@@ -142,6 +150,24 @@ Try [a sleepy wink with parted lips](https://sakitamanler.github.io/Animation-Mo
 </p>
 
 </details>
+
+## Scene
+
+<p align="center">
+  <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/scene/platform-still.webp"><img src="assets/scene/platform.webp" width="670" alt="Kurusu blinks as the reeds sway and evening light shimmers on the sea. Click to toggle the actor, environmental motion and parallax."></picture></a>
+</p>
+
+Click to visit the seaside platform. Turn off parallax to watch the reeds, then hide Kurusu to follow the tracks to the station. One painted background can serve both the game and the film.
+
+~~~text
+$scene Animate this seaside station.
+Let the wind reach the reeds first, then the water. Keep the rails connected to the station as I pan.
+Export a background loop and let me switch my existing character performance on and off.
+~~~
+
+<p align="center">
+  <a href="docs/scene.md">Guide</a> · <a href="https://sakitamanler.github.io/Animation-Movie-Test-Skills/scene/">Interactive shot</a> · <a href="skills/scene/">Source</a>
+</p>
 
 ---
 
