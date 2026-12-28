@@ -438,6 +438,9 @@ window.SceneAmbience = (p, art) => {
      values.set([e.anchor==='top'?8:kinds.indexOf(e.type),power*intensity*(mix[e.type]??1),(e.phase||0)+Math.PI*2*tau*e.cycles,e.amplitude||0],4*i)
    }
    gl.bindTexture(gl.TEXTURE_2D,tex);gl.viewport(0,h-th,tw,th)
+   // Image smoothing can sample one texel beyond a sub-rectangle. Leave
+   // transparent padding, even when the previous draw used a larger plate.
+   gl.clear(gl.COLOR_BUFFER_BIT)
    gl.uniform4fv(U.box,rect);gl.uniform1i(U.count,entries.length)
    gl.uniform4fv(U.area,area);gl.uniform3fv(U.tone,tone);gl.uniform4fv(U.data,values)
    gl.drawArrays(gl.TRIANGLES,0,3)
